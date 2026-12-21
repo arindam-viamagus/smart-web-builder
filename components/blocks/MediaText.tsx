@@ -9,7 +9,7 @@ export function MediaText({ heading, markdown, image, imagePosition = "left", to
     <Section tone={tone}>
       <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
         <div className={`relative aspect-[4/3] overflow-hidden ${brand ? "" : "rounded-card"} ${imagePosition === "right" ? "md:order-2" : ""}`}>
-          <Picture image={image} sizes="(min-width: 768px) 50vw, 100vw" fit={brand ? "contain" : "cover"} />
+          <Picture image={image} sizes="(min-width: 1216px) 544px, (min-width: 768px) 50vw, 100vw" fit={brand ? "contain" : "cover"} />
         </div>
         <div>
           {heading && (brand ? (
