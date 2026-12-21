@@ -5,7 +5,7 @@ import { HeroCarousel } from "./HeroCarousel";
 const meta = {
   title: "Blocks/HeroCarousel",
   component: HeroCarousel,
-  parameters: { docs: { description: { component: "Home page opener. Slides change only when the visitor asks." } } },
+  parameters: { docs: { description: { component: "Home page opener. Slides move on every 6 seconds, with a pause button; autoplay stops on hover or keyboard focus and when the device asks for reduced motion." } } },
 } satisfies Meta<typeof HeroCarousel>;
 
 export default meta;
