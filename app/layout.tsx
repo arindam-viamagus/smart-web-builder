@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fira_Sans, Noto_Sans_Devanagari, Noto_Sans_Kannada, Noto_Sans_Malayalam, Noto_Sans_Tamil, Noto_Sans_Telugu } from "next/font/google";
+import { Plus_Jakarta_Sans, Noto_Sans_Devanagari, Noto_Sans_Kannada, Noto_Sans_Malayalam, Noto_Sans_Tamil, Noto_Sans_Telugu } from "next/font/google";
 import { Suspense } from "react";
 import { DraftLayer } from "@/components/draft/DraftLayer";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -10,7 +10,7 @@ import { getSite, isDraftMode } from "@/lib/content/current";
 import { ORG, SITE_URL } from "@/lib/seo/config";
 import "@/components/blocks/tokens.css";
 
-const fira = Fira_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-fira", display: "swap" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-jakarta", display: "swap" });
 // Only downloaded on pages that contain these scripts (MITC and Fair Practice Code translations).
 const deva = Noto_Sans_Devanagari({ subsets: ["devanagari"], weight: ["400", "600"], display: "swap", preload: false, variable: "--font-noto-deva" });
 const knda = Noto_Sans_Kannada({ subsets: ["kannada"], weight: ["400", "600"], display: "swap", preload: false, variable: "--font-noto-knda" });
@@ -45,7 +45,7 @@ async function Footer() {
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const fonts = [fira, deva, knda, taml, telu, mlym].map((f) => f.variable).join(" ");
+  const fonts = [jakarta, deva, knda, taml, telu, mlym].map((f) => f.variable).join(" ");
   return (
     <html lang="en-IN" className={`${fonts} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">

@@ -39,7 +39,7 @@ export function HeroCarousel({ slides }: Omit<HeroCarouselBlock, "type">) {
 
   return (
     <div
-      className="relative bg-surface"
+      className="relative overflow-hidden bg-surface"
       role="region"
       aria-roledescription="carousel"
       aria-label="Highlights"
@@ -60,20 +60,28 @@ export function HeroCarousel({ slides }: Omit<HeroCarouselBlock, "type">) {
           hidden={i !== index}
           className="relative"
         >
-          <div className="relative aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
-            <Picture image={slide.image} sizes="100vw" preload={i === 0} className="object-[85%_center]" />
+          {/* The banner photos fade to white on their left side. The photo fills the
+              whole banner and the text sits on that white area. On phones the photo
+              (its right-hand part) shows on top and the text below. */}
+          <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
+            <Picture image={slide.image} sizes="100vw" preload={i === 0} className="object-right" />
+            <span aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-surface via-surface/70 to-transparent lg:block lg:w-1/2" />
           </div>
           <Container className="relative">
-            <div className="max-w-xl py-10 lg:flex lg:min-h-[34rem] lg:flex-col lg:justify-center lg:py-16">
-              {slide.eyebrow && <p className="text-sm font-semibold tracking-wide text-accent">{slide.eyebrow}</p>}
-              {i === 0 ? (
-                <h1 className="mt-3 text-3xl font-bold tracking-tight text-balance text-fg-heading sm:text-5xl sm:leading-tight">{slide.heading}</h1>
-              ) : (
-                <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance text-fg-heading sm:text-5xl sm:leading-tight">{slide.heading}</h2>
+            <div className="max-w-xl pt-8 pb-4 lg:flex lg:min-h-[38rem] lg:flex-col lg:justify-center lg:py-20">
+              {slide.eyebrow && (
+                <p className="inline-block self-start rounded-full bg-surface-brand-soft px-4 py-1.5 text-sm font-medium text-fg-heading">
+                  {slide.eyebrow}
+                </p>
               )}
-              {slide.body && <p className="mt-5 text-lg leading-relaxed text-fg-muted">{slide.body}</p>}
+              {i === 0 ? (
+                <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-balance text-fg-heading sm:text-5xl sm:leading-[1.1] lg:text-6xl">{slide.heading}</h1>
+              ) : (
+                <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-balance text-fg-heading sm:text-5xl sm:leading-[1.1] lg:text-6xl">{slide.heading}</h2>
+              )}
+              {slide.body && <p className="mt-6 text-lg leading-relaxed text-fg-muted">{slide.body}</p>}
               {slide.action && (
-                <div className="mt-8">
+                <div className="mt-9">
                   <ButtonLink {...slide.action} />
                 </div>
               )}
@@ -85,13 +93,13 @@ export function HeroCarousel({ slides }: Omit<HeroCarouselBlock, "type">) {
 
       {slides.length > 1 && (
         <Container className="relative">
-          <div className="flex items-center gap-3 pb-8 lg:absolute lg:bottom-8 lg:pb-0">
+          <div className="flex items-center gap-3 pt-4 pb-10 lg:absolute lg:bottom-10 lg:p-0">
             {canAutoplay && (
               <button
                 type="button"
                 onClick={() => setPlaying((p) => !p)}
                 aria-label={playing ? "Pause slideshow" : "Play slideshow"}
-                className="grid h-10 w-10 place-items-center rounded-full border border-line-strong bg-surface text-fg-heading hover:bg-action-soft"
+                className="grid h-10 w-10 place-items-center rounded-full border border-line-strong bg-surface text-fg-heading transition-colors hover:bg-action hover:text-action-fg"
               >
                 {playing ? (
                   <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor">
@@ -109,7 +117,7 @@ export function HeroCarousel({ slides }: Omit<HeroCarouselBlock, "type">) {
               type="button"
               onClick={() => go(index - 1)}
               aria-label="Previous slide"
-              className="grid h-10 w-10 place-items-center rounded-full border border-line-strong bg-surface text-fg-heading hover:bg-action-soft"
+              className="grid h-10 w-10 place-items-center rounded-full border border-line-strong bg-surface text-fg-heading transition-colors hover:bg-action hover:text-action-fg"
             >
               <span aria-hidden>‹</span>
             </button>
@@ -133,7 +141,7 @@ export function HeroCarousel({ slides }: Omit<HeroCarouselBlock, "type">) {
               type="button"
               onClick={() => go(index + 1)}
               aria-label="Next slide"
-              className="grid h-10 w-10 place-items-center rounded-full border border-line-strong bg-surface text-fg-heading hover:bg-action-soft"
+              className="grid h-10 w-10 place-items-center rounded-full border border-line-strong bg-surface text-fg-heading transition-colors hover:bg-action hover:text-action-fg"
             >
               <span aria-hidden>›</span>
             </button>

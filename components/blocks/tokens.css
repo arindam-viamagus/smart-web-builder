@@ -28,7 +28,8 @@
   --gray-600: #4b5361;
   --gray-900: #1d2430;
 
-  --blue-500: #4a64a0;
+  /* Light tints of the brand navy, for soft backgrounds. */
+  --navy-25: #f6f8fb;
   --gold-500: #b7791f;
   --red-600: #b42318;
 }
@@ -36,10 +37,11 @@
 @theme {
   /* ---------- Colour: surfaces ---------- */
   --color-surface: var(--gray-0);           /* default page background, cards */
-  --color-surface-subtle: var(--gray-50);   /* alternate section band */
+  --color-surface-subtle: var(--navy-25);  /* alternate section band, faint navy tint */
   --color-surface-brand-soft: var(--navy-50); /* tinted panels, highlights */
   --color-surface-inverse: var(--navy-500); /* brand bands, footer bar */
   --color-surface-inverse-strong: var(--navy-700);
+  --color-surface-inverse-deep: var(--navy-900);   /* footer */
 
   /* ---------- Colour: text ---------- */
   --color-fg: var(--gray-900);              /* body copy */
@@ -47,7 +49,7 @@
   --color-fg-subtle: var(--gray-500);       /* captions, notes */
   --color-fg-heading: var(--navy-500);      /* headings */
   --color-fg-inverse: var(--gray-0);        /* text on brand surfaces */
-  --color-fg-inverse-muted: var(--navy-100);
+  --color-fg-inverse-muted: var(--navy-100);  /* 9:1 on navy */
 
   /* ---------- Colour: lines ---------- */
   --color-line: var(--gray-200);
@@ -58,27 +60,30 @@
   --color-action-hover: var(--navy-700);
   --color-action-fg: var(--gray-0);
   --color-action-soft: var(--navy-50);      /* secondary button hover */
-  --color-accent: var(--blue-500);          /* bullets, small markers */
+  --color-link: var(--navy-500);            /* text links */
+  --color-link-hover: var(--navy-700);
+  --color-accent: var(--navy-500);          /* bullets, small markers */
   --color-focus: var(--gold-500);           /* keyboard focus ring */
   --color-danger: var(--red-600);           /* form errors */
 
   /* ---------- Type ---------- */
-  /* Fira Sans for Latin. The Noto families cover the Hindi, Kannada, Tamil,
+  /* Plus Jakarta Sans for Latin. The Noto families cover the Hindi, Kannada, Tamil,
      Telugu and Malayalam pages; browsers only download them when those scripts appear. */
-  --font-sans: var(--font-fira), var(--font-noto-deva), var(--font-noto-knda), var(--font-noto-taml),
+  --font-sans: var(--font-jakarta), var(--font-noto-deva), var(--font-noto-knda), var(--font-noto-taml),
     var(--font-noto-telu), var(--font-noto-mlym), ui-sans-serif, system-ui, sans-serif;
 
   /* ---------- Layout ---------- */
   --container-page: 76rem;                  /* max-w-page */
   --container-reading: 52rem;               /* max-w-reading: long text line length */
-  --spacing-section: 4rem;                  /* py-section: vertical rhythm between blocks */
-  --spacing-section-sm: 2.5rem;
+  --spacing-section: 5rem;                  /* py-section: vertical rhythm between blocks */
+  --spacing-section-sm: 3rem;
   --spacing-header: 4.5rem;                 /* h-header */
 
   /* ---------- Shape ---------- */
-  --radius-card: 0.75rem;
-  --radius-control: 0.375rem;
-  --shadow-card: 0 1px 2px rgb(17 26 43 / 0.06), 0 6px 16px rgb(17 26 43 / 0.06);
+  --radius-card: 1.25rem;
+  --radius-control: 0.5rem;
+  --radius-frame: 1.75rem;                  /* large photo frames */
+  --shadow-card: 0 1px 2px rgb(28 41 64 / 0.05), 0 8px 24px rgb(28 41 64 / 0.06);
   --shadow-raised: 0 12px 32px rgb(17 26 43 / 0.14);
 }
 
@@ -91,6 +96,9 @@ html {
 body {
   background: var(--color-surface);
   color: var(--color-fg);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
@@ -175,12 +183,12 @@ body {
     color: var(--color-fg);
   }
   .prose-content a {
-    color: var(--color-action);
+    color: var(--color-link);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
   .prose-content a:hover {
-    color: var(--color-action-hover);
+    color: var(--color-link-hover);
   }
   .prose-content ul,
   .prose-content ol {
@@ -237,6 +245,46 @@ body {
     background: var(--color-surface-brand-soft);
     color: var(--color-fg-heading);
     font-weight: 600;
+  }
+  /* In a picture-and-text section, a bulleted list becomes numbered tiles (01, 02, ...). */
+  .prose-content.media-text > ul {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: tile;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .prose-content.media-text > ul > li {
+    counter-increment: tile;
+    position: relative;
+    margin: 0;
+    padding: 1rem 1.25rem 1rem 4.25rem;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    outline: 1px solid var(--color-line);
+    line-height: 1.55;
+  }
+  .prose-content.media-text > ul > li::before {
+    content: counter(tile, decimal-leading-zero);
+    position: absolute;
+    left: 1.25rem;
+    top: 1rem;
+    font-weight: 800;
+    font-size: 1.125rem;
+    color: var(--color-action);
+  }
+  /* Long text on a dark brand band: light text and links. */
+  .prose-content.prose-inverse,
+  .prose-content.prose-inverse :where(p, li, strong, h2, h3, h4) {
+    color: var(--color-fg-inverse);
+  }
+  .prose-content.prose-inverse a {
+    color: var(--color-fg-inverse);
+    font-weight: 600;
+  }
+  .prose-content.prose-inverse a:hover {
+    color: var(--color-fg-inverse-muted);
   }
   .prose-content hr {
     border-color: var(--color-line);

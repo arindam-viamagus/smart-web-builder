@@ -45,15 +45,15 @@ export function SectionHeading({
 }) {
   return (
     <div className={align === "center" ? "text-center" : ""}>
+      <span
+        aria-hidden
+        className={`mb-4 block h-1 w-10 rounded-full ${inverse ? "bg-fg-inverse-muted" : "bg-accent"} ${align === "center" ? "mx-auto" : ""}`}
+      />
       <Tag
-        className={`text-2xl font-semibold tracking-tight text-balance sm:text-3xl ${inverse ? "text-fg-inverse" : "text-fg-heading"}`}
+        className={`text-3xl font-extrabold tracking-tight text-balance sm:text-4xl sm:leading-[1.15] ${inverse ? "text-fg-inverse" : "text-fg-heading"}`}
       >
         {children}
       </Tag>
-      <span
-        aria-hidden
-        className={`mt-3 block h-1 w-12 rounded-full ${inverse ? "bg-fg-inverse-muted" : "bg-accent"} ${align === "center" ? "mx-auto" : ""}`}
-      />
     </div>
   );
 }

@@ -3,17 +3,17 @@ import type { PageHeaderBlock } from "@/lib/blocks/schemas";
 import { Picture } from "@/components/ui/Picture";
 import { Container } from "./Container";
 
-function Breadcrumb({ current }: { current: string }) {
+function Breadcrumb({ current, inverse = false }: { current: string; inverse?: boolean }) {
   return (
     <nav aria-label="Breadcrumb" className="mt-4 text-sm">
-      <ol className="flex flex-wrap items-center gap-2 text-fg-muted">
+      <ol className={`flex flex-wrap items-center gap-2 ${inverse ? "text-fg-inverse-muted" : "text-fg-muted"}`}>
         <li>
-          <Link href="/" className="font-medium text-action underline-offset-4 hover:underline">
+          <Link href="/" className={`font-medium underline underline-offset-4 hover:no-underline ${inverse ? "text-fg-inverse" : "text-link"}`}>
             Home
           </Link>
         </li>
         <li aria-hidden>/</li>
-        <li aria-current="page" className="text-fg">
+        <li aria-current="page" className={inverse ? "text-fg-inverse-muted" : "text-fg"}>
           {current}
         </li>
       </ol>
@@ -26,24 +26,26 @@ function Breadcrumb({ current }: { current: string }) {
 export function PageHeader({ heading, crumb, image }: Omit<PageHeaderBlock, "type">) {
   if (image) {
     return (
-      <div className="relative bg-surface">
-        <div className="relative aspect-[16/7] lg:absolute lg:inset-0 lg:aspect-auto">
-          <Picture image={image} sizes="100vw" preload className="object-[90%_center]" />
-        </div>
-        <Container className="relative">
-          <div className="max-w-xl py-8 lg:flex lg:min-h-[22rem] lg:flex-col lg:justify-center lg:py-12">
-            <h1 className="text-3xl font-bold tracking-tight text-balance text-fg-heading sm:text-4xl">{heading}</h1>
-            <Breadcrumb current={crumb ?? heading} />
+      <div className="bg-surface-inverse">
+        <Container>
+          <div className="grid items-center gap-8 py-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:py-14">
+            <div>
+              <h1 className="text-4xl font-extrabold tracking-tight text-balance text-fg-inverse sm:text-5xl sm:leading-[1.1]">{heading}</h1>
+              <Breadcrumb current={crumb ?? heading} inverse />
+            </div>
+            <div className="relative aspect-[16/9] overflow-hidden rounded-frame shadow-raised">
+              <Picture image={image} sizes="(min-width: 1024px) 600px, 100vw" preload className="object-[90%_center]" />
+            </div>
           </div>
         </Container>
       </div>
     );
   }
   return (
-    <div className="border-b border-line bg-surface-brand-soft">
-      <Container className="py-10 sm:py-14">
-        <h1 className="max-w-4xl text-3xl font-bold tracking-tight text-balance text-fg-heading sm:text-4xl">{heading}</h1>
-        <Breadcrumb current={crumb ?? heading} />
+    <div className="bg-surface-inverse">
+      <Container className="py-14 sm:py-20">
+        <h1 className="max-w-4xl text-4xl font-extrabold tracking-tight text-balance text-fg-inverse sm:text-5xl sm:leading-[1.1]">{heading}</h1>
+        <Breadcrumb current={crumb ?? heading} inverse />
       </Container>
     </div>
   );
