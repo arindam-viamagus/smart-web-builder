@@ -15,7 +15,8 @@
     "publish:site": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/release.mts publish",
     "versions": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/release.mts versions",
     "rollback": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/release.mts rollback",
-    "discard-draft": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/release.mts discard-draft"
+    "discard-draft": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/release.mts discard-draft",
+    "wait:draft": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/wait-for-draft.mts"
   },
   "dependencies": {
     "next": "16.5.2",

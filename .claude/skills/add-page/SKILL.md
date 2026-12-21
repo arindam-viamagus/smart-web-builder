@@ -14,5 +14,7 @@ description: Create a new page on the website from catalogue blocks and add it t
    EmiCalculator → Faq → Cta. Look at Storybook or `lib/blocks/examples.ts` for shapes.
 4. Ask whether it belongs in the main navigation or the footer; if so, edit `content/site.json`.
 5. Follow the brand voice in CLAUDE.md. No invented rates, promises or claims.
-6. `npm run check:blocks`, commit on `draft`, `git push origin draft`.
+6. `npm run check:blocks`, commit on `draft`, `git push origin draft`. Then follow "After every push to draft" in CLAUDE.md: say the update is in progress,
+   run `npm run wait:draft`, and when it is done open or reload the draft preview in
+   Claude's built-in browser.
 7. Give the person the draft preview link for the new page: `<draft preview URL>/<slug>`.

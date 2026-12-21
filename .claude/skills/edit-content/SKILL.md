@@ -16,8 +16,10 @@ description: Change text, links, images, FAQs, rates or any other content on an 
 4. Images: put the file in `public/images/` and reference it as `/images/<file>`.
 5. Run `npm run check:blocks` and fix anything it reports.
 6. Commit on `draft` with a plain-English message and `git push origin draft`.
-7. Tell the person, in one or two sentences, what changed and that the draft preview
-   shows it now. Remind them nothing is live until they say "publish".
+7. Follow "After every push to draft" in CLAUDE.md: say the update is in progress,
+   run `npm run wait:draft`, and when it is done open or reload the draft preview in
+   Claude's built-in browser. Tell the person, in one or two sentences, what changed
+   and that the draft preview shows it now. Remind them nothing is live until they say "publish".
 
 If the request needs a style, colour, layout or block that isn't in the catalogue,
 use the `change-design` skill instead.

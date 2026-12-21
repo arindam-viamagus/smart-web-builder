@@ -24,14 +24,69 @@ The site itself (in `app/`) is untouched; this repo adds the editing system arou
 
 - `main` is the live site. Only the release workflow changes its content.
 - `draft` is where Claude commits edits, content or code. CI must pass before a publish.
-- Vercel project **smart-web-builder** (live): https://smart-web-builder.vercel.app, production branch `main`.
-- Vercel project **smart-web-builder-draft** (draft preview): https://smart-web-builder-draft.vercel.app,
-  same repo, env `DRAFT_MODE=1`, `GITHUB_REPO=arindam-viamagus/smart-web-builder`, `DRAFT_BRANCH=draft`,
-  plus two secrets set by hand: `GITHUB_TOKEN` (fine-grained, read-only Contents on this repo) and
-  `DRAFT_PASSWORD` (checked by `proxy.ts`, which shows a password page and then sets a 30-day signed cookie; changing it signs everyone out). On Hobby, Vercel's own deployment
-  protection doesn't cover the production domain, so the password is what keeps drafts private.
-- `vercel.json` pins the framework to Next.js (otherwise Vercel detects Storybook's Vite).
-- Both projects are on the Hobby plan, which is for non-commercial use: move the live site to Pro before launch.
+- Two Vercel projects deploy this one repo: **smart-web-builder** (live) and
+  **smart-web-builder-draft** (draft preview). See [Vercel setup](#vercel-setup).
+
+## Vercel setup
+
+Both projects are in the `creativearindams-projects` team and connected to
+`arindam-viamagus/smart-web-builder`. `vercel.json` pins the framework to Next.js
+(otherwise Vercel detects Storybook's Vite), so leave Framework Preset alone.
+
+| | Live | Draft preview |
+| --- | --- | --- |
+| Project | `smart-web-builder` | `smart-web-builder-draft` |
+| Address | https://smart-web-builder.vercel.app | https://smart-web-builder-draft.vercel.app |
+| Production branch | `main` | `main` (keep it; don't switch to `draft`) |
+| Address follows | production (`main`) | the `draft` branch (a preview deployment) |
+| Environment variables | none | see below |
+
+### Live project (`smart-web-builder`)
+
+1. **Settings → Environments → Production → Branch Tracking:** branch is `main`.
+2. **Settings → Domains:** `smart-web-builder.vercel.app` connected to Production.
+3. No environment variables. Without `DRAFT_MODE` the proxy does nothing, so the live site is public.
+
+### Draft preview project (`smart-web-builder-draft`)
+
+1. **Settings → Environments → Production → Branch Tracking:** branch is `main`.
+   Pushes to `draft` make preview deployments.
+2. **Settings → Domains:** edit `smart-web-builder-draft.vercel.app`, choose
+   *Connect to an environment → Preview*, and pick branch `draft`. Save. The address then
+   always shows the newest `draft` deployment. Text and image edits show within seconds,
+   because the draft reads `content/` from GitHub live. Code and design changes need a build
+   (about a minute).
+3. **Settings → Environment Variables:** add each one for **both Production and Preview**.
+   Preview deployments only get variables scoped to Preview.
+
+   | Name | Value |
+   | --- | --- |
+   | `DRAFT_MODE` | `1` |
+   | `GITHUB_REPO` | `arindam-viamagus/smart-web-builder` |
+   | `DRAFT_BRANCH` | `draft` |
+   | `GITHUB_TOKEN` (secret) | fine-grained GitHub token, this repo only, *Contents: read-only* |
+   | `DRAFT_PASSWORD` (secret) | the draft password you give the site owner; use a long one |
+
+   After changing a variable, redeploy the latest `draft` deployment
+   (Deployments → … → Redeploy) or push to `draft`.
+4. **Draft password:** `proxy.ts` shows a password page and then sets a 30-day signed
+   cookie. Changing `DRAFT_PASSWORD` signs everyone out.
+5. **Settings → Deployment Protection:** Vercel Authentication covers preview deployments,
+   and now the draft address too, so a visitor not signed in to the Vercel team gets Vercel's
+   sign-in before the draft password page. **Kept on by decision (2026-12-21):** anyone who
+   opens the draft (the site owner included) needs to be a member of the Vercel team. Turning it
+   off would leave the draft password page as the only lock.
+
+### Plan
+
+Both projects are on the Hobby plan, which is for non-commercial use. Move the live site to
+Pro before launch.
+
+### Checking it works
+
+- Push to `draft`; the draft address shows the change once the deployment finishes
+  (GitHub shows a "Vercel – smart-web-builder-draft" check on the commit).
+- The live address only changes after a publish (`npm run publish:site`).
 
 ## Developing
 

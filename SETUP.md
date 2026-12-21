@@ -36,7 +36,8 @@ There are two ways in. Ask which one they want, in plain words:
 2. Start the session. The editing rules, skills and safety checks come with the
    repository; nothing else to install.
 3. First message in that session (Claude does this): switch to the `draft` branch
-   with `git fetch origin draft && git checkout draft`.
+   with `git fetch origin draft && git checkout draft`, then opens the draft preview
+   (https://smart-web-builder-draft.vercel.app) in its built-in browser.
 
 ## Step 1B · Connect GitHub with an SSH key (one time, Option B)
 
@@ -83,8 +84,11 @@ key (`~/.ssh/id_ed25519`, without `.pub`).
 3. First message in that session (Claude does this): switch to the `draft` branch
    with `git fetch origin draft && git checkout draft`, then `npm install` if
    `node_modules` is missing (needed for `npm run check:blocks`).
-4. Every later session: open a Local session in the same folder. Claude runs
-   `git pull` on `draft` first. Pushes go over SSH, so the GitHub connection in
+4. Claude opens the draft preview (https://smart-web-builder-draft.vercel.app) in
+   its built-in browser so the person sees it next to the chat. If Vercel asks them
+   to sign in, they sign in there.
+5. Every later session: open a Local session in the same folder. Claude runs
+   `git pull` on `draft` first and opens the draft preview again. Pushes go over SSH, so the GitHub connection in
    Claude is never needed.
 
 ## Step 3 · First edit tour (about 3 minutes)
@@ -92,8 +96,9 @@ key (`~/.ssh/id_ed25519`, without `.pub`).
 Suggest they try, in order:
 
 1. "Show me the pages on my site." (Claude lists `content/pages/`.)
-2. Open the draft preview in a browser tab next to Claude.
-3. "Change the home page heading to …" and watch the draft preview update.
+2. The draft preview is already open in Claude's built-in browser.
+3. "Change the home page heading to …". Claude says the update is in progress, waits
+   for the draft build, then reloads the draft preview to show it.
 4. On the draft preview, hold **Option** (Mac) or **Alt** (Windows) and click a section.
    A reference like `[Faq #4 · home]` is copied; paste it into Claude with a request.
 5. "What would go live if I publish?" then "Publish with the note 'First edit'".
