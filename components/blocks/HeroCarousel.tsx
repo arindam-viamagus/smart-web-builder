@@ -55,6 +55,7 @@ export function HeroCarousel({ slides }: Omit<HeroCarouselBlock, "type">) {
             >
               <span aria-hidden>‹</span>
             </button>
+            {/* Each dot sits in a 24px tap area, so it is easy to hit on a phone. */}
             {slides.map((_, i) => (
               <button
                 key={i}
@@ -62,8 +63,13 @@ export function HeroCarousel({ slides }: Omit<HeroCarouselBlock, "type">) {
                 onClick={() => go(i)}
                 aria-label={`Show slide ${i + 1}`}
                 aria-current={i === index}
-                className={`h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-action" : "w-2.5 bg-line-strong hover:bg-fg-subtle"}`}
-              />
+                className="group grid h-6 min-w-6 place-items-center"
+              >
+                <span
+                  aria-hidden
+                  className={`block h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-action" : "w-2.5 bg-line-strong group-hover:bg-fg-subtle"}`}
+                />
+              </button>
             ))}
             <button
               type="button"
