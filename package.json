@@ -20,6 +20,7 @@
     "wait:live": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/wait-for-deploy.mts live"
   },
   "dependencies": {
+    "marked": "^16.4.2",
     "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",

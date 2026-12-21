@@ -55,10 +55,10 @@ export function DraftLayer() {
   return (
     <>
       <style>{`
-        [data-block]:hover { outline: 1px dashed var(--color-accent); outline-offset: -1px; }
-        [data-block-selected] { outline: 2px solid var(--color-accent) !important; outline-offset: -2px; }
+        [data-block]:hover { outline: 1px dashed var(--color-focus); outline-offset: -1px; }
+        [data-block-selected] { outline: 2px solid var(--color-focus) !important; outline-offset: -2px; }
       `}</style>
-      <div className="fixed inset-x-0 bottom-0 z-50 flex flex-wrap items-center justify-between gap-2 bg-brand-strong px-4 py-2 text-xs text-white">
+      <div className="fixed inset-x-0 bottom-0 z-50 flex flex-wrap items-center justify-between gap-2 bg-surface-inverse-strong px-4 py-2 text-xs text-white">
         <span>
           <strong>Draft preview</strong> · {status}
         </span>

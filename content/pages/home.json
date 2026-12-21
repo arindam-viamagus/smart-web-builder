@@ -1,0 +1,128 @@
+{
+  "title": "Sahayya Finserve",
+  "description": "Personalised loans against property, home loans and construction loans for self-employed customers, with customised repayment schedules and flexible due dates.",
+  "blocks": [
+    {
+      "type": "HeroCarousel",
+      "slides": [
+        {
+          "heading": "We Bridge the Gap with Tech-Driven Service and Human Touch",
+          "eyebrow": "Streamlined Onboarding | Cutting-Edge Tech | Unmatched Customer Experience",
+          "action": {
+            "label": "Contact Us",
+            "href": "/contact"
+          },
+          "image": {
+            "src": "/images/2-3.png",
+            "alt": ""
+          }
+        },
+        {
+          "heading": "Empowering Dreams with Personalized Lending",
+          "body": "Transform your dream home into a reality with tailored home loan solutions that meet your needs.",
+          "action": {
+            "label": "Contact Us",
+            "href": "/contact"
+          },
+          "image": {
+            "src": "/images/banner2.png",
+            "alt": ""
+          }
+        },
+        {
+          "heading": "Tech-Driven Solutions for Swift Lending",
+          "eyebrow": "Unlocking Speed and Efficiency | Embrace Tech-Driven Solutions for Swift Lending",
+          "action": {
+            "label": "Contact Us",
+            "href": "/contact"
+          },
+          "image": {
+            "src": "/images/banner3.png",
+            "alt": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "MediaText",
+      "markdown": "Our endeavour is to offer credit solutions to self-employed customers with a personalized touch, primarily focusing on lending against property.\n\nAt Sahayya, we understand the importance of personal interactions with our customers, and our approach involves face-to-face interactions to ensure we understand their repayment capability and process the loan quickly.\n\nOur unique selling proposition is our ability to provide customized repayment schedules, flexible due dates, and a faster turnaround time.",
+      "image": {
+        "src": "/images/home-intro.png",
+        "alt": "A Sahayya Finserve officer meeting a family at their home"
+      },
+      "imagePosition": "left",
+      "tone": "default"
+    },
+    {
+      "type": "MediaText",
+      "heading": "Why Sahayya?",
+      "markdown": "- One-stop-shop for financial services for the self-employed customer segment for all their needs.\n- Technology-driven lending platform with customized repayment schedules and flexible due dates.\n- Lending primarily against homes.\n- Quick turnaround time, and simple, transparent, and efficient loan process.",
+      "image": {
+        "src": "/images/why-sahayya.png",
+        "alt": "A self-employed customer at their shop"
+      },
+      "imagePosition": "right",
+      "tone": "subtle"
+    },
+    {
+      "type": "ProductCards",
+      "heading": "Our Products",
+      "cards": [
+        {
+          "title": "Loan Against Property",
+          "image": {
+            "src": "/images/LAP-banner-768x456.png",
+            "alt": ""
+          },
+          "link": {
+            "label": "Read More",
+            "href": "/loan-against-property"
+          }
+        },
+        {
+          "title": "Plot Purchase + Construction Loan",
+          "image": {
+            "src": "/images/Plot-Construction-banner-768x456.png",
+            "alt": ""
+          },
+          "link": {
+            "label": "Read More",
+            "href": "/plot-construction"
+          }
+        },
+        {
+          "title": "Self - Construction Loan",
+          "image": {
+            "src": "/images/Construction-banner-768x456.png",
+            "alt": ""
+          },
+          "link": {
+            "label": "Read More",
+            "href": "/construction"
+          }
+        },
+        {
+          "title": "Home Loan",
+          "image": {
+            "src": "/images/homeloan-sec-768x456.png",
+            "alt": ""
+          },
+          "link": {
+            "label": "Read More",
+            "href": "/home-loan"
+          }
+        }
+      ]
+    },
+    {
+      "type": "MediaText",
+      "heading": "Our Network is spread across 4 States and 7 Branches",
+      "image": {
+        "src": "/images/MAP-4-states-7-branches.png",
+        "alt": "Map of India showing Sahayya Finserve branches in Andhra Pradesh, Haryana, Karnataka and Telangana"
+      },
+      "imagePosition": "right",
+      "tone": "brand"
+    }
+  ]
+}

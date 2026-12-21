@@ -1,0 +1,15 @@
+{
+  "title": "Calculators",
+  "description": "Estimate the monthly EMI on a loan from Sahayya Finserve. All figures are indicative.",
+  "blocks": [
+    {
+      "type": "PageHeader",
+      "heading": "Calculators"
+    },
+    {
+      "type": "EmiCalculator",
+      "heading": "Loan Calculator",
+      "disclaimer": "*All figures are indicative and based on the details entered."
+    }
+  ]
+}

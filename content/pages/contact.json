@@ -1,0 +1,95 @@
+{
+  "title": "Contact",
+  "description": "Contact Sahayya Finserve: head office address, email, CIN and GST, and the address of every branch.",
+  "blocks": [
+    {
+      "type": "PageHeader",
+      "heading": "Discover a New Era of Lending Solutions",
+      "crumb": "Contact"
+    },
+    {
+      "type": "Prose",
+      "markdown": "At Sahayya Finserve, we are dedicated to providing personalized lending solutions with a primary focus towards self-employed customers. We aim to bridge the gap between informal and formal sources of borrowing by offering tailor-made financial products that cater to your unique needs. Reach out to us today to learn more about how we can help you achieve your financial goals.\n\n**Why Choose Sahayya Finserve?**\n\n- Unique product offerings with customized repayment schedules and flexible due dates\n- Quick turnaround times leveraging state-of-the-art technology\n- A commitment to transparency, operational efficiency, and superior customer experience\n\n**Our Competitive Edge**\n\nWith a deep understanding of the nuances of the self- employed customer be it cash flows, collateral risks and industry wise credit cycles. Our technologically-enabled lending solutions, combined with our focus on personalized customer relationships, set us apart from our competitors in the market.\n\n***Contact us today to embark on a journey towards financial empowerment and growth with Sahayya Finserve.***\n\n***We are here to help you every step of the way.***"
+    },
+    {
+      "type": "ContactDetails",
+      "heading": "Get in Touch with Our Experts",
+      "items": [
+        {
+          "label": "Location",
+          "value": "Sahayya Finserve Private Limited\n#65, Shrinijaya Arcade,\n1st Floor, Opp Punjab National Bank,\nT Dasarahalli, Bangalore - 560057",
+          "href": "https://www.google.com/maps/search/?api=1&query=13.04394,77.51142"
+        },
+        {
+          "label": "Let's Communicate",
+          "value": "Email: contact@sahayyafinserve.com",
+          "href": "mailto:contact@sahayyafinserve.com"
+        },
+        {
+          "label": "CIN & GST",
+          "value": "CIN: U65999KA2020PTC132242\nGST: 29ABDCS3583MIZO"
+        }
+      ]
+    },
+    {
+      "type": "ContactForm",
+      "to": "contact@sahayyafinserve.com",
+      "submitLabel": "Submit"
+    },
+    {
+      "type": "BranchLocator",
+      "heading": "Find your nearest branch with our interactive branch locator",
+      "branches": [
+        {
+          "state": "Andhra Pradesh",
+          "name": "Nellore",
+          "address": "Sahayya Finserve Private Limited, 26/3,No.12A 3rd Floor, Maruthi Showroom, GNT Road, opp. Bhargavi Automobiles, near Current Office Center, Rithwik Enclave, Vedayapalem, Nellore, Andhra Pradesh 524004",
+          "lat": 14.417088751522597,
+          "lng": 79.95918628049606
+        },
+        {
+          "state": "Andhra Pradesh",
+          "name": "Ongole",
+          "address": "Sahayya Finserve Private Limited, Devathu Sriranganadham's Gupthas Mid Town ,4th Floor,Shop No 4,Ongole - 523001",
+          "lat": 15.5057,
+          "lng": 80.0499
+        },
+        {
+          "state": "Karnataka",
+          "name": "Head Office",
+          "address": "Sahayya Finserve Private Limited, #65, Shrinijaya Arcade, 1st Floor, Opp Punjab National Bank, T Dasarahalli, Bangalore - 560057",
+          "lat": 13.04394,
+          "lng": 77.51142
+        },
+        {
+          "state": "Telangana",
+          "name": "Shadnagar",
+          "address": "Sahayya Finserve Private Limited, Plot No.02, Farooq nagar, Shad Nagar, R R Dist, Telangana 509216",
+          "lat": 17.057320556647536,
+          "lng": 78.20359971035401
+        },
+        {
+          "state": "Telangana",
+          "name": "LB Nagar",
+          "address": "Sahayya Finserve Private Limited, H No:- 3-13-88 First Floor, Rajeev Gandhi Nagar, LB Nagar, Hyderabad, Telangana - 500074.",
+          "lat": 17.36132,
+          "lng": 78.55746
+        },
+        {
+          "state": "Haryana",
+          "name": "Bhiwani",
+          "address": "Sahayya Finserve Private Limited, 1st Floor,Sco 11,Huda City Center,Near CID Office,Bhiwani, Haryana - 127021",
+          "lat": 28.7929,
+          "lng": 76.1356
+        },
+        {
+          "state": "Haryana",
+          "name": "Hisar",
+          "address": "Sahayya Finserve Private Limited, SC47, 2ND Floor, Urban State 2, above Domino's, Urban Estate II, Hisar, Haryana 125001",
+          "lat": 29.135796499985855,
+          "lng": 75.74597652339973
+        }
+      ]
+    }
+  ]
+}

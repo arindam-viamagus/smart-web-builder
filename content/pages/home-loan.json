@@ -1,0 +1,81 @@
+{
+  "title": "Home Loan",
+  "description": "Home loans from Sahayya Finserve: features, eligibility criteria and the documents you need.",
+  "blocks": [
+    {
+      "type": "PageHeader",
+      "heading": "Powering Your Dreams with Personalized Home Loans",
+      "crumb": "Home Loan",
+      "image": {
+        "src": "/images/Home-Ln.png",
+        "alt": ""
+      }
+    },
+    {
+      "type": "RichText",
+      "paragraphs": [
+        "At Sahayya Finserve, we understand the importance of owning a home and we are committed to helping you achieve your dream. Our Home Loan products are tailored to suit your financial needs and make the home-buying process a seamless experience. With attractive interest rates, flexible repayment options and a hassle-free application process, our Home Loan is designed to bring you closer to the home of your dreams."
+      ]
+    },
+    {
+      "type": "FeatureList",
+      "heading": "Features and Benefits",
+      "items": [
+        {
+          "title": "Funding That Fits Your Needs",
+          "text": "Choose loan amounts ranging from ₹3 Lakhs to ₹1 Crore."
+        },
+        {
+          "title": "Attractive Interest Rates",
+          "text": "Enjoy competitive interest rates on our Home Loan products to make your dream home an affordable reality."
+        },
+        {
+          "title": "Flexible Repayment Options",
+          "text": "Choose from a range of repayment tenures to suit your financial needs and capacity."
+        },
+        {
+          "title": "Quick Processing",
+          "text": "Benefit from our swift and efficient loan processing system to receive your Home Loan approval in no time."
+        },
+        {
+          "title": "Balance Transfer Facility",
+          "text": "Transfer your existing Home Loan to Sahayya Finserve for better interest rates and repayment options"
+        },
+        {
+          "title": "Top-up Loan Facility",
+          "text": "Avail additional funding on your existing Home Loan for home improvement, renovation, or other personal needs."
+        }
+      ]
+    },
+    {
+      "type": "Checklists",
+      "groups": [
+        {
+          "heading": "Eligibility Criteria",
+          "items": [
+            "Indian resident, either salaried or self-employed",
+            "Age between 21 and 65 years",
+            "Minimum monthly income as per the applicable policy"
+          ]
+        },
+        {
+          "heading": "Required Documents:",
+          "items": [
+            "Completed application form",
+            "Identity and address proof",
+            "Income documents (salary slips, bank statements, ITR)",
+            "Property documents (sale agreement, title deeds, etc.)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Cta",
+      "heading": "Get In Touch With Our Experts",
+      "action": {
+        "label": "Contact Us",
+        "href": "/contact"
+      }
+    }
+  ]
+}

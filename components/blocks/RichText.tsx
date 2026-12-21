@@ -1,5 +1,5 @@
 import type { RichTextBlock } from "@/lib/blocks/schemas";
-import { Container, SectionHeading } from "./Container";
+import { Section, SectionHeading } from "./Container";
 
 // Groups consecutive "- " lines into one bulleted list.
 function toParts(paragraphs: string[]) {
@@ -16,15 +16,15 @@ function toParts(paragraphs: string[]) {
 
 export function RichText({ heading, paragraphs }: Omit<RichTextBlock, "type">) {
   return (
-    <Container className="py-12">
-      <div className="max-w-3xl">
+    <Section>
+      <div className="max-w-reading">
         {heading && <SectionHeading>{heading}</SectionHeading>}
-        <div className="mt-4 space-y-4 text-base leading-relaxed text-ink">
+        <div className={`prose-content ${heading ? "mt-6" : ""}`}>
           {toParts(paragraphs).map((part, i) =>
             part.kind === "p" ? (
               <p key={i}>{part.text}</p>
             ) : (
-              <ul key={i} className="list-disc space-y-1 pl-6">
+              <ul key={i}>
                 {part.items.map((item, j) => (
                   <li key={j}>{item}</li>
                 ))}
@@ -33,6 +33,6 @@ export function RichText({ heading, paragraphs }: Omit<RichTextBlock, "type">) {
           )}
         </div>
       </div>
-    </Container>
+    </Section>
   );
 }

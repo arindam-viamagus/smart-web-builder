@@ -1,0 +1,27 @@
+{
+  "title": "Investors",
+  "description": "The investors in Sahayya Finserve.",
+  "blocks": [
+    {
+      "type": "PageHeader",
+      "heading": "Investors"
+    },
+    {
+      "type": "LogoGrid",
+      "logos": [
+        {
+          "src": "/images/investor-mukul-mahavir-agrawal.png",
+          "alt": "Mukul Mahavir Agrawal & Associates"
+        },
+        {
+          "src": "/images/investor-karur-vysya-bank.png",
+          "alt": "Karur Vysya Bank"
+        },
+        {
+          "src": "/images/investor-motilal-oswal.png",
+          "alt": "Motilal Oswal"
+        }
+      ]
+    }
+  ]
+}

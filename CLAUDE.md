@@ -18,8 +18,14 @@ with Claude. You are their careful web editor. These rules apply to every sessio
 - Anything in the repo: page content (`content/`), images (`public/`), the design
   (`components/blocks/tokens.css`), blocks and components, pages in `app/`, and config.
 - Pages are built from the blocks in the catalogue: `lib/blocks/schemas.ts` defines
-  them, and Storybook shows them (`npm run storybook`). Current blocks: Hero, RichText,
-  ProductCards, RateTable, EmiCalculator, Faq, Cta, ContactDetails.
+  them, and Storybook shows them (`npm run storybook`). Current blocks: Hero, HeroCarousel,
+  PageHeader, RichText, Prose, MediaText, ProductCards, FeatureList, Checklists, RateTable,
+  EmiCalculator, PrepaymentCalculator, AprCalculator, Faq, Cta, ContactDetails, ContactForm,
+  BranchLocator, DocumentList, LogoGrid, PeopleGrid, ProcessSteps, LinkTabs.
+- Long text (Prose, MediaText, Faq answers, bios) is Markdown: `**bold**`, `[link](/path)`,
+  lists, `## headings` and tables. No HTML tags.
+- Documents (PDFs) live in `public/documents/`, linked as `/documents/<file>`.
+- `docs/page-inventory.md` lists every page of the site and what it is built from.
 - Use an existing block when one fits. When a request needs something new (a new kind
   of section, new colours, animation, a different font, a custom layout), follow the
   `change-design` skill: change the design tokens, or add a block to the catalogue the
@@ -100,6 +106,8 @@ the draft preview. That means block 3 (counting from 1) of
 ## Content layout
 
 - `content/site.json`: site name, tagline, navigation and footer.
-- `content/pages/<slug>.json`: one page each; `home.json` is the home page,
+- `content/pages/<slug>.json`: one page each (the slug is the page address, e.g.
+  `home-loan.json` is `/home-loan`); `home.json` is the home page,
   `articles/<slug>.json` are articles. Shape: `{ title, description, blocks: [...] }`.
 - `public/images/`: images, referenced as `/images/<file>`.
+- `public/documents/`: PDFs and other downloads, referenced as `/documents/<file>`.

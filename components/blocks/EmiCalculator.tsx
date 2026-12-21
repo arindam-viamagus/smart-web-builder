@@ -1,70 +1,61 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import type { EmiCalculatorBlock } from "@/lib/blocks/schemas";
-import { Container, SectionHeading } from "./Container";
-
-export function emi(principal: number, annualRate: number, years: number) {
-  const r = annualRate / 12 / 100;
-  const n = years * 12;
-  if (r === 0) return principal / n;
-  return (principal * r * (1 + r) ** n) / ((1 + r) ** n - 1);
-}
-
-const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+import { emi, inr } from "@/lib/finance";
+import { CalculatorShell, RangeField, Result, TenureUnit } from "@/components/ui/CalculatorParts";
+import { Section } from "./Container";
 
 export function EmiCalculator({
-  heading = "Estimate your monthly EMI",
-  defaultAmount = 2500000,
-  defaultRate = 9,
-  defaultYears = 20,
+  heading = "Loan Calculator",
+  defaultAmount = 500000,
+  defaultRate = 12,
+  defaultYears = 10,
   disclaimer,
 }: Partial<Omit<EmiCalculatorBlock, "type">>) {
   const [amount, setAmount] = useState(defaultAmount);
   const [rate, setRate] = useState(defaultRate);
-  const [years, setYears] = useState(defaultYears);
-  const id = useId();
-  const monthly = emi(amount, rate, years);
-  const total = monthly * years * 12;
+  const [unit, setUnit] = useState<"months" | "years">("years");
+  const [tenure, setTenure] = useState(defaultYears);
+  const months = unit === "years" ? tenure * 12 : tenure;
+  const monthly = emi(amount, rate, months);
+  const total = monthly * months;
 
-  const field = (label: string, value: number, set: (n: number) => void, min: number, max: number, step: number, fmt: string) => (
-    <div>
-      <div className="flex items-baseline justify-between">
-        <label htmlFor={`${id}-${label}`} className="text-sm font-medium text-ink">
-          {label}
-        </label>
-        <span className="text-sm font-semibold text-brand-strong">{fmt}</span>
-      </div>
-      <input
-        id={`${id}-${label}`}
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => set(Number(e.target.value))}
-        className="mt-2 w-full accent-[var(--color-brand)]"
-      />
-    </div>
-  );
+  const switchUnit = (u: "months" | "years") => {
+    if (u === unit) return;
+    setTenure(u === "months" ? tenure * 12 : Math.max(1, Math.round(tenure / 12)));
+    setUnit(u);
+  };
 
   return (
-    <Container className="py-12">
-      <SectionHeading>{heading}</SectionHeading>
-      <div className="mt-6 grid gap-6 rounded-card border border-line bg-surface p-6 md:grid-cols-[1fr_auto]">
-        <div className="space-y-6">
-          {field("Loan amount", amount, setAmount, 100000, 20000000, 50000, inr.format(amount))}
-          {field("Interest rate (% a year)", rate, setRate, 5, 20, 0.05, `${rate.toFixed(2)}%`)}
-          {field("Tenure (years)", years, setYears, 1, 30, 1, `${years} years`)}
-        </div>
-        <div className="flex min-w-56 flex-col justify-center rounded-card bg-brand-soft p-6" aria-live="polite">
-          <p className="text-sm text-muted">Monthly EMI</p>
-          <p className="text-3xl font-semibold text-brand-strong">{inr.format(Math.round(monthly))}</p>
-          <p className="mt-4 text-sm text-muted">Total payable</p>
-          <p className="text-lg font-semibold text-ink">{inr.format(Math.round(total))}</p>
-        </div>
-      </div>
-      {disclaimer && <p className="mt-3 text-xs leading-relaxed text-muted">{disclaimer}</p>}
-    </Container>
+    <Section tone="subtle">
+      <CalculatorShell
+        heading={heading}
+        disclaimer={disclaimer}
+        inputs={
+          <>
+            <RangeField label="Loan Amount (Rs)" prefix="₹" value={amount} onChange={setAmount} min={50000} max={100000000} step={50000} showWords />
+            <RangeField
+              label="Loan Tenure"
+              value={tenure}
+              onChange={setTenure}
+              min={unit === "years" ? 1 : 12}
+              max={unit === "years" ? 20 : 240}
+              step={1}
+              suffix={unit === "years" ? "yrs" : "mo"}
+              addon={<TenureUnit unit={unit} onChange={switchUnit} />}
+            />
+            <RangeField label="Rate of Interest (%)" suffix="%" value={rate} onChange={setRate} min={1} max={30} step={0.05} />
+          </>
+        }
+        results={
+          <>
+            <Result label="Monthly EMI" value={inr(monthly)} large />
+            <Result label="Total interest" value={inr(total - amount)} />
+            <Result label="Total amount payable" value={inr(total)} />
+          </>
+        }
+      />
+    </Section>
   );
 }

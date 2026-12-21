@@ -1,0 +1,38 @@
+{
+  "title": "Customer Grievance",
+  "description": "How to raise a complaint with Sahayya Finserve, and how to escalate it to the Grievance Redressal Officer, the Principal Nodal Officer and the RBI Ombudsman.",
+  "blocks": [
+    {
+      "type": "PageHeader",
+      "heading": "Grievance Redressal Policy",
+      "crumb": "Customer Grievance"
+    },
+    {
+      "type": "Prose",
+      "markdown": "## Introduction\n\nSahayya Finserve Private Limited is firmly committed to customer satisfaction and service, recognizing its crucial role in the sustained growth of the business. The company’s primary goals are to provide prompt, excellent, and efficient customer service to achieve high levels of customer satisfaction.\n\nIn order to make the redressal mechanism more meaningful and effective, a structured procedure has been drafted. This document outlines the internal policy for managing customer complaints, detailing the various avenues for filing complaints, securing resolutions from the relevant department, and ensuring customers receive responses in a timely manner. The complaint redressal process includes a review mechanism to help reduce the likelihood of similar issues arising in the future."
+    },
+    {
+      "type": "Faq",
+      "heading": "Grievance Redressal Mechanism:",
+      "intro": "If a customer believes that we have not lived up to our commitment, we guarantee a prompt and thorough resolution of their complaint to their satisfaction. Customers can register their complaint by following the steps outlined below.",
+      "items": [
+        {
+          "q": "Stage 1 - Customer Service Channels to Register Grievances",
+          "a": "- Customers can email us at [customercare@sahayyafinserve.com](mailto:customercare@sahayyafinserve.com) between Monday to Friday between 10:00 am to 6:00 pm.\n- Customers can Visit at our head office or your nearest branch.\n- Customers can write to us at the following address\n\nCustomer Service Department\n**Sahayya Finserve Private Limited**\n#65, Shrinijaya Arcade,\n1st Floor, Opp Punjab National Bank,\nT Dasarahalli, Bangalore – 560057\n\nWe request Existing Customers to please quote your Loan Account Number to our Customer Support Officer when you Email or visit your nearest branch. We assure a reply / acknowledgement to call within 3 working days. We assure a reply/acknowledgement to letters/emails received through this channel within 10 working days."
+        },
+        {
+          "q": "Stage 2 - Approaching Grievance Redressal Officer",
+          "a": "- If the customer is not satisfied with the resolution provided by customer service representatives, or doesn’t receive any response within 10 working days, the customer can write, mail or call to the grievance redressal officer of the Company. The name and contact of the Grievance Redressal Officer are as follows:\n  Mr. Srivatsan Bhaskaran\n  **Sahayya Finserve Private Limited**\n  #65, Shrinijaya Arcade,\n  1st Floor, Opp Punjab National Bank,\n  T Dasarahalli, Bangalore – 560057\n  Email Id: [grievance.officer@sahayyafinserve.com](mailto:grievance.officer@sahayyafinserve.com)\n  Upon examination of the complaint, the Grievance Redressal Officer assures a reply/acknowledgement to letters/emails received through this channel within 10 working days."
+        },
+        {
+          "q": "Stage 3 - Approaching Principal Nodal Officer",
+          "a": "If the customer is not satisfied with the resolution provided by the Grievance Redressal Officer,or doesn’t receive any response within 10 working days customer can write, mail to the Principal Nodal Officer of the Company. The name and contact of the Principal Nodal Officer are as follows:\n\nMr. Rohith Balakrishnan\n**Sahayya Finserve Private Limited**\n#65, Shrinijaya Arcade,\n1st Floor, Opp Punjab National Bank,\nT Dasarahalli, Bangalore – 560057\n\nEmail Id: [sfpl.nodalofficer@sahayyafinserve.com](mailto:sfpl.nodalofficer@sahayyafinserve.com)"
+        },
+        {
+          "q": "Stage 4 - Escalation To RBI Ombudsman",
+          "a": "If complaint is not redressed within a period of 30 days, customer may approach and lodge a complaint to the Integrated RBI Ombudsman office.\n\n- Complaint lodging portal of the Ombudsman: [https://cms.rbi.org.in](https://cms.rbi.org.in/)\n- Complaint letter can be sent to the below mentioned address:\n  **Centralised Receipt and Processing Centre,**\n  Reserve Bank of India, 4th Floor, Sector 17,\n  Chandigarh – 160017"
+        }
+      ]
+    }
+  ]
+}

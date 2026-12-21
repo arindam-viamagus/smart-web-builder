@@ -1,0 +1,20 @@
+{
+  "title": "Our Vision",
+  "description": "The vision of Sahayya Finserve: comprehensive, tech-enabled and personalised financial solutions for India's self-employed.",
+  "blocks": [
+    {
+      "type": "PageHeader",
+      "heading": "Empowering Dreams Through Tech-Enabled and Personalized Lending Solutions",
+      "crumb": "Vision"
+    },
+    {
+      "type": "RichText",
+      "heading": "Our Vision",
+      "paragraphs": [
+        "At Sahayya Finserve, our vision is to empower the self-employed segment in India by offering comprehensive financial solutions tailored to their unique needs. With a strong focus on risk management, we aim to bridge the credit gap through a branch-led model, backed by a technologically driven infrastructure that ensures efficiency and transparency.",
+        "Our goal is to transform the financial landscape by providing a superior customer experience through personalized relationships and custom-made products, helping them transition from informal sources of borrowing to formal credit facilities.",
+        "As we progress, we envision Sahayya Finserve as a pioneer in the financial services sector, committed to fostering financial inclusion and uplifting millions of self-employed individuals by enabling access to affordable and reliable financial solutions."
+      ]
+    }
+  ]
+}

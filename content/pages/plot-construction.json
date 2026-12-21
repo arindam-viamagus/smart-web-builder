@@ -1,0 +1,82 @@
+{
+  "title": "Plot Purchase + Construction Loan",
+  "description": "Plot purchase and construction loans from Sahayya Finserve: features, eligibility criteria and the documents you need.",
+  "blocks": [
+    {
+      "type": "PageHeader",
+      "heading": "Build Your Dream Home With Custom, Transparent, Reliable Financing Solutions",
+      "crumb": "Plot Purchase + Construction Loan",
+      "image": {
+        "src": "/images/Plot-Construction-2.png",
+        "alt": ""
+      }
+    },
+    {
+      "type": "RichText",
+      "paragraphs": [
+        "At Sahayya Finserve, we recognize the significance of building your dream home, and we are dedicated to assisting you in making it a reality. Our Plot + Construction Loan is specifically designed to meet your financial needs and make the entire process of purchasing a residential plot and constructing your dream home a seamless experience. With competitive interest rates, flexible repayment options, and a hassle-free application process, our Plot + Construction Loan brings you closer to the home you’ve always envisioned."
+      ]
+    },
+    {
+      "type": "FeatureList",
+      "heading": "Features and Benefits",
+      "items": [
+        {
+          "title": "Funding That Fits Your Needs",
+          "text": "Choose loan amounts ranging from ₹3 Lakhs to ₹1 Crore."
+        },
+        {
+          "title": "Attractive Interest Rates",
+          "text": "Benefit from competitive interest rates on our Plot + Construction Loan to make your dream home more affordable."
+        },
+        {
+          "title": "Flexible Repayment Options",
+          "text": "Select from a variety of repayment tenures to fit your financial requirements and capabilities."
+        },
+        {
+          "title": "Simplified Documentation",
+          "text": "Enjoy a stress-free application process with minimal documentation needed."
+        },
+        {
+          "title": "Quick Processing",
+          "text": "Experience our fast and efficient loan processing system to obtain your Plot + Construction Loan approval promptly."
+        },
+        {
+          "title": "Customized Loan Solutions",
+          "text": "Receive personalized loan plans tailored to your unique needs and preferences."
+        }
+      ]
+    },
+    {
+      "type": "Checklists",
+      "groups": [
+        {
+          "heading": "Eligibility Criteria",
+          "items": [
+            "Indian resident, either salaried or self-employed",
+            "Age between 21 and 65 years",
+            "Minimum monthly income as per the applicable policy",
+            "Good credit score"
+          ]
+        },
+        {
+          "heading": "Required Documents:",
+          "items": [
+            "Completed application form",
+            "Identity and address proof",
+            "Income documents (salary slips, bank statements, ITR)",
+            "Property documents (sale agreement, title deeds, etc.)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Cta",
+      "heading": "Get In Touch With Our Experts",
+      "action": {
+        "label": "Contact Us",
+        "href": "/contact"
+      }
+    }
+  ]
+}

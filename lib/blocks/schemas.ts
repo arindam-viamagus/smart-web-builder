@@ -4,13 +4,27 @@
 import { z } from "zod";
 
 const text = (max: number) => z.string().trim().min(1).max(max);
+
 const href = z
   .string()
-  .regex(/^(\/[a-z0-9\-/#?=&]*|https:\/\/\S+|tel:\+?[0-9 ]+|mailto:\S+)$/i, {
-    message: "Links must be a site path like /home-loans, an https:// URL, tel: or mailto:",
+  .regex(/^(\/[a-z0-9\-/#?=&._%]*|https:\/\/\S+|tel:\+?[0-9 ]+|mailto:\S+)$/i, {
+    message: "Links must be a site path like /home-loan, an https:// URL, tel: or mailto:",
   });
 
-export const link = z.object({ label: text(40), href });
+// Markdown: paragraphs, **bold**, [links](/path), lists, ## headings and | tables |.
+// Raw HTML is not allowed, so pages can't carry one-off markup.
+const markdown = (max: number) =>
+  text(max).refine((s) => !/<\/?[a-z][\w-]*(\s[^>]*)?>/i.test(s), {
+    message: "Use Markdown, not HTML tags",
+  });
+
+// Images live in public/images and are referenced as /images/<file>.
+export const image = z.object({
+  src: z.string().regex(/^\/images\/[A-Za-z0-9._\-/]+$/, { message: "Images must be /images/<file>" }),
+  alt: z.string().trim().max(200), // empty only for purely decorative images
+});
+
+export const link = z.object({ label: text(140), href });
 
 export const heroSchema = z.object({
   type: z.literal("Hero"),
@@ -22,11 +36,54 @@ export const heroSchema = z.object({
   tone: z.enum(["light", "brand"]).default("light"),
 });
 
+// Home page opener: up to five slides the visitor steps through. No autoplay.
+export const heroCarouselSchema = z.object({
+  type: z.literal("HeroCarousel"),
+  slides: z
+    .array(
+      z.object({
+        eyebrow: text(120).optional(),
+        heading: text(120),
+        body: text(280).optional(),
+        action: link.optional(),
+        image,
+      }),
+    )
+    .min(1)
+    .max(5),
+});
+
+// Opener for every inner page: title, breadcrumb and an optional photo band.
+export const pageHeaderSchema = z.object({
+  type: z.literal("PageHeader"),
+  heading: text(140),
+  crumb: text(80).optional(), // the breadcrumb label for this page; defaults to the heading
+  image: image.optional(),
+});
+
 export const richTextSchema = z.object({
   type: z.literal("RichText"),
   heading: text(90).optional(),
   // Plain paragraphs. A line starting with "- " becomes a bullet.
   paragraphs: z.array(text(1200)).min(1).max(30),
+});
+
+// Long documents: policies, MITC, Fair Practice Code, terms.
+export const proseSchema = z.object({
+  type: z.literal("Prose"),
+  heading: text(140).optional(),
+  markdown: markdown(250000),
+  lang: z.enum(["en", "hi", "kn", "ta", "te", "ml"]).default("en"),
+});
+
+// Text beside an image. Tone "brand" puts it on the navy band.
+export const mediaTextSchema = z.object({
+  type: z.literal("MediaText"),
+  heading: text(140).optional(),
+  markdown: markdown(4000).optional(),
+  image,
+  imagePosition: z.enum(["left", "right"]).default("left"),
+  tone: z.enum(["default", "subtle", "brand"]).default("default"),
 });
 
 export const productCardsSchema = z.object({
@@ -36,13 +93,30 @@ export const productCardsSchema = z.object({
     .array(
       z.object({
         title: text(60),
-        summary: text(220),
+        summary: text(220).optional(),
+        image: image.optional(),
         points: z.array(text(90)).max(5).default([]),
         link: link.optional(),
       }),
     )
     .min(1)
     .max(6),
+});
+
+// "Features and benefits": a title and a sentence each.
+export const featureListSchema = z.object({
+  type: z.literal("FeatureList"),
+  heading: text(90).optional(),
+  items: z.array(z.object({ title: text(80), text: text(400) })).min(1).max(12),
+});
+
+// Side-by-side checklists, e.g. eligibility and required documents.
+export const checklistsSchema = z.object({
+  type: z.literal("Checklists"),
+  groups: z
+    .array(z.object({ heading: text(90), items: z.array(text(200)).min(1).max(15) }))
+    .min(1)
+    .max(3),
 });
 
 // Rates are legal claims. The note is required so every rate shown says
@@ -55,21 +129,37 @@ export const rateTableSchema = z.object({
   note: text(300),
 });
 
+const calculatorDisclaimer = text(400).default(
+  "*All figures are indicative and based on the details entered.",
+);
+
 export const emiCalculatorSchema = z.object({
   type: z.literal("EmiCalculator"),
-  heading: text(90).default("Estimate your monthly EMI"),
-  defaultAmount: z.number().int().min(100000).max(100000000).default(2500000),
-  defaultRate: z.number().min(1).max(30).default(9),
-  defaultYears: z.number().int().min(1).max(30).default(20),
-  disclaimer: text(300).default(
-    "This is an estimate for illustration only. Your actual rate and EMI depend on eligibility and are confirmed in your sanction letter.",
-  ),
+  heading: text(90).default("Loan Calculator"),
+  defaultAmount: z.number().int().min(50000).max(100000000).default(500000),
+  defaultRate: z.number().min(1).max(30).default(12),
+  defaultYears: z.number().int().min(1).max(30).default(10),
+  disclaimer: calculatorDisclaimer,
+});
+
+export const prepaymentCalculatorSchema = z.object({
+  type: z.literal("PrepaymentCalculator"),
+  heading: text(90).default("Loan Calculator"),
+  disclaimer: calculatorDisclaimer,
+});
+
+export const aprCalculatorSchema = z.object({
+  type: z.literal("AprCalculator"),
+  heading: text(90).default("Loan APR Calculator"),
+  disclaimer: calculatorDisclaimer,
 });
 
 export const faqSchema = z.object({
   type: z.literal("Faq"),
   heading: text(90).default("Frequently asked questions"),
-  items: z.array(z.object({ q: text(160), a: text(1200) })).min(1).max(30),
+  intro: markdown(1500).optional(),
+  // Answers are Markdown, so they can carry lists, addresses and links.
+  items: z.array(z.object({ q: text(160), a: markdown(5000) })).min(1).max(30),
 });
 
 export const ctaSchema = z.object({
@@ -83,20 +173,119 @@ export const contactDetailsSchema = z.object({
   type: z.literal("ContactDetails"),
   heading: text(90).default("Contact us"),
   items: z
-    .array(z.object({ label: text(40), value: text(200), href: href.optional() }))
+    // A new line in value starts a new line on the page (addresses).
+    .array(z.object({ label: text(40), value: text(400), href: href.optional() }))
     .min(1)
     .max(12),
 });
 
+// Opens the visitor's own email app with the message filled in. Nothing is stored.
+export const contactFormSchema = z.object({
+  type: z.literal("ContactForm"),
+  heading: text(90).optional(),
+  to: z.string().email(),
+  submitLabel: text(30).default("Submit"),
+});
+
+export const branchLocatorSchema = z.object({
+  type: z.literal("BranchLocator"),
+  heading: text(120),
+  branches: z
+    .array(
+      z.object({
+        state: text(40),
+        name: text(60),
+        address: text(300),
+        lat: z.number().min(-90).max(90),
+        lng: z.number().min(-180).max(180),
+      }),
+    )
+    .min(1)
+    .max(100),
+});
+
+// Downloads: policies, agreements, annual returns.
+export const documentListSchema = z.object({
+  type: z.literal("DocumentList"),
+  heading: text(120).optional(),
+  groups: z
+    .array(z.object({ heading: text(90).optional(), items: z.array(link).min(1).max(40) }))
+    .min(1)
+    .max(20),
+  columns: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(1),
+});
+
+export const logoGridSchema = z.object({
+  type: z.literal("LogoGrid"),
+  heading: text(90).optional(),
+  logos: z.array(image.extend({ alt: text(120) })).min(1).max(24),
+});
+
+// Team and board: photo cards that open a full biography.
+export const peopleGridSchema = z.object({
+  type: z.literal("PeopleGrid"),
+  heading: text(90).optional(),
+  people: z
+    .array(
+      z.object({
+        name: text(80),
+        role: text(120),
+        image: image.optional(),
+        bio: markdown(6000).optional(),
+      }),
+    )
+    .min(1)
+    .max(40),
+});
+
+// A numbered process, e.g. the grievance escalation path.
+export const processStepsSchema = z.object({
+  type: z.literal("ProcessSteps"),
+  heading: text(120).optional(),
+  steps: z
+    .array(
+      z.object({
+        marker: text(3).optional(), // shown in the circle; defaults to the step number
+        title: text(120),
+        details: z.array(text(240)).max(6).default([]),
+        note: text(160).optional(), // shown after the step, e.g. when to escalate
+      }),
+    )
+    .min(2)
+    .max(10),
+});
+
+// A row of links between versions of one document (e.g. languages).
+export const linkTabsSchema = z.object({
+  type: z.literal("LinkTabs"),
+  label: text(60),
+  items: z.array(link).min(2).max(10),
+});
+
 export const blockSchema = z.discriminatedUnion("type", [
   heroSchema,
+  heroCarouselSchema,
+  pageHeaderSchema,
   richTextSchema,
+  proseSchema,
+  mediaTextSchema,
   productCardsSchema,
+  featureListSchema,
+  checklistsSchema,
   rateTableSchema,
   emiCalculatorSchema,
+  prepaymentCalculatorSchema,
+  aprCalculatorSchema,
   faqSchema,
   ctaSchema,
   contactDetailsSchema,
+  contactFormSchema,
+  branchLocatorSchema,
+  documentListSchema,
+  logoGridSchema,
+  peopleGridSchema,
+  processStepsSchema,
+  linkTabsSchema,
 ]);
 
 export const pageSchema = z.object({
@@ -105,11 +294,22 @@ export const pageSchema = z.object({
   blocks: z.array(blockSchema).min(1).max(40),
 });
 
+const navChild = link.extend({ children: z.array(link).max(10).optional() });
+export const navItem = z.object({
+  label: text(40),
+  href: href.optional(), // optional for a menu that only opens a dropdown
+  children: z.array(navChild).max(12).optional(),
+});
+
 export const siteSchema = z.object({
   name: text(60),
   tagline: text(120),
-  nav: z.array(link).min(1).max(8),
+  logo: image,
+  nav: z.array(navItem).min(1).max(8),
   footer: z.object({
+    address: z.array(text(120)).min(1).max(6),
+    email: z.string().email(),
+    social: z.array(link).max(6).default([]),
     columns: z.array(z.object({ heading: text(40), links: z.array(link).max(10) })).max(4),
     legal: z.array(text(400)).max(8),
   }),
@@ -123,13 +323,31 @@ export type Block = z.infer<typeof blockSchema>;
 export type BlockType = Block["type"];
 export type Page = z.infer<typeof pageSchema>;
 export type Site = z.infer<typeof siteSchema>;
+export type NavItem = z.infer<typeof navItem>;
+export type ImageRef = z.infer<typeof image>;
+export type LinkRef = z.infer<typeof link>;
 export type HeroBlock = z.infer<typeof heroSchema>;
+export type HeroCarouselBlock = z.infer<typeof heroCarouselSchema>;
+export type PageHeaderBlock = z.infer<typeof pageHeaderSchema>;
 export type RichTextBlock = z.infer<typeof richTextSchema>;
+export type ProseBlock = z.infer<typeof proseSchema>;
+export type MediaTextBlock = z.infer<typeof mediaTextSchema>;
 export type ProductCardsBlock = z.infer<typeof productCardsSchema>;
+export type FeatureListBlock = z.infer<typeof featureListSchema>;
+export type ChecklistsBlock = z.infer<typeof checklistsSchema>;
 export type RateTableBlock = z.infer<typeof rateTableSchema>;
 export type EmiCalculatorBlock = z.infer<typeof emiCalculatorSchema>;
+export type PrepaymentCalculatorBlock = z.infer<typeof prepaymentCalculatorSchema>;
+export type AprCalculatorBlock = z.infer<typeof aprCalculatorSchema>;
 export type FaqBlock = z.infer<typeof faqSchema>;
 export type CtaBlock = z.infer<typeof ctaSchema>;
 export type ContactDetailsBlock = z.infer<typeof contactDetailsSchema>;
+export type ContactFormBlock = z.infer<typeof contactFormSchema>;
+export type BranchLocatorBlock = z.infer<typeof branchLocatorSchema>;
+export type DocumentListBlock = z.infer<typeof documentListSchema>;
+export type LogoGridBlock = z.infer<typeof logoGridSchema>;
+export type PeopleGridBlock = z.infer<typeof peopleGridSchema>;
+export type ProcessStepsBlock = z.infer<typeof processStepsSchema>;
+export type LinkTabsBlock = z.infer<typeof linkTabsSchema>;
 
 export const BLOCK_TYPES = blockSchema.options.map((o) => o.shape.type.value);

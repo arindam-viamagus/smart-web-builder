@@ -1,0 +1,71 @@
+{
+  "title": "Customer Grievance Redressal Mechanism",
+  "description": "The steps to raise and escalate a complaint with Sahayya Finserve, from customer care to the RBI Ombudsman.",
+  "blocks": [
+    {
+      "type": "PageHeader",
+      "heading": "Grievance Redressal Mechanism",
+      "crumb": "Customer Grievance Redressal"
+    },
+    {
+      "type": "ProcessSteps",
+      "steps": [
+        {
+          "marker": "1",
+          "title": "Customers Registers Complaint",
+          "details": []
+        },
+        {
+          "marker": "A",
+          "title": "Customer Care/ Customer Support Officer/ Sales Manager",
+          "details": [
+            "Phone/Email/Walk in",
+            "Complaint acknowldeged with a Ticket / Reference Number",
+            "Resolution Timeline : Email/ Walk-in : 10 Working Days",
+            "Call : 3 Working Days"
+          ],
+          "note": "If not resolved/dissatisfied Escalate to B"
+        },
+        {
+          "marker": "B",
+          "title": "Grievance Redressal Officer",
+          "details": [
+            "Reviews entire case compliant and provides written response to the letter/email",
+            "Resolution Timeline : 10 Working Days"
+          ],
+          "note": "If not resolved/dissatisfied Escalate to C"
+        },
+        {
+          "marker": "C",
+          "title": "Principal Nodal Officer",
+          "details": [
+            "Ensures comprehensive review and decision",
+            "Resolution Timeline : 30 Working Days"
+          ],
+          "note": "If still unresolved Escalate to D"
+        },
+        {
+          "marker": "D",
+          "title": "RBI - Compliant to the Ombudsman (via Daksh Portal)",
+          "details": [
+            "File Compliant through the DAKSH",
+            "RBI Reviews & Disposes the Compliant"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "DocumentList",
+      "groups": [
+        {
+          "items": [
+            {
+              "label": "Grievance Redressal Mechanism",
+              "href": "/documents/Grievance-Redressal-Mechanism.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

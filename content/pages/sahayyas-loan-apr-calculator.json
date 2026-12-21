@@ -1,0 +1,61 @@
+{
+  "title": "Sahayya Loan APR Calculator",
+  "description": "Work out the Annual Percentage Rate (APR) of a loan, including upfront charges. All figures are indicative.",
+  "blocks": [
+    {
+      "type": "PageHeader",
+      "heading": "Sahayya Loan APR Calculator"
+    },
+    {
+      "type": "Prose",
+      "heading": "What is the Annual Percentage Rate (APR)?",
+      "markdown": "The Annual Percentage Rate (APR) shows the total yearly cost of your loan. It combines the interest rate with the charges you pay when the loan is sanctioned, such as processing fees, so you can see the true cost of borrowing and compare loan offers on a like-for-like basis."
+    },
+    {
+      "type": "FeatureList",
+      "heading": "Features of Our Loan APR Calculator",
+      "items": [
+        {
+          "title": "Quick and Easy",
+          "text": "Enter your loan amount, tenure, interest rate and upfront charges to see your APR instantly."
+        },
+        {
+          "title": "Complete Cost View",
+          "text": "See how one-time charges, such as processing fees, affect the annual cost of your loan."
+        },
+        {
+          "title": "EMI Included",
+          "text": "View your monthly EMI, the amount you receive and the total amount payable alongside the APR."
+        },
+        {
+          "title": "Compare with Confidence",
+          "text": "Use the APR to compare loan offers on a like-for-like basis."
+        }
+      ]
+    },
+    {
+      "type": "AprCalculator",
+      "heading": "Loan APR Calculator",
+      "disclaimer": "*All figures are indicative and based on the details entered."
+    },
+    {
+      "type": "Faq",
+      "heading": "FAQ",
+      "items": [
+        {
+          "q": "How is the APR calculated?",
+          "a": "The calculator first works out your monthly EMI from the loan amount, tenure and interest rate. It then finds the rate at which the EMIs you repay equal the amount you actually receive, which is the loan amount minus the upfront charges. That monthly rate, multiplied by 12, is shown as the APR."
+        },
+        {
+          "q": "Why is my APR higher than the interest rate?",
+          "a": "Upfront charges reduce the amount you actually receive, while your EMIs stay the same. This increases the effective cost of the loan, so the APR is higher than the interest rate. If there are no upfront charges, the APR is the same as the interest rate."
+        }
+      ]
+    },
+    {
+      "type": "Prose",
+      "heading": "Know the True Cost of Your Loan",
+      "markdown": "The APR shown by this calculator is indicative and based on the details you enter. Your actual APR will be shared in the Key Fact Statement at the time of loan sanction and may vary based on the charges applicable to your loan. It does not include stamp duty or contingent charges such as penal charges or late payment fees."
+    }
+  ]
+}
