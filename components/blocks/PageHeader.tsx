@@ -28,7 +28,7 @@ export function PageHeader({ heading, crumb, image }: Omit<PageHeaderBlock, "typ
     return (
       <div className="relative bg-surface">
         <div className="relative aspect-[16/7] lg:absolute lg:inset-0 lg:aspect-auto">
-          <Picture image={image} sizes="100vw" priority className="object-[90%_center]" />
+          <Picture image={image} sizes="100vw" preload className="object-[90%_center]" />
         </div>
         <Container className="relative">
           <div className="max-w-xl py-8 lg:flex lg:min-h-[22rem] lg:flex-col lg:justify-center lg:py-12">

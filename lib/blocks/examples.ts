@@ -29,14 +29,14 @@ export const examples: Examples = {
     TwoSlides: {
       type: "HeroCarousel",
       slides: [
-        { eyebrow: "Sample eyebrow | Second point", heading: "Sample opening line for the home page", action: { label: "Contact Us", href: "/contact" }, image: { src: "/images/2-3.png", alt: "" } },
-        { heading: "A second slide", body: "Sample supporting sentence.", action: { label: "Contact Us", href: "/contact" }, image: { src: "/images/banner2.png", alt: "" } },
+        { eyebrow: "Sample eyebrow | Second point", heading: "Sample opening line for the home page", action: { label: "Contact Us", href: "/contact" }, image: { src: "/images/2-3.webp", alt: "" } },
+        { heading: "A second slide", body: "Sample supporting sentence.", action: { label: "Contact Us", href: "/contact" }, image: { src: "/images/banner2.webp", alt: "" } },
       ],
     },
   },
   PageHeader: {
     Plain: { type: "PageHeader", heading: "Sample page title", crumb: "Sample page" },
-    WithImage: { type: "PageHeader", heading: "Sample product headline over a photo banner", crumb: "Home Loan", image: { src: "/images/Home-Ln.png", alt: "" } },
+    WithImage: { type: "PageHeader", heading: "Sample product headline over a photo banner", crumb: "Home Loan", image: { src: "/images/Home-Ln.webp", alt: "" } },
   },
   Prose: {
     Document: {
@@ -46,8 +46,8 @@ export const examples: Examples = {
     },
   },
   MediaText: {
-    Default: { type: "MediaText", heading: "Sample heading", markdown: "- Sample point one\n- Sample point two", image: { src: "/images/why-sahayya.png", alt: "Sample description of the photo" }, imagePosition: "right", tone: "subtle" },
-    Brand: { type: "MediaText", heading: "Sample statement on the brand band", image: { src: "/images/MAP-4-states-7-branches.png", alt: "Sample map" }, imagePosition: "right", tone: "brand" },
+    Default: { type: "MediaText", heading: "Sample heading", markdown: "- Sample point one\n- Sample point two", image: { src: "/images/why-sahayya.webp", alt: "Sample description of the photo" }, imagePosition: "right", tone: "subtle" },
+    Brand: { type: "MediaText", heading: "Sample statement on the brand band", image: { src: "/images/MAP-4-states-7-branches.webp", alt: "Sample map" }, imagePosition: "right", tone: "brand" },
   },
   FeatureList: {
     Default: {
@@ -100,13 +100,13 @@ export const examples: Examples = {
     },
   },
   LogoGrid: {
-    Default: { type: "LogoGrid", logos: [{ src: "/images/investor-karur-vysya-bank.png", alt: "Sample company" }, { src: "/images/investor-motilal-oswal.png", alt: "Sample company" }] },
+    Default: { type: "LogoGrid", logos: [{ src: "/images/investor-karur-vysya-bank.webp", alt: "Sample company" }, { src: "/images/investor-motilal-oswal.webp", alt: "Sample company" }] },
   },
   PeopleGrid: {
     Default: {
       type: "PeopleGrid",
       people: [
-        { name: "Sample Name", role: "Sample role", image: { src: "/images/Sai-Sravan.png", alt: "Sample Name" }, bio: "Sample biography paragraph.\n\nA second paragraph." },
+        { name: "Sample Name", role: "Sample role", image: { src: "/images/Sai-Sravan.webp", alt: "Sample Name" }, bio: "Sample biography paragraph.\n\nA second paragraph." },
         { name: "No Photo", role: "Sample role" },
       ],
     },
@@ -145,7 +145,7 @@ export const examples: Examples = {
       type: "ProductCards",
       heading: "Our loans",
       cards: [
-        { title: "Home loan", summary: "Sample summary of the product.", image: { src: "/images/homeloan-sec-768x456.png", alt: "" }, points: ["Sample point", "Sample point"], link: { label: "Learn more", href: "/home-loans" } },
+        { title: "Home loan", summary: "Sample summary of the product.", image: { src: "/images/homeloan-sec-768x456.webp", alt: "" }, points: ["Sample point", "Sample point"], link: { label: "Learn more", href: "/home-loans" } },
         { title: "Home improvement loan", summary: "Sample summary of the product.", points: ["Sample point"], link: { label: "Learn more", href: "/home-improvement" } },
         { title: "Loan against property", summary: "Sample summary of the product.", points: [], link: { label: "Learn more", href: "/lap" } },
       ],

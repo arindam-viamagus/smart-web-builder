@@ -7,13 +7,15 @@ export function Picture({
   image,
   sizes,
   fit = "cover",
-  priority = false,
+  preload = false,
   className = "",
 }: {
   image: ImageRef;
   sizes: string;
   fit?: "cover" | "contain";
-  priority?: boolean;
+  // For the main banner at the top of a page (the largest thing on the first screen):
+  // preloaded and fetched ahead of other images.
+  preload?: boolean;
   className?: string;
 }) {
   return (
@@ -22,7 +24,8 @@ export function Picture({
       alt={image.alt}
       fill
       sizes={sizes}
-      priority={priority}
+      preload={preload}
+      fetchPriority={preload ? "high" : undefined}
       className={`${fit === "cover" ? "object-cover" : "object-contain"} ${className}`}
     />
   );

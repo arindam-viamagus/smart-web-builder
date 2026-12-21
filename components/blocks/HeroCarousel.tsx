@@ -23,7 +23,7 @@ export function HeroCarousel({ slides }: Omit<HeroCarouselBlock, "type">) {
           className="relative"
         >
           <div className="relative aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
-            <Picture image={slide.image} sizes="100vw" priority={i === 0} className="object-[85%_center]" />
+            <Picture image={slide.image} sizes="100vw" preload={i === 0} className="object-[85%_center]" />
           </div>
           <Container className="relative">
             <div className="max-w-xl py-10 lg:flex lg:min-h-[34rem] lg:flex-col lg:justify-center lg:py-16">

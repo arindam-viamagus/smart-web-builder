@@ -11,7 +11,7 @@ export function SiteHeader({ site }: { site: Site }) {
       </a>
       <nav aria-label="Main" className="relative mx-auto flex h-header w-full max-w-page items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" className="shrink-0" aria-label={`${site.name}, home`}>
-          <Image src={site.logo.src} alt="" width={190} height={41} priority className="h-9 w-auto sm:h-10" />
+          <Image src={site.logo.src} alt="" width={190} height={41} loading="eager" className="h-9 w-auto sm:h-10" />
         </Link>
         <DesktopNav nav={site.nav} />
         <MobileNav nav={site.nav} />
