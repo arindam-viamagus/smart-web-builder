@@ -71,11 +71,11 @@ Both projects are in the `creativearindams-projects` team and connected to
    (Deployments → … → Redeploy) or push to `draft`.
 4. **Draft password:** `proxy.ts` shows a password page and then sets a 30-day signed
    cookie. Changing `DRAFT_PASSWORD` signs everyone out.
-5. **Settings → Deployment Protection:** Vercel Authentication covers preview deployments,
-   and now the draft address too, so a visitor not signed in to the Vercel team gets Vercel's
-   sign-in before the draft password page. **Kept on by decision (2026-12-21):** anyone who
-   opens the draft (the site owner included) needs to be a member of the Vercel team. Turning it
-   off would leave the draft password page as the only lock.
+5. **Settings → Deployment Protection:** Vercel Authentication is **off** for the draft
+   project, by the site owner's decision (2026-12-21, reversing the earlier decision that day to
+   keep it on). Visitors go straight to the draft password page, which is now the only lock on
+   the draft: keep `DRAFT_PASSWORD` long and share it carefully, and change it to sign everyone
+   out if it leaks. To restore the Vercel sign-in, turn **Require Log In** back on there.
 
 ### Plan
 
