@@ -3,7 +3,7 @@
 //
 //   publish "<plain-English note>"  tag the draft as the next version; CI merges it to main (live)
 //   versions                        list published versions with their notes
-//   rollback <vN>                   ask CI to restore live content to version vN
+//   rollback <vN>                   ask CI to restore the live site to version vN
 //   discard-draft                   throw away unpublished draft edits
 import { execFileSync } from "node:child_process";
 
@@ -33,7 +33,7 @@ switch (cmd) {
     const note = rest.join(" ").trim();
     if (!note) fail('Give a short note, e.g. publish "New FAQ, rate table updated"');
     requireCleanDraft();
-    run("npm", ["run", "-s", "check:blocks"]);
+    run("npm", ["run", "-s", "check"]);
     run("git", ["push", "origin", DRAFT]);
     const latest = versionTags()[0];
     const next = `v${latest ? Number(latest.slice(1)) + 1 : 1}`;

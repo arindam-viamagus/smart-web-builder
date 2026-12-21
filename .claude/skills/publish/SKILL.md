@@ -6,8 +6,8 @@ description: Publish the draft to the live website as a new numbered version, li
 # Publish, versions and discarding the draft
 
 ## Publish
-1. Show what will go live: `git fetch origin && git diff --stat origin/main...draft -- content public`
-   and summarise it in plain words (pages and sections changed). Don't show the diff.
+1. Show what will go live: `git fetch origin && git diff --stat origin/main...draft`
+   and summarise it in plain words (pages, sections and design changes). Don't show the diff.
 2. Ask the person to confirm, and agree a short note ("New FAQ, rate updated").
 3. Run `npm run publish:site -- "<note>"`. It checks the content, pushes the draft
    and creates the next version tag (v1, v2, …). CI then merges it into the live site.

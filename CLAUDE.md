@@ -15,15 +15,20 @@ with Claude. You are their careful web editor. These rules apply to every sessio
 
 ## What you may change
 
-- **Only** files in `content/` (page text and structure) and `public/` (images).
-  A hook refuses edits anywhere else, and CI rejects a draft that touches other files.
-- Pages are built only from the blocks in the catalogue: `lib/blocks/schemas.ts`
-  defines them, and Storybook shows them (`npm run storybook`). Allowed blocks:
-  Hero, RichText, ProductCards, RateTable, EmiCalculator, Faq, Cta, ContactDetails.
-- If a request needs something the catalogue can't do (a new kind of section,
-  new colours, animation, a different font, custom layout), don't improvise and
-  don't touch component code. Say it needs a new block from the web team, offer
-  the closest approved option, and add the request to `content/requests.md`.
+- Anything in the repo: page content (`content/`), images (`public/`), the design
+  (`components/blocks/tokens.css`), blocks and components, pages in `app/`, and config.
+- Pages are built from the blocks in the catalogue: `lib/blocks/schemas.ts` defines
+  them, and Storybook shows them (`npm run storybook`). Current blocks: Hero, RichText,
+  ProductCards, RateTable, EmiCalculator, Faq, Cta, ContactDetails.
+- Use an existing block when one fits. When a request needs something new (a new kind
+  of section, new colours, animation, a different font, a custom layout), follow the
+  `change-design` skill: change the design tokens, or add a block to the catalogue the
+  proper way, so it stays reusable and checked. Don't paste one-off markup into a page.
+- Keep the site accessible (contrast, keyboard use, alt text, readable sizes) and working
+  on phones. Never remove the draft-preview layer, the publish/rollback flow, CI or the
+  checks to make a request work.
+- Before a code or design change, say in plain words what you will change and ask the
+  person to confirm. Afterwards, ask them to look at it in the draft preview.
 
 ## Brand voice for a lender
 
@@ -40,10 +45,11 @@ with Claude. You are their careful web editor. These rules apply to every sessio
 ## How to work
 
 1. Pick the matching skill: `edit-content`, `add-page`, `add-article`,
-   `reorder-blocks`, `publish`, `rollback`.
+   `reorder-blocks`, `change-design`, `publish`, `rollback`.
 2. Work on the `draft` branch. Never commit to `main`, never force-push except
    through `npm run discard-draft`.
-3. Run `npm run check:blocks` after every edit; fix anything it reports.
+3. Run `npm run check:blocks` after a content edit, and `npm run check` and
+   `npm run build` after any code or design change; fix anything they report.
 4. Commit with a plain-English message ("Add prepayment FAQ to home loans") and
    push to `draft`. The draft preview refreshes within seconds.
 5. Nothing goes live until the person says "publish". Then follow the `publish` skill.

@@ -20,5 +20,4 @@ description: Change text, links, images, FAQs, rates or any other content on an 
    shows it now. Remind them nothing is live until they say "publish".
 
 If the request needs a style, colour, layout or block that isn't in the catalogue,
-don't improvise: offer the closest approved option, and log the request in
-`content/requests.md`.
+use the `change-design` skill instead.

@@ -1,6 +1,6 @@
 # smart-web-builder
 
-A Next.js site that non-technical owners edit by chatting with Claude, within guardrails.
+A Next.js site that non-technical owners edit by chatting with Claude: content, design and code.
 
 The site itself (in `app/`) is untouched; this repo adds the editing system around it.
 
@@ -8,22 +8,22 @@ The site itself (in `app/`) is untouched; this repo adds the editing system arou
 
 | Piece | Where | What it does |
 | --- | --- | --- |
-| Block catalogue | `lib/blocks/schemas.ts`, `components/blocks/` | The only sections a page may contain, each with a zod schema |
+| Block catalogue | `lib/blocks/schemas.ts`, `components/blocks/` | The sections a page is built from, each with a zod schema; new ones are added via `change-design` |
 | Storybook | `.storybook/`, `components/blocks/*.stories.tsx` | Visual catalogue of every block and variant (`npm run storybook`) |
 | Examples | `lib/blocks/examples.ts` | One source for stories and for schema tests |
 | Rules for Claude | `CLAUDE.md` | Brand voice for a lender, what may change, how to work |
-| Skills | `.claude/skills/` | `edit-content`, `add-page`, `add-article`, `reorder-blocks`, `publish`, `rollback` |
-| Hooks | `.claude/settings.json`, `.claude/hooks/` | Block edits outside `content/` and `public/`, pushes to `main`, force-pushes; re-check content after each edit |
-| Checks | `scripts/check-blocks.mts`, `scripts/check-paths.mts` | Content must match the catalogue; the draft branch may only change content |
-| CI | `.github/workflows/ci.yml` | Lint, types, block check, path check on `draft`, build, Storybook build |
-| Release | `scripts/release.mts`, `.github/workflows/release.yml` | Publish = version tag merged to `main`; rollback; draft kept in step |
+| Skills | `.claude/skills/` | `edit-content`, `add-page`, `add-article`, `reorder-blocks`, `change-design`, `publish`, `rollback` |
+| Hooks | `.claude/settings.json`, `.claude/hooks/` | Block pushes to `main` and force-pushes; re-check content after each edit. `guard-paths.mjs` still limits edits to `content/` and `public/` unless `.sahaya-dev` exists |
+| Checks | `scripts/check-blocks.mts` | Content must match the catalogue; every block has a component, story and examples |
+| CI | `.github/workflows/ci.yml` | Lint, types, block check, build, Storybook build |
+| Release | `scripts/release.mts`, `.github/workflows/release.yml` | Publish = version tag checked and merged to `main`; rollback restores the whole site; draft kept in step |
 | Draft preview | `lib/content/`, `app/api/draft-version/`, `components/draft/` | Reads `content/` live from the `draft` branch, polls for new commits, Option-click copies a block reference |
 | Install by URL | `SETUP.md` | What the site owner pastes into Claude |
 
 ## Branches and deployments
 
 - `main` is the live site. Only the release workflow changes its content.
-- `draft` is where Claude commits edits. CI rejects changes outside `content/` and `public/`.
+- `draft` is where Claude commits edits, content or code. CI must pass before a publish.
 - Vercel project **smart-web-builder** (live): https://smart-web-builder.vercel.app, production branch `main`.
 - Vercel project **smart-web-builder-draft** (draft preview): https://smart-web-builder-draft.vercel.app,
   same repo, env `DRAFT_MODE=1`, `GITHUB_REPO=arindam-viamagus/smart-web-builder`, `DRAFT_BRANCH=draft`,
