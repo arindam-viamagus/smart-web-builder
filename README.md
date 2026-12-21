@@ -24,10 +24,14 @@ The site itself (in `app/`) is untouched; this repo adds the editing system arou
 
 - `main` is the live site. Only the release workflow changes its content.
 - `draft` is where Claude commits edits. CI rejects changes outside `content/` and `public/`.
-- Vercel project **live**: production branch `main`.
-- Vercel project **draft preview**: same repo, env `DRAFT_MODE=1`,
-  `GITHUB_REPO=owner/name`, `GITHUB_TOKEN` (fine-grained, read-only contents),
-  `DRAFT_BRANCH=draft`, optional `DRAFT_PASSWORD`, or Vercel deployment protection.
+- Vercel project **smart-web-builder** (live): https://smart-web-builder.vercel.app, production branch `main`.
+- Vercel project **smart-web-builder-draft** (draft preview): https://smart-web-builder-draft.vercel.app,
+  same repo, env `DRAFT_MODE=1`, `GITHUB_REPO=arindam-viamagus/smart-web-builder`, `DRAFT_BRANCH=draft`,
+  plus two secrets set by hand: `GITHUB_TOKEN` (fine-grained, read-only Contents on this repo) and
+  `DRAFT_PASSWORD` (basic-auth password checked by `proxy.ts`). On Hobby, Vercel's own deployment
+  protection doesn't cover the production domain, so the password is what keeps drafts private.
+- `vercel.json` pins the framework to Next.js (otherwise Vercel detects Storybook's Vite).
+- Both projects are on the Hobby plan, which is for non-commercial use: move the live site to Pro before launch.
 
 ## Developing
 

@@ -9,20 +9,20 @@
 
 ## What they get
 
-- **Draft preview:** `<DRAFT_PREVIEW_URL>`. Every edit shows here within seconds. Private.
-- **Live site:** `<LIVE_URL>`. Changes only when they say "publish".
-- **Block catalogue:** `<STORYBOOK_URL>`. Every kind of section their pages can contain.
+- **Draft preview:** https://smart-web-builder-draft.vercel.app. Every edit shows here within seconds. Private.
+- **Live site:** https://smart-web-builder.vercel.app. Changes only when they say "publish".
+- **Block catalogue:** `<STORYBOOK_URL>` (not deployed yet). Every kind of section their pages can contain.
 
 ## Step 1 · Connect GitHub (one time)
 
 1. In Claude, open **Code** (claude.ai/code, or the Code tab in the Claude app).
 2. If asked, click **Connect GitHub** and approve access to the repository
-   `<GITHUB_OWNER>/<GITHUB_REPO>` only. Their web team may have invited them to it already.
+   `arindam-viamagus/smart-web-builder` only. Their web team may have invited them to it already.
 
 ## Step 2 · Start an editing session
 
 1. In Code, choose **Cloud** as the environment and select the repository
-   `<GITHUB_OWNER>/<GITHUB_REPO>`.
+   `arindam-viamagus/smart-web-builder`.
 2. Start the session. The editing rules, skills and safety checks come with the
    repository; nothing else to install.
 3. First message in that session (Claude does this): switch to the `draft` branch
@@ -49,10 +49,10 @@ Suggest they try, in order:
 
 ---
 
-*For the web team:* replace the `<…>` placeholders before sharing. The repository must
+*For the web team:* replace the remaining `<…>` placeholder before sharing. The repository must
 be public (or this file hosted elsewhere) for the raw link to open. Share it as:
 
 ```
 Set up my company website for editing using the instructions at
-https://raw.githubusercontent.com/<GITHUB_OWNER>/<GITHUB_REPO>/main/SETUP.md
+https://raw.githubusercontent.com/arindam-viamagus/smart-web-builder/main/SETUP.md
 ```
