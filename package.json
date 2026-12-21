@@ -9,7 +9,6 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "check:blocks": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-blocks.mts",
-    "check:paths": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-paths.mts",
     "check": "npm run lint && npm run typecheck && npm run check:blocks",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o storybook-static",

@@ -1,7 +1,7 @@
 name: Release
 
 # Publish:  a vN tag (pushed by `npm run publish:site`) is checked, then merged into main.
-# Rollback: a rollback/vN/<time> tag restores content/ and public/ on main to vN.
+# Rollback: a rollback/vN/<time> tag restores the whole site on main to vN (code and content).
 # Sync:     every push to main is merged back into draft, so the draft stays current.
 # Vercel deploys main to production; the commit/tag history is the version list.
 
@@ -38,11 +38,10 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          npm ci
           git checkout main
-          npm run check:paths -- main "$TAG"
           git merge --no-ff "$TAG" -m "Publish $TAG: $(git tag -l "$TAG" --format='%(contents:subject)')"
-          npm run check:blocks
+          npm ci
+          npm run check
           npm run build
           git push origin main
 
@@ -53,9 +52,9 @@ jobs:
         run: |
           TARGET=$(echo "$REF" | cut -d/ -f2)
           git checkout main
-          git rm -r -q --ignore-unmatch content public
-          git checkout "$TARGET" -- content public 2>/dev/null || git checkout "$TARGET" -- public
-          git commit -m "Roll back live content to $TARGET" || echo "Already at $TARGET"
+          # Make main's files exactly match the published version (adds, changes and deletions).
+          git read-tree -u --reset "$TARGET"
+          git commit -m "Roll back live site to $TARGET" || echo "Already at $TARGET"
           git push origin main
 
       # Pushes made with GITHUB_TOKEN don't trigger other workflows,

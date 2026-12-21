@@ -102,8 +102,9 @@ Suggest they try, in order:
 ## Good to know
 
 - Nothing goes live until they say "publish". Each publish becomes a numbered version.
-- Claude can only change page content and images. Requests for new designs or kinds of
-  sections are passed to the web team (logged in `content/requests.md`).
+- Claude can change anything on the site: text, images, colours, fonts, layout and new
+  kinds of sections. For design changes it explains the change first and asks them to
+  check it in the draft preview.
 - Claude won't invent rates, fees or eligibility rules; they need to supply them.
 
 ---
