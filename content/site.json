@@ -92,6 +92,10 @@
         {
           "label": "Team",
           "href": "/our-team"
+        },
+        {
+          "label": "Management Team",
+          "href": "/management-team"
         }
       ]
     },

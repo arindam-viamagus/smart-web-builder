@@ -62,6 +62,7 @@ Addresses are the same as on the old site (without the trailing slash), so exist
 | 26 | `/investors` | Investors | PageHeader → LogoGrid |
 | 27 | `/board-of-directors` | Board of Directors | PageHeader → PeopleGrid |
 | 28 | `/our-team` | Team | PageHeader → PeopleGrid |
+| 28a | `/management-team` | Management Team (added; a copy of Team) | PageHeader → PeopleGrid |
 | 29 | `/investor-relations` | Investor Relations | PageHeader → DocumentList |
 
 ## Contact and legal
