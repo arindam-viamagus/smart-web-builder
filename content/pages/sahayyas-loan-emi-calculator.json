@@ -1,6 +1,6 @@
 {
-  "title": "Sahayya Loan EMI Calculator",
-  "description": "Estimate your monthly loan EMI with the Sahayya Finserve Loan EMI Calculator. All figures are indicative.",
+  "title": "Sahayya Loan EMI Calculator: Check Your EMI",
+  "description": "Estimate the monthly EMI on a home loan or loan against property with the Sahayya Loan EMI Calculator. All figures are indicative and subject to eligibility.",
   "blocks": [
     {
       "type": "PageHeader",

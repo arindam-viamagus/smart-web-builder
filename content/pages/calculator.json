@@ -1,6 +1,6 @@
 {
-  "title": "Calculators",
-  "description": "Estimate the monthly EMI on a loan from Sahayya Finserve. All figures are indicative.",
+  "title": "Loan Calculators: EMI, Prepayment and APR",
+  "description": "Free loan calculators from Sahayya Finserve: estimate your loan EMI, prepayment savings and APR. All figures are indicative and subject to eligibility.",
   "blocks": [
     {
       "type": "PageHeader",

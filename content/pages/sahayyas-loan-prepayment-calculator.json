@@ -1,6 +1,6 @@
 {
   "title": "Sahayya Loan Prepayment Calculator",
-  "description": "See how a prepayment could reduce your EMI or tenure with the Sahayya Finserve Loan Prepayment Calculator. All figures are indicative.",
+  "description": "See how a part-prepayment could reduce your loan EMI or tenure with the Sahayya Loan Prepayment Calculator. All figures are indicative.",
   "blocks": [
     {
       "type": "PageHeader",
