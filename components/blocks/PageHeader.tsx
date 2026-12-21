@@ -25,17 +25,18 @@ function Breadcrumb({ current, inverse = false }: { current: string; inverse?: b
 // a calm tinted band.
 export function PageHeader({ heading, crumb, image }: Omit<PageHeaderBlock, "type">) {
   if (image) {
+    // Page banner photos fade to white on their left side, like the home page slides.
+    // The photo fills the banner and the heading sits on that white area.
     return (
-      <div className="bg-surface-inverse">
-        <Container>
-          <div className="grid items-center gap-8 py-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:py-14">
-            <div>
-              <h1 className="text-4xl font-extrabold tracking-tight text-balance text-fg-inverse sm:text-5xl sm:leading-[1.1]">{heading}</h1>
-              <Breadcrumb current={crumb ?? heading} inverse />
-            </div>
-            <div className="relative aspect-[16/9] overflow-hidden rounded-frame shadow-raised">
-              <Picture image={image} sizes="(min-width: 1024px) 600px, 100vw" preload className="object-[90%_center]" />
-            </div>
+      <div className="relative overflow-hidden border-b border-line bg-surface">
+        <div className="relative aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
+          <Picture image={image} sizes="100vw" preload className="object-right" />
+          <span aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-surface via-surface/70 to-transparent lg:block lg:w-1/2" />
+        </div>
+        <Container className="relative">
+          <div className="max-w-xl py-8 lg:flex lg:min-h-[26rem] lg:flex-col lg:justify-center lg:py-14">
+            <h1 className="text-4xl font-extrabold tracking-tight text-balance text-fg-heading sm:text-5xl sm:leading-[1.1]">{heading}</h1>
+            <Breadcrumb current={crumb ?? heading} />
           </div>
         </Container>
       </div>
