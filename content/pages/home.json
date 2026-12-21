@@ -51,7 +51,8 @@
         "alt": "A Sahayya Finserve officer meeting a family at their home"
       },
       "imagePosition": "left",
-      "tone": "default"
+      "tone": "default",
+      "heading": "About Sahayya"
     },
     {
       "type": "MediaText",
@@ -77,7 +78,8 @@
           "link": {
             "label": "Read More",
             "href": "/loan-against-property"
-          }
+          },
+          "summary": "A loan against your property, for business or personal needs."
         },
         {
           "title": "Plot Purchase + Construction Loan",
@@ -88,7 +90,8 @@
           "link": {
             "label": "Read More",
             "href": "/plot-construction"
-          }
+          },
+          "summary": "One loan to buy a residential plot and build your home on it."
         },
         {
           "title": "Self - Construction Loan",
@@ -99,7 +102,8 @@
           "link": {
             "label": "Read More",
             "href": "/construction"
-          }
+          },
+          "summary": "A loan to build your own house, with flexible repayment."
         },
         {
           "title": "Home Loan",
@@ -110,7 +114,8 @@
           "link": {
             "label": "Read More",
             "href": "/home-loan"
-          }
+          },
+          "summary": "Loans to buy your home, with balance transfer and top-up options."
         }
       ]
     },
@@ -122,7 +127,8 @@
         "alt": "Map of India showing Sahayya Finserve branches in Andhra Pradesh, Haryana, Karnataka and Telangana"
       },
       "imagePosition": "right",
-      "tone": "brand"
+      "tone": "brand",
+      "markdown": "Visit us at a branch near you, or get in touch and we will contact you.\n\n[Find a branch](/contact)"
     }
   ]
 }

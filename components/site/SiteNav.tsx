@@ -1,19 +1,33 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { buttonClass } from "@/components/blocks/ButtonLink";
 import { useEffect, useRef, useState } from "react";
 import type { NavItem } from "@/lib/blocks/schemas";
 import { isExternal } from "@/components/ui/SmartLink";
 
 type Child = NonNullable<NavItem["children"]>[number];
 
-function NavLink({ href, children, className, onClick }: { href: string; children: React.ReactNode; className: string; onClick?: () => void }) {
+function NavLink({
+  href,
+  children,
+  className,
+  onClick,
+  "aria-current": ariaCurrent,
+}: {
+  href: string;
+  children: React.ReactNode;
+  className: string;
+  onClick?: () => void;
+  "aria-current"?: "page";
+}) {
   return isExternal(href) ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
       {children}
     </a>
   ) : (
-    <Link href={href} className={className} onClick={onClick}>
+    <Link href={href} className={className} onClick={onClick} aria-current={ariaCurrent}>
       {children}
     </Link>
   );
@@ -54,12 +68,14 @@ function DropdownItems({ items, onNavigate }: { items: Child[]; onNavigate: () =
   );
 }
 
-const topLink = "inline-flex items-center gap-1 rounded-control px-3 py-2 text-[0.9375rem] font-medium text-fg-heading hover:bg-surface-subtle";
+const topLink =
+  "relative inline-flex items-center gap-1 rounded-control px-3 py-2 text-[0.9375rem] font-medium text-fg-heading hover:bg-surface-subtle aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:-bottom-px aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-accent";
 
 /** Desktop menu bar: disclosure buttons (click, hover or keyboard). */
 export function DesktopNav({ nav }: { nav: NavItem[] }) {
   const [open, setOpen] = useState<string | null>(null);
   const ref = useRef<HTMLUListElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
@@ -90,10 +106,16 @@ export function DesktopNav({ nav }: { nav: NavItem[] }) {
             )}
           </li>
         ) : item.href ? (
-          <li key={item.label}>
-            <NavLink href={item.href} className={topLink}>
-              {item.label}
-            </NavLink>
+          <li key={item.label} className={item.href === "/contact" ? "ml-2" : ""}>
+            {item.href === "/contact" ? (
+              <NavLink href={item.href} className={buttonClass("primary", "sm")}>
+                {item.label}
+              </NavLink>
+            ) : (
+              <NavLink href={item.href} className={topLink} aria-current={pathname === item.href ? "page" : undefined}>
+                {item.label}
+              </NavLink>
+            )}
           </li>
         ) : null,
       )}

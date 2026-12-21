@@ -5,7 +5,7 @@ import { Container } from "./Container";
 export function Hero({ eyebrow, heading, body, primary, secondary, tone = "light" }: Omit<HeroBlock, "type">) {
   const brand = tone === "brand";
   return (
-    <div className={brand ? "bg-surface-inverse text-fg-inverse" : "bg-surface"}>
+    <div className={brand ? "bg-surface-inverse text-fg-inverse" : "bg-surface-brand-soft"}>
       <Container className="py-16 sm:py-24">
         <div className="max-w-3xl">
           {eyebrow && (

@@ -7,8 +7,8 @@ export function FeatureList({ heading, items }: Omit<FeatureListBlock, "type">) 
       {heading && <SectionHeading>{heading}</SectionHeading>}
       <ul className={`grid gap-5 sm:grid-cols-2 lg:grid-cols-3 ${heading ? "mt-10" : ""}`}>
         {items.map((item) => (
-          <li key={item.title} className="rounded-card border border-line bg-surface p-6">
-            <span aria-hidden className="grid h-9 w-9 place-items-center rounded-full bg-surface-brand-soft text-action">
+          <li key={item.title} className="rounded-card border border-line bg-surface p-6 shadow-card">
+            <span aria-hidden className="grid h-10 w-10 place-items-center rounded-full bg-accent text-fg-inverse">
               <svg viewBox="0 0 20 20" className="h-4 w-4" fill="currentColor">
                 <path d="M7.6 13.2 4.4 10l-1.1 1.1 4.3 4.3 9.1-9.1-1.1-1.1z" />
               </svg>
