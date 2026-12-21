@@ -9,7 +9,7 @@ const variants = {
 
 export function buttonClass(variant: keyof typeof variants = "primary", size: "md" | "sm" = "md") {
   const pad = size === "sm" ? "px-4 py-2 text-sm" : "px-5 py-2.5 text-[0.9375rem]";
-  return `inline-flex items-center justify-center gap-2 rounded-control font-semibold transition-colors ${pad} ${variants[variant]}`;
+  return `inline-flex items-center justify-center gap-2 rounded-control font-semibold transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.98] ${pad} ${variants[variant]}`;
 }
 
 export function ButtonLink({

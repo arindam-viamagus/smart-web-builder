@@ -83,6 +83,8 @@
 }
 
 html {
+  /* Always keep room for the scrollbar, so short and long pages line up exactly. */
+  scrollbar-gutter: stable;
   scroll-padding-top: calc(var(--spacing-header) + 1rem);
 }
 
@@ -103,6 +105,23 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Printed pages show every section, even ones not yet scrolled into view. */
+@media print {
+  [data-block] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* A card that lifts very slightly on hover (transform only, so nothing around it moves). */
+@utility card-lift {
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1);
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-raised);
   }
 }
 

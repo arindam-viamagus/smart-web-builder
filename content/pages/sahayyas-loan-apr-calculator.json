@@ -1,6 +1,6 @@
 {
   "title": "Sahayya Loan APR Calculator",
-  "description": "Work out the Annual Percentage Rate (APR) of a loan, including upfront charges. All figures are indicative.",
+  "description": "Work out the Annual Percentage Rate (APR) of a loan, including processing fees and upfront charges, with the Sahayya Loan APR Calculator. Indicative only.",
   "blocks": [
     {
       "type": "PageHeader",

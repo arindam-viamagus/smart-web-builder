@@ -1,4 +1,5 @@
 import type { Block } from "@/lib/blocks/schemas";
+import { Reveal } from "@/components/motion/Reveal";
 import { AprCalculator } from "./AprCalculator";
 import { BranchLocator } from "./BranchLocator";
 import { Checklists } from "./Checklists";
@@ -82,7 +83,8 @@ export function BlockRenderer({ blocks, slug }: { blocks: Block[]; slug: string 
     <>
       {blocks.map((block, i) => (
         <section key={i} data-block={block.type} data-block-index={i + 1} data-page={slug}>
-          {renderBlock(block, path)}
+          {/* The first block (page title or hero) arrives with the page; later ones fade in as you scroll. */}
+          {i === 0 ? renderBlock(block, path) : <Reveal>{renderBlock(block, path)}</Reveal>}
         </section>
       ))}
     </>
