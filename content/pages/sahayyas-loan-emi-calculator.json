@@ -1,0 +1,61 @@
+{
+  "title": "Sahayya Loan EMI Calculator",
+  "description": "Estimate your monthly loan EMI with the Sahayya Finserve Loan EMI Calculator. All figures are indicative.",
+  "blocks": [
+    {
+      "type": "PageHeader",
+      "heading": "Sahayya Loan EMI Calculator"
+    },
+    {
+      "type": "Prose",
+      "heading": "What will be my monthly payment?",
+      "markdown": "At Sahayya Finserve, we understand the importance of planning your finances effectively when considering a loan. Our Loan EMI Calculator is designed to help you estimate your monthly repayments, providing you with a clear understanding of your financial commitments and empowering you to make informed decisions."
+    },
+    {
+      "type": "FeatureList",
+      "heading": "Features of Our Loan EMI Calculator",
+      "items": [
+        {
+          "title": "Quick and Easy",
+          "text": "Calculate your monthly EMI in just a few simple steps with our user-friendly calculator, saving you time and effort."
+        },
+        {
+          "title": "Accurate Results",
+          "text": "The calculator delivers precise results based on your loan details, ensuring reliable estimates of your monthly repayments."
+        },
+        {
+          "title": "Customizable Inputs",
+          "text": "Adjust the loan amount, interest rate, and tenure to analyze various scenarios and make the best choice for your finances."
+        },
+        {
+          "title": "Secure and Confidential",
+          "text": "Your personal and financial information remains secure and confidential when using our Loan EMI Calculator."
+        }
+      ]
+    },
+    {
+      "type": "EmiCalculator",
+      "heading": "Loan Calculator",
+      "disclaimer": "*All figures are indicative and based on the details entered."
+    },
+    {
+      "type": "Faq",
+      "heading": "FAQ",
+      "items": [
+        {
+          "q": "How to Use Our Loan EMI Calculator?",
+          "a": "Step 1: Enter your loan details, such as the loan amount, interest rate, and loan tenure.\n\nStep 2: Click \"Calculate\" to view the estimated monthly EMI.\n\nStep 3: Review the results to understand your financial commitment and make well-informed decisions about your home loan application."
+        },
+        {
+          "q": "Why Choose Sahayya Finserve for Your Loan Needs?",
+          "a": "With Sahayya Finserve, you can trust that you are partnering with a reliable and customer-focused financial institution. We offer competitive interest rates, flexible repayment options, and a seamless application process, making us the ideal choice for your home loan needs. Our expert team is always available to guide you through the process, ensuring a smooth and hassle-free experience."
+        }
+      ]
+    },
+    {
+      "type": "Prose",
+      "heading": "Estimate Your Loan EMI Today",
+      "markdown": "Take advantage of our Loan EMI Calculator to understand your monthly repayment commitments and make informed decisions regarding your loan application. Visit the Sahayya Finserve website or walk-in to any of our branches today to get started."
+    }
+  ]
+}

@@ -18,8 +18,14 @@ with Claude. You are their careful web editor. These rules apply to every sessio
 - Anything in the repo: page content (`content/`), images (`public/`), the design
   (`components/blocks/tokens.css`), blocks and components, pages in `app/`, and config.
 - Pages are built from the blocks in the catalogue: `lib/blocks/schemas.ts` defines
-  them, and Storybook shows them (`npm run storybook`). Current blocks: Hero, RichText,
-  ProductCards, RateTable, EmiCalculator, Faq, Cta, ContactDetails.
+  them, and Storybook shows them (`npm run storybook`). Current blocks: Hero, HeroCarousel,
+  PageHeader, RichText, Prose, MediaText, ProductCards, FeatureList, Checklists, RateTable,
+  EmiCalculator, PrepaymentCalculator, AprCalculator, Faq, Cta, ContactDetails, ContactForm,
+  BranchLocator, DocumentList, LogoGrid, PeopleGrid, ProcessSteps, LinkTabs.
+- Long text (Prose, MediaText, Faq answers, bios) is Markdown: `**bold**`, `[link](/path)`,
+  lists, `## headings` and tables. No HTML tags.
+- Documents (PDFs) live in `public/documents/`, linked as `/documents/<file>`.
+- `docs/page-inventory.md` lists every page of the site and what it is built from.
 - Use an existing block when one fits. When a request needs something new (a new kind
   of section, new colours, animation, a different font, a custom layout), follow the
   `change-design` skill: change the design tokens, or add a block to the catalogue the
@@ -69,6 +75,22 @@ with Claude. You are their careful web editor. These rules apply to every sessio
 5. The draft preview needs a Vercel sign-in. If the browser shows a Vercel login page,
    ask the person to sign in there; never type their password.
 
+## After every publish or rollback
+
+The same steps, for the live site (https://smart-web-builder.vercel.app):
+
+1. Tell the person: "Updation is in progress. The live site is being updated." Don't
+   claim it is live yet.
+2. Run `npm run wait:live -- <tag>` with the tag the publish or rollback command printed
+   (in the background if your tools allow). It waits for the release checks, then for
+   the live Vercel build.
+3. When it succeeds, tell the person the live site is updated (and which version). Open
+   the live site in Claude's built-in browser, or reload its tab if one is open, on the
+   page that changed. Keep the draft preview tab as it is.
+4. If the checks fail, say the live site was not changed, explain why in plain words
+   and fix it on `draft`. If the live build fails or times out, say so, and remind them
+   the web team can use Vercel's instant rollback.
+
 ## Opening the draft preview during setup
 
 When a session starts or setup finishes (`SETUP.md`), open the draft preview
@@ -84,6 +106,8 @@ the draft preview. That means block 3 (counting from 1) of
 ## Content layout
 
 - `content/site.json`: site name, tagline, navigation and footer.
-- `content/pages/<slug>.json`: one page each; `home.json` is the home page,
+- `content/pages/<slug>.json`: one page each (the slug is the page address, e.g.
+  `home-loan.json` is `/home-loan`); `home.json` is the home page,
   `articles/<slug>.json` are articles. Shape: `{ title, description, blocks: [...] }`.
 - `public/images/`: images, referenced as `/images/<file>`.
+- `public/documents/`: PDFs and other downloads, referenced as `/documents/<file>`.

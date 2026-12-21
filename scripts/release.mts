@@ -59,7 +59,7 @@ switch (cmd) {
     const tag = `rollback/${target}/${Date.now()}`;
     git("tag", tag, target);
     run("git", ["push", "origin", tag]);
-    console.log(`✓ Asked to roll the live site back to ${target}. It updates once checks pass (about 1–2 minutes).`);
+    console.log(`✓ Asked to roll the live site back to ${target} (tag ${tag}). It updates once checks pass (about 1–2 minutes).`);
     break;
   }
   case "discard-draft": {

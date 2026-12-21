@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "storybook-static/**",
+    // Skill reference material (includes deliberately bad examples), not site code.
+    ".claude/**",
   ]),
 ]);
 

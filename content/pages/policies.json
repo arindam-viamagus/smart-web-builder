@@ -1,0 +1,88 @@
+{
+  "title": "Policies & Agreements",
+  "description": "Policies, agreements and customer documents of Sahayya Finserve: KYC, interest rate, grievance redressal, schedule of charges and more.",
+  "blocks": [
+    {
+      "type": "PageHeader",
+      "heading": "Policies & Agreements"
+    },
+    {
+      "type": "DocumentList",
+      "groups": [
+        {
+          "items": [
+            {
+              "label": "Customer Awareness on Loan Repayment",
+              "href": "/documents/Customer-Awareness-on-Loan-Repayment.pdf"
+            },
+            {
+              "label": "Digital Lending Vendors Disclosure",
+              "href": "/documents/Digital-Lending-Vendors-Disclosure.pdf"
+            },
+            {
+              "label": "Policy on Prevention of Sexual Harrasment",
+              "href": "/documents/POSH-Policy.pdf"
+            },
+            {
+              "label": "Privacy Policy",
+              "href": "/documents/Privacy-Policy.pdf"
+            },
+            {
+              "label": "Procedure for returning the Original Documents of the Movable/ Immovable Property of the deceased",
+              "href": "/documents/Procedure-for-Return-of-Original-Movable-and-Immovable-property-documents-to-the-legal-heirs.docx"
+            },
+            {
+              "label": "Whistle Blower Policy",
+              "href": "/documents/Whistle-Blower-Policy.pdf"
+            },
+            {
+              "label": "Application Form (LAP & HL)",
+              "href": "/documents/Loan-Application-Form-09-Oct-2026.pdf"
+            },
+            {
+              "label": "Loan Agreement (LAP & HL)",
+              "href": "/documents/Loan-Agreement-Oct-2026-with-KFS-Cleaned-up.pdf"
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "label": "Code of Conduct for Direct Selling Agents",
+              "href": "/documents/Code-of-Conduct-DSA.pdf"
+            },
+            {
+              "label": "Grievance Redressal Policy",
+              "href": "/documents/Greiviance-Redresal-Policy.pdf"
+            },
+            {
+              "label": "Interest Rate Policy",
+              "href": "/documents/Interest-Rate-Policy.pdf"
+            },
+            {
+              "label": "KYC & AML Policy",
+              "href": "/documents/16.-Sahayya-KYC-AML-Policy-Final.pdf"
+            },
+            {
+              "label": "Sahayya Employee - Code of Conduct Policy",
+              "href": "/documents/Code-of-Conduct-Employee.pdf"
+            },
+            {
+              "label": "Schedule of Charges",
+              "href": "/documents/Schedule-of-Charges_05Nov2026.pdf"
+            },
+            {
+              "label": "Reset of Floating Interest Rate Policy",
+              "href": "/documents/Policy-on-Reset-of-Floating-Interest-Rate-1.pdf"
+            },
+            {
+              "label": "Key Facts Statement (KFS)",
+              "href": "/documents/KFS_Blank_Sahayya_05Oct2026.pdf"
+            }
+          ]
+        }
+      ],
+      "columns": 2
+    }
+  ]
+}

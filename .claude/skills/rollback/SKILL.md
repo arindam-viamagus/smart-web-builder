@@ -11,5 +11,8 @@ description: Roll the live website back to an earlier published version. Use whe
    Changes published after that will be undone on the live site."
 3. Run `npm run rollback -- v<N>`. CI restores the live site (content and design) to that
    version and the draft follows it, so the next publish doesn't bring the change back.
-4. Tell them it takes about two minutes. If it's urgent, the web team can also
-   use Vercel's instant rollback on the production deployment in seconds.
+4. Say "Updation is in progress. The live site is going back to v<N>." Then follow
+   "After every publish or rollback" in CLAUDE.md: run `npm run wait:live -- <tag>` with
+   the rollback tag the command printed, and when it is done tell them and open or
+   reload the live site in Claude's built-in browser. If it's urgent, the web team can
+   also use Vercel's instant rollback on the production deployment in seconds.

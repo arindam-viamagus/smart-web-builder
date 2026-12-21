@@ -13,7 +13,7 @@ description: Change text, links, images, FAQs, rates or any other content on an 
 3. Rates, fees, eligibility, legal and registration text: only use figures the person
    gave you in this chat. Ask for the source and date, and put the date in the
    RateTable `note`. Never estimate or round a rate.
-4. Images: put the file in `public/images/` and reference it as `/images/<file>`.
+4. Images: convert the file to WebP first (`cwebp -q 82 -m 6 <in> -o public/images/<name>.webp`; add `-lossless` for logos, and `-resize 1920 0` if it is wider than 1920px), then reference it as `/images/<name>.webp`. Give a replaced image a new file name so caches pick it up.
 5. Run `npm run check:blocks` and fix anything it reports.
 6. Commit on `draft` with a plain-English message and `git push origin draft`.
 7. Follow "After every push to draft" in CLAUDE.md: say the update is in progress,

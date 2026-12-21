@@ -1,0 +1,190 @@
+{
+  "name": "Sahayya Finserve",
+  "tagline": "Tech-enabled and personalised lending for the self-employed",
+  "logo": {
+    "src": "/images/sahayya-finserve-logo.webp",
+    "alt": "Sahayya Finserve"
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Products",
+      "children": [
+        {
+          "label": "Loan Against Property",
+          "href": "/loan-against-property"
+        },
+        {
+          "label": "Plot Purchase + Construction Loan",
+          "href": "/plot-construction"
+        },
+        {
+          "label": "Self – Construction Loan",
+          "href": "/construction"
+        },
+        {
+          "label": "Home Loan",
+          "href": "/home-loan"
+        }
+      ]
+    },
+    {
+      "label": "Customers",
+      "children": [
+        {
+          "label": "Customer Grievance",
+          "href": "/customer-grievance"
+        },
+        {
+          "label": "Calculator",
+          "href": "/calculator",
+          "children": [
+            {
+              "label": "Sahayya Loan EMI Calculator",
+              "href": "/sahayyas-loan-emi-calculator"
+            },
+            {
+              "label": "Sahayya Loan Prepayment Calculator",
+              "href": "/sahayyas-loan-prepayment-calculator"
+            },
+            {
+              "label": "Sahayya Loan APR Calculator",
+              "href": "/sahayyas-loan-apr-calculator"
+            }
+          ]
+        },
+        {
+          "label": "Customer Awareness of Loan Repayment",
+          "href": "/customer-awareness-of-loan-repayment"
+        },
+        {
+          "label": "MITC English",
+          "href": "/mitc-english"
+        },
+        {
+          "label": "Fair Practice Code",
+          "href": "/fair-practice-code-english"
+        },
+        {
+          "label": "Customer Grievance Redressal",
+          "href": "/flowchart-grievance-redressal-mechanism"
+        }
+      ]
+    },
+    {
+      "label": "About Us",
+      "children": [
+        {
+          "label": "Vision",
+          "href": "/about-us"
+        },
+        {
+          "label": "Investors",
+          "href": "/investors"
+        },
+        {
+          "label": "Board of Directors",
+          "href": "/board-of-directors"
+        },
+        {
+          "label": "Team",
+          "href": "/our-team"
+        }
+      ]
+    },
+    {
+      "label": "Investor Relations",
+      "href": "/investor-relations"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "footer": {
+    "address": [
+      "#65, Shrinijaya Arcade,",
+      "1st Floor, Opp Punjab National Bank,",
+      "T Dasarahalli, Bangalore - 560057",
+      "CIN: U65999KA2020PTC132242"
+    ],
+    "email": "contact@sahayyafinserve.com",
+    "social": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/company/sahayya-finserve-pvt-ltd/"
+      }
+    ],
+    "columns": [
+      {
+        "heading": "Quick Links",
+        "links": [
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "About Us",
+            "href": "/about-us"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          },
+          {
+            "label": "Team",
+            "href": "/our-team"
+          }
+        ]
+      },
+      {
+        "heading": "Loan Products",
+        "links": [
+          {
+            "label": "Loan Against Property",
+            "href": "/loan-against-property"
+          },
+          {
+            "label": "Plot Purchase + Construction Loan",
+            "href": "/plot-construction"
+          },
+          {
+            "label": "Self – Construction Loan",
+            "href": "/construction"
+          },
+          {
+            "label": "Home Loan",
+            "href": "/home-loan"
+          }
+        ]
+      },
+      {
+        "heading": "Others",
+        "links": [
+          {
+            "label": "RBI Certificate of Registration",
+            "href": "/documents/NBFC-Certificate-of-Registration.pdf"
+          },
+          {
+            "label": "Policies & Agreements",
+            "href": "/policies"
+          },
+          {
+            "label": "Privacy Policy",
+            "href": "/privacy-policy"
+          },
+          {
+            "label": "Terms of Use",
+            "href": "/terms-of-use"
+          }
+        ]
+      }
+    ],
+    "legal": [
+      "© Sahayya Finserve Pvt Ltd."
+    ]
+  }
+}

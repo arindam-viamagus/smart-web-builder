@@ -5,21 +5,21 @@ import { Container } from "./Container";
 export function Hero({ eyebrow, heading, body, primary, secondary, tone = "light" }: Omit<HeroBlock, "type">) {
   const brand = tone === "brand";
   return (
-    <div className={brand ? "bg-brand text-white" : "bg-surface"}>
+    <div className={brand ? "bg-surface-inverse text-fg-inverse" : "bg-surface"}>
       <Container className="py-16 sm:py-24">
         <div className="max-w-3xl">
           {eyebrow && (
-            <p className={`mb-3 text-sm font-semibold uppercase tracking-wide ${brand ? "text-brand-soft" : "text-accent"}`}>
+            <p className={`mb-3 text-sm font-semibold uppercase tracking-wide ${brand ? "text-fg-inverse-muted" : "text-accent"}`}>
               {eyebrow}
             </p>
           )}
-          <h1 className={`text-3xl font-semibold tracking-tight sm:text-5xl ${brand ? "text-white" : "text-brand-strong"}`}>
+          <h1 className={`text-3xl font-bold tracking-tight text-balance sm:text-5xl ${brand ? "text-fg-inverse" : "text-fg-heading"}`}>
             {heading}
           </h1>
-          {body && <p className={`mt-5 text-lg leading-relaxed ${brand ? "text-brand-soft" : "text-muted"}`}>{body}</p>}
+          {body && <p className={`mt-5 text-lg leading-relaxed ${brand ? "text-fg-inverse-muted" : "text-fg-muted"}`}>{body}</p>}
           {(primary || secondary) && (
             <div className="mt-8 flex flex-wrap gap-3">
-              {primary && <ButtonLink {...primary} />}
+              {primary && <ButtonLink {...primary} variant={brand ? "inverse" : "primary"} />}
               {secondary && <ButtonLink {...secondary} variant="secondary" />}
             </div>
           )}

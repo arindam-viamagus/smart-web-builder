@@ -1,0 +1,82 @@
+{
+  "title": "Loan Against Property",
+  "description": "Loan against property from Sahayya Finserve: features, eligibility criteria and the documents you need.",
+  "blocks": [
+    {
+      "type": "PageHeader",
+      "heading": "Empower Your Finances By Harnessing Your Property's Value for Flexible Loans",
+      "crumb": "Loan Against Property",
+      "image": {
+        "src": "/images/Loan-against-Property-2.webp",
+        "alt": ""
+      }
+    },
+    {
+      "type": "RichText",
+      "paragraphs": [
+        "Unlock the true potential of your property with Sahayya Finserve’s Loan Against Property. Whether you need funds for personal expenses, business expansion, or a family emergency, our Loan Against Property is tailored to cater to your diverse financial requirements. Leveraging your property’s value, we provide you with a flexible, affordable, and secure solution that caters to your financial needs."
+      ]
+    },
+    {
+      "type": "FeatureList",
+      "heading": "Features and Benefits",
+      "items": [
+        {
+          "title": "Funding That Fits Your Needs",
+          "text": "Choose loan amounts ranging from ₹3 Lakhs to ₹1 Crore."
+        },
+        {
+          "title": "Attractive Interest Rates",
+          "text": "Benefit from competitive interest rates on our Loan Against Property, making it an affordable financing option."
+        },
+        {
+          "title": "Flexible Repayment Options",
+          "text": "Choose from a range of repayment tenures, up to 15 years, to suit your financial capabilities and preferences."
+        },
+        {
+          "title": "Simplified Documentation",
+          "text": "Experience a hassle-free application process with minimal documentation requirements, streamlining the entire procedure."
+        },
+        {
+          "title": "Quick Processing",
+          "text": "Our efficient loan processing system ensures prompt approval, enabling you to access the funds when you need them the most."
+        },
+        {
+          "title": "Expert Assistance",
+          "text": "Our knowledgeable team provides guidance throughout the loan process, from application to disbursal, ensuring a seamless experience."
+        }
+      ]
+    },
+    {
+      "type": "Checklists",
+      "groups": [
+        {
+          "heading": "Eligibility Criteria",
+          "items": [
+            "Indian resident, either salaried or self-employed",
+            "Age between 21 and 65 years",
+            "Clear and marketable property title",
+            "Sufficient and stable income to meet repayment obligations"
+          ]
+        },
+        {
+          "heading": "Required Documents:",
+          "items": [
+            "Completed application form",
+            "Identity and address proof",
+            "Income documents (salary slips, bank statements, ITR)",
+            "Property documents (title deeds, tax receipts, utility bills)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Cta",
+      "heading": "Get In Touch With Our Experts",
+      "action": {
+        "label": "Contact Us",
+        "href": "/contact"
+      }
+    }
+  ]
+}

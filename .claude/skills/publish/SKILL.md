@@ -11,8 +11,10 @@ description: Publish the draft to the live website as a new numbered version, li
 2. Ask the person to confirm, and agree a short note ("New FAQ, rate updated").
 3. Run `npm run publish:site -- "<note>"`. It checks the content, pushes the draft
    and creates the next version tag (v1, v2, …). CI then merges it into the live site.
-4. Tell them the version number, that the live site updates in about two minutes,
-   and the live link from SETUP.md.
+4. Tell them the version number and "Updation is in progress. The live site is being
+   updated." Then follow "After every publish or rollback" in CLAUDE.md: run
+   `npm run wait:live -- v<N>`, and when it is done tell them it is live and open or
+   reload the live site in Claude's built-in browser.
 
 ## Versions / "what changed?"
 - `npm run versions` lists versions with dates and notes. Summarise them.

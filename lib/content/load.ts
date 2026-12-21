@@ -16,11 +16,13 @@ export function segmentsToSlug(segments: string[] | undefined): string {
 
 /* ---------- Published: local files ---------- */
 
+// Only runs at build time (generateStaticParams). The ignore comments stop the
+// bundler tracing the whole repo (public/ included) into the server function.
 async function listLocalPageSlugs(dir = path.join(process.cwd(), "content", "pages"), prefix = ""): Promise<string[]> {
-  const entries = await readdir(dir, { withFileTypes: true });
+  const entries = await readdir(/*turbopackIgnore: true*/ dir, { withFileTypes: true });
   const slugs: string[] = [];
   for (const e of entries) {
-    if (e.isDirectory()) slugs.push(...(await listLocalPageSlugs(path.join(dir, e.name), `${prefix}${e.name}/`)));
+    if (e.isDirectory()) slugs.push(...(await listLocalPageSlugs(path.join(/*turbopackIgnore: true*/ dir, e.name), `${prefix}${e.name}/`)));
     else if (e.name.endsWith(".json")) slugs.push(prefix + e.name.replace(/\.json$/, ""));
   }
   return slugs.sort();

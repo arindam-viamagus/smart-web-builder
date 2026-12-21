@@ -1,0 +1,60 @@
+{
+  "title": "Board of Directors",
+  "description": "The Board of Directors of Sahayya Finserve Private Limited.",
+  "blocks": [
+    {
+      "type": "PageHeader",
+      "heading": "Board of Directors"
+    },
+    {
+      "type": "PeopleGrid",
+      "people": [
+        {
+          "name": "Hayagreeva Ravikumar Puranam",
+          "role": "Whole time Director / Chairperson",
+          "image": {
+            "src": "/images/P.H.Ravi-Kumar.webp",
+            "alt": "Hayagreeva Ravikumar Puranam"
+          },
+          "bio": "Mr. Puranam has over 50 years of professional experience in the banking and finance sector including 22 years of service at the Bank of India and 12 years at ICICI Bank (as a part of the founding team, initially as Head of Treasury and then as Head of Corporate Banking).\n\nHe has also worked with NCDEX for five years as its founding MD & CEO and four years with Invent Assets Securitization and Reconstruction Pvt. Ltd. Mr. Ravikumar was also a director on the Board of Federal Bank Ltd., Chairman of Utkarsh Small Finance Bank, an Independent Director on the Boards of L&T Mutual Fund, Escorts Ltd., UTI Retirement Solutions Limited, BOB Capital Markets Ltd., Bharat Forge and is currently an Independent Directors on the Boards of of the ICICI Prudential Trust Limited, Aditya Birla Capital Limited, IFFCO Kisan Finance Limited and Namdev Finvest amongst others.\n\nHe is the First Indian to receive an Honorary Fellowship of the Chartered Institute for Securities & Investment, UK. He is a Commerce graduate and Associate member of the Indian and the British Institute of Bankers."
+        },
+        {
+          "name": "Arcot Nitin Rangaswami",
+          "role": "Nominee Director",
+          "image": {
+            "src": "/images/Arcot-Nitin-Rangaswami.webp",
+            "alt": "Arcot Nitin Rangaswami"
+          },
+          "bio": "Mr. Arcot Nitin Rangaswami (DIN: 11824140) - is a seasoned Indian banking and financial services executive with over two decades of leadership experience across retail lending, business strategy, and distribution. He currently serves as the Head of Retail Assets at Karur Vysya Bank (KVB), where he has previously held pivotal roles as Chief Business Officer and Chief Distribution Officer – NEO since joining in 2019. In addition to his executive leadership at KVB, he serves on the board of Sahayya Finserve Private Limited as a Nominee Director. Prior to KVB, he spent over 13 years in senior roles at Kotak Mahindra Bank, following earlier stints with Standard Chartered Bank and ICICI Bank. Mr. Rangaswami holds a PGDBA in Marketing and IT from Osmania University, complemented by executive management certifications from the Indian Institute of Management (IIM) Bangalore and IIM Lucknow."
+        },
+        {
+          "name": "Vijay Ramvallabh Khetan",
+          "role": "Director",
+          "image": {
+            "src": "/images/Vijay-Khetan.webp",
+            "alt": "Vijay Ramvallabh Khetan"
+          },
+          "bio": "Mr. Vijay Ramvallabh Khetan (DIN: 00465161) graduated from Mumbai University, is a member of the Institute of Company Secretaries of India, holds an LLB (Gen.) and is an alumnus of Harvard Business School, Boston, USA. He has nearly four decades of experience in legal affairs, corporate governance, taxation and capital markets. He is currently associated with Param Capital, where he has been instrumental in strategic investments in both private and public enterprises. Earlier, he spent over two decades at Wockhardt, rising to Vice President – Finance & Company Secretary, where he led fund raising through IPOs, GDRs and syndicated loans and managed domestic and cross-border mergers and acquisitions, along with compliance, corporate restructuring and regulatory matters."
+        },
+        {
+          "name": "Param Mayank Agrawal",
+          "role": "Director",
+          "image": {
+            "src": "/images/Param-Mayank-Agrawal.webp",
+            "alt": "Param Mayank Agrawal"
+          },
+          "bio": "Mr. Param Mayank Agrawal (DIN: 08838565) holds a Bachelor of Science in Business Administration (Finance major, Economics minor) from the D'Amore-McKim School of Business, Northeastern University, Boston, USA, and attended a summer programme at the London School of Economics and Political Science. He co-founded Change Wealth, a digital platform under a SEBI-registered Category II AIF providing access to private equity and venture capital funds, where, as Managing Partner (December 2024 – May 2026), he evaluated over 100 funds, prepared investment memos alongside the Investment Committee and led the AIF registration and platform launch. He has also worked in product roles at Dream11, covering revenue and gameplay, since November 2021, founded Uniconn Platforms, a student–alumni marketplace, in 2020, and was an Investment Management Summer Analyst at Abakkus Asset Manager LLP in 2019, researching housing finance companies."
+        },
+        {
+          "name": "Srivatsan Bhaskaran",
+          "role": "Director",
+          "image": {
+            "src": "/images/Srivatsan-Bhaskaran-2026.webp",
+            "alt": "Srivatsan Bhaskaran"
+          },
+          "bio": "Mr. Srivatsan Bhaskaran (DIN: 10332321), Having 12+ years of experience in Budgeting, Business Planning , Regulatory reporting and fund raising across Companies of different rating segments ( BBB to AAA). Raised more than INR 250 Bn in debt through multiple instruments , across various asset classes, economic and company cycles. Performed in-depth portfolio due diligence by evaluating key portfolio metrics, visiting markets and understanding sourcing strategies, credit underwriting norms, operations and collections capabilities.\n\nPreviously worked with Velocity, WheelsEmi, Vastu HFC (founding member), Aditya Birla Housing and IIFL holdings."
+        }
+      ]
+    }
+  ]
+}
