@@ -27,11 +27,11 @@ export function PageHeader({ heading, crumb, image }: Omit<PageHeaderBlock, "typ
   if (image) {
     return (
       <div className="relative bg-surface">
-        <div className="relative aspect-[16/7] md:absolute md:inset-0 md:aspect-auto">
+        <div className="relative aspect-[16/7] lg:absolute lg:inset-0 lg:aspect-auto">
           <Picture image={image} sizes="100vw" priority className="object-[90%_center]" />
         </div>
         <Container className="relative">
-          <div className="max-w-xl py-8 md:flex md:min-h-[22rem] md:flex-col md:justify-center md:py-12">
+          <div className="max-w-xl py-8 lg:flex lg:min-h-[22rem] lg:flex-col lg:justify-center lg:py-12">
             <h1 className="text-3xl font-bold tracking-tight text-balance text-fg-heading sm:text-4xl">{heading}</h1>
             <Breadcrumb current={crumb ?? heading} />
           </div>

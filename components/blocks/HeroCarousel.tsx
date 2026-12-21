@@ -22,11 +22,11 @@ export function HeroCarousel({ slides }: Omit<HeroCarouselBlock, "type">) {
           hidden={i !== index}
           className="relative"
         >
-          <div className="relative aspect-[16/9] md:absolute md:inset-0 md:aspect-auto">
+          <div className="relative aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
             <Picture image={slide.image} sizes="100vw" priority={i === 0} className="object-[85%_center]" />
           </div>
           <Container className="relative">
-            <div className="max-w-xl py-10 md:flex md:min-h-[34rem] md:flex-col md:justify-center md:py-16">
+            <div className="max-w-xl py-10 lg:flex lg:min-h-[34rem] lg:flex-col lg:justify-center lg:py-16">
               {slide.eyebrow && <p className="text-sm font-semibold tracking-wide text-accent">{slide.eyebrow}</p>}
               {i === 0 ? (
                 <h1 className="mt-3 text-3xl font-bold tracking-tight text-balance text-fg-heading sm:text-5xl">{slide.heading}</h1>
@@ -46,7 +46,7 @@ export function HeroCarousel({ slides }: Omit<HeroCarouselBlock, "type">) {
 
       {slides.length > 1 && (
         <Container className="relative">
-          <div className="flex items-center gap-3 pb-8 md:absolute md:bottom-8 md:pb-0">
+          <div className="flex items-center gap-3 pb-8 lg:absolute lg:bottom-8 lg:pb-0">
             <button
               type="button"
               onClick={() => go(index - 1)}
