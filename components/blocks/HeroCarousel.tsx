@@ -29,9 +29,9 @@ export function HeroCarousel({ slides }: Omit<HeroCarouselBlock, "type">) {
             <div className="max-w-xl py-10 lg:flex lg:min-h-[34rem] lg:flex-col lg:justify-center lg:py-16">
               {slide.eyebrow && <p className="text-sm font-semibold tracking-wide text-accent">{slide.eyebrow}</p>}
               {i === 0 ? (
-                <h1 className="mt-3 text-3xl font-bold tracking-tight text-balance text-fg-heading sm:text-5xl">{slide.heading}</h1>
+                <h1 className="mt-3 text-3xl font-bold tracking-tight text-balance text-fg-heading sm:text-5xl sm:leading-tight">{slide.heading}</h1>
               ) : (
-                <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance text-fg-heading sm:text-5xl">{slide.heading}</h2>
+                <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance text-fg-heading sm:text-5xl sm:leading-tight">{slide.heading}</h2>
               )}
               {slide.body && <p className="mt-5 text-lg leading-relaxed text-fg-muted">{slide.body}</p>}
               {slide.action && (
