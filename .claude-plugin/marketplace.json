@@ -1,0 +1,11 @@
+{
+  "name": "smart-web-builder",
+  "owner": { "name": "Sahayya Finserve web team" },
+  "plugins": [
+    {
+      "name": "website-publishing",
+      "source": "./claude-plugins/website-publishing",
+      "description": "A Website panel beside the chat: draft and live links, build status, Vercel and GitHub links, and buttons to publish, roll back, see versions or discard the draft"
+    }
+  ]
+}
