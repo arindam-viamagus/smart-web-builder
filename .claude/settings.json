@@ -2,6 +2,14 @@
   "permissions": {
     "deny": ["Read(./.env*)"]
   },
+  "extraKnownMarketplaces": {
+    "smart-web-builder": {
+      "source": { "source": "github", "repo": "arindam-viamagus/smart-web-builder" }
+    }
+  },
+  "enabledPlugins": {
+    "website-publishing@smart-web-builder": true
+  },
   "hooks": {
     "PreToolUse": [
       {

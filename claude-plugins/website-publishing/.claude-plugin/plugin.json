@@ -1,0 +1,6 @@
+{
+  "name": "website-publishing",
+  "version": "0.2.0",
+  "description": "A Website panel beside the chat: draft and live links, build status, Vercel and GitHub links, and buttons to publish, roll back, see versions or discard the draft",
+  "types": "./types/index.d.ts"
+}

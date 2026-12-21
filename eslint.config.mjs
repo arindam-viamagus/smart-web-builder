@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     "storybook-static/**",
     // Skill reference material (includes deliberately bad examples), not site code.
     ".claude/**",
+    // Claude panel mod (its own types and checks), not site code.
+    "claude-plugins/**",
   ]),
 ]);
 
