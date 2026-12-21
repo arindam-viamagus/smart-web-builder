@@ -1,0 +1,68 @@
+name: Release
+
+# Publish:  a vN tag (pushed by `npm run publish:site`) is checked, then merged into main.
+# Rollback: a rollback/vN/<time> tag restores content/ and public/ on main to vN.
+# Sync:     every push to main is merged back into draft, so the draft stays current.
+# Vercel deploys main to production; the commit/tag history is the version list.
+
+on:
+  push:
+    tags: ["v*", "rollback/**"]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Identify
+        run: |
+          git config user.name "site-release[bot]"
+          git config user.email "site-release[bot]@users.noreply.github.com"
+
+      - name: Publish a version
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          npm ci
+          git checkout main
+          npm run check:paths -- main "$TAG"
+          git merge --no-ff "$TAG" -m "Publish $TAG: $(git tag -l "$TAG" --format='%(contents:subject)')"
+          npm run check:blocks
+          npm run build
+          git push origin main
+
+      - name: Roll back to a version
+        if: startsWith(github.ref, 'refs/tags/rollback/')
+        env:
+          REF: ${{ github.ref_name }}
+        run: |
+          TARGET=$(echo "$REF" | cut -d/ -f2)
+          git checkout main
+          git rm -r -q --ignore-unmatch content public
+          git checkout "$TARGET" -- content public 2>/dev/null || git checkout "$TARGET" -- public
+          git commit -m "Roll back live content to $TARGET" || echo "Already at $TARGET"
+          git push origin main
+
+      # Pushes made with GITHUB_TOKEN don't trigger other workflows,
+      # so this runs at the end of every release job, not only on main pushes.
+      - name: Keep draft in step with main
+        run: |
+          git fetch origin
+          git checkout -B draft origin/draft 2>/dev/null || git checkout -B draft origin/main
+          git merge --no-edit origin/main
+          git push origin draft

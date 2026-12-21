@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahaya website plan</title>
+<meta name="claude:search" content="A plan to rebuild a home-loan company's WordPress site in Next.js on Vercel and let its non-technical team edit it by chatting with Claude, with Storybook and skills as guardrails, separate preview and live links, publish and rollback, and install from a single URL. Compares a Claude Code cloud session, a remote dev box and a website connector. Explains a draft preview that shows edits within seconds without a dev server. Includes a two-day timeline, a demo script and open questions. Also: project plan, proposal, design doc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#f6eef7;--soft:#c9b8cf;--rose:#ff8fa3;--dusk:#8f7aa8;--panel:#241629;--line:#3a2a40}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;line-height:1.05;margin:0 0 14px}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:18px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:19px;color:var(--soft)}
+a{color:var(--rose)}
+code{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:0 5px;font-size:.9em;overflow-wrap:anywhere}
+.alt{background:var(--panel)}
+.do{border:1px solid var(--rose);border-radius:6px;padding:16px 20px;margin-top:20px;max-width:820px}
+.do b{display:block;margin-bottom:4px;color:var(--rose)}
+.do ol{margin:0;padding-left:20px}
+.do li{margin-bottom:4px}
+nav.scroll{display:flex;gap:4px;white-space:nowrap;padding:8px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg);overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:600;font-size:15px;flex:none}
+nav a:hover,nav a:focus-visible{background:var(--rose);color:#1a0f1f;outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+figure{margin:24px 0 0}
+.fig{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.alt .fig{background:var(--bg)}
+.fig svg{width:100%;height:auto;display:block;min-width:680px;color:var(--ink)}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px;max-width:85ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:18px}
+.band:not(.alt) .card{background:var(--panel)}
+.card p{font-size:15.5px;margin:0}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:15.5px}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--rose);color:#1a0f1f;border-radius:3px;padding:1px 8px;margin-bottom:8px}
+.tag.d{background:var(--dusk);color:#fff}
+.tag.o{background:transparent;border:1px solid var(--soft);color:var(--soft)}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td b{color:var(--rose);font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin-top:20px;counter-reset:f}
+.flow div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:14px;position:relative}
+.band:not(.alt) .flow div{background:var(--panel)}
+.flow div:last-child{border-color:var(--rose)}
+.flow b{display:block;margin-bottom:4px}
+.flow span{font-size:15px;color:var(--soft)}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.day{border-top:4px solid var(--dusk);background:var(--panel);padding:18px;border-radius:0 0 6px 6px}
+.day:nth-child(2){border-color:var(--rose)}
+.day ul{margin:8px 0 0;padding-left:18px;font-size:15.5px}
+.day .exit{margin-top:10px;font-size:14.5px;color:var(--soft)}
+.demo{counter-reset:s;margin-top:16px;display:grid;gap:0}
+.demo div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.demo div::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--rose);color:#1a0f1f;font-weight:600;display:grid;place-items:center}
+.demo p{margin:0;font-size:15.5px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.note{font-size:14px;color:var(--soft)}
+pre{background:var(--bg);border:1px solid var(--line);padding:14px;border-radius:6px;font-size:14px;overflow-x:auto;margin:8px 0 0}
+.copy{font:600 14px Inter,sans-serif;background:var(--rose);color:#1a0f1f;border:0;border-radius:4px;padding:10px 14px;min-height:44px;cursor:pointer;margin-top:10px}
+.copy:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;font-size:15px}.bar>div{display:flex;align-items:center;gap:8px}.bar i{display:block;height:22px;background:var(--dusk);border-radius:3px;flex:none}.bar i.hi{background:var(--rose)}.bar b{font-weight:600}
+@media(max-width:500px){.bar{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Sahaya edits its own website by chatting with Claude, and nothing goes live until they press Publish</h1>
+    <p class="lede">Part 1 rebuilds the WordPress site in Next.js on Vercel. The code is locked to a Storybook component library and Claude skills, so edits can't stray from the guidelines. Sahaya works in Claude with a draft preview that shows each edit within seconds and a separate live link, and can publish or roll back. Nothing is installed on their machines, there's no CLI, and setup is a single URL.</p>
+    <figure>
+      <div class="fig">
+      <svg viewBox="0 0 1000 430" role="img" aria-label="Sahaya asks Claude for a change. Either a Claude Code cloud session, used for the demo, or a website connector, being spiked, commits it to a draft branch in GitHub. The repo holds the content, Storybook components, skills and CI checks. A draft preview site reads the draft branch on every page load, so Sahaya sees each edit within seconds, in Claude or as a link. Publish promotes it to the live link, and Roll back restores the previous live version.">
+        <defs>
+          <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+          <marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8fa3"/></marker>
+        </defs>
+        <g font-family="Inter, sans-serif" fill="currentColor" font-size="13">
+          <rect x="10" y="70" width="200" height="290" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text x="110" y="58" text-anchor="middle" font-weight="600" font-size="15">Sahaya's team</text>
+          <rect x="26" y="86" width="168" height="36" rx="5" fill="#ff8fa3"/>
+          <text x="110" y="109" text-anchor="middle" fill="#1a0f1f" font-weight="600">Claude</text>
+          <text x="30" y="152">“Update the home-loan</text>
+          <text x="30" y="170">rate text to 8.4%”</text>
+          <text x="30" y="204">Point at the page</text>
+          <text x="30" y="222">and ask</text>
+          <rect x="26" y="250" width="78" height="32" rx="5" fill="none" stroke="#ff8fa3"/>
+          <text x="65" y="271" text-anchor="middle" fill="#ff8fa3" font-size="12">Publish</text>
+          <rect x="112" y="250" width="82" height="32" rx="5" fill="none" stroke="currentColor"/>
+          <text x="153" y="271" text-anchor="middle" font-size="12">Roll back</text>
+          <text x="110" y="316" text-anchor="middle" font-size="12" fill="#c9b8cf">No code, no CLI,</text>
+          <text x="110" y="334" text-anchor="middle" font-size="12" fill="#c9b8cf">set up from one URL</text>
+
+          <rect x="290" y="90" width="210" height="84" rx="8" fill="#ff8fa3"/>
+          <text x="395" y="118" text-anchor="middle" fill="#1a0f1f" font-weight="600">A · Cloud session</text>
+          <text x="395" y="138" text-anchor="middle" fill="#1a0f1f" font-size="12">Claude Code on Anthropic's</text>
+          <text x="395" y="155" text-anchor="middle" fill="#1a0f1f" font-size="12">cloud · used for the demo</text>
+          <rect x="290" y="236" width="210" height="84" rx="8" fill="none" stroke="#8f7aa8" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="395" y="264" text-anchor="middle" font-weight="600">C · Website connector</text>
+          <text x="395" y="284" text-anchor="middle" font-size="12">one URL in Claude, UI in chat</text>
+          <text x="395" y="301" text-anchor="middle" font-size="12" fill="#c9b8cf">spike, target product</text>
+          <line x1="210" y1="132" x2="288" y2="132" stroke="currentColor" stroke-width="1.6" marker-end="url(#h)"/>
+          <text x="249" y="124" text-anchor="middle" font-size="12">chat</text>
+          <line x1="210" y1="278" x2="288" y2="278" stroke="#8f7aa8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#h)" color="#8f7aa8"/>
+
+          <rect x="580" y="70" width="190" height="290" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text x="675" y="58" text-anchor="middle" font-weight="600" font-size="15">GitHub repo</text>
+          <rect x="594" y="86" width="162" height="44" rx="5" fill="none" stroke="currentColor"/>
+          <text x="675" y="113" text-anchor="middle">Page content files</text>
+          <rect x="594" y="140" width="162" height="44" rx="5" fill="#8f7aa8"/>
+          <text x="675" y="167" text-anchor="middle" fill="#fff" font-weight="600">Storybook blocks</text>
+          <rect x="594" y="194" width="162" height="44" rx="5" fill="none" stroke="currentColor"/>
+          <text x="675" y="221" text-anchor="middle">Skills + CLAUDE.md</text>
+          <rect x="594" y="248" width="162" height="44" rx="5" fill="none" stroke="currentColor"/>
+          <text x="675" y="275" text-anchor="middle">CI and block checks</text>
+          <text x="675" y="324" text-anchor="middle" font-size="12" fill="#c9b8cf">draft branch → main</text>
+          <line x1="500" y1="132" x2="578" y2="150" stroke="currentColor" stroke-width="1.6" marker-end="url(#h)"/>
+          <text x="538" y="128" text-anchor="middle" font-size="12">commits</text>
+          <line x1="500" y1="278" x2="578" y2="260" stroke="#8f7aa8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#h)" color="#8f7aa8"/>
+          <text x="538" y="300" text-anchor="middle" font-size="12">checked edits</text>
+
+          <rect x="840" y="90" width="150" height="84" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text x="915" y="120" text-anchor="middle" font-weight="600">Draft preview</text>
+          <text x="915" y="140" text-anchor="middle" font-size="12">reads the draft branch</text>
+          <text x="915" y="157" text-anchor="middle" font-size="12" fill="#c9b8cf">shows edits in seconds</text>
+          <rect x="840" y="236" width="150" height="84" rx="8" fill="#ff8fa3"/>
+          <text x="915" y="266" text-anchor="middle" fill="#1a0f1f" font-weight="600">Live link</text>
+          <text x="915" y="286" text-anchor="middle" fill="#1a0f1f" font-size="12">production</text>
+          <text x="915" y="303" text-anchor="middle" fill="#1a0f1f" font-size="12">changes on Publish only</text>
+          <line x1="770" y1="132" x2="838" y2="132" stroke="currentColor" stroke-width="1.6" marker-end="url(#h)"/>
+          <text x="804" y="124" text-anchor="middle" font-size="12">Vercel</text>
+          <line x1="915" y1="174" x2="915" y2="234" stroke="#ff8fa3" stroke-width="2" marker-end="url(#hr)"/>
+          <text x="925" y="209" font-size="12" fill="#ff8fa3">Publish</text>
+          <path d="M990 300 C 1000 350, 960 360, 935 322" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#h)"/>
+          <text x="955" y="372" text-anchor="middle" font-size="12">Roll back</text>
+          <path d="M915 90 C 915 20, 110 10, 110 68" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4" marker-end="url(#h)"/>
+          <text x="520" y="30" text-anchor="middle" font-size="12">preview opens in Claude's browser pane, or as a link</text>
+        </g>
+      </svg>
+      </div>
+      <figcaption>Route A is the demo because it needs no infrastructure. Route C, a connector with its UI inside Claude (the “Claude module” idea), is spiked alongside it as the version to sell. Either way, the guardrails live in the repo and Vercel keeps preview and live separate. A cloud session has no documented way to show its dev server, so the draft preview takes that role.</figcaption>
+    </figure>
+    <div class="do">
+      <b>Decisions for Amith</b>
+      <ol>
+        <li>Is Route A (cloud session) enough for the demo, with Route C (connector) spiked straight after?</li>
+        <li>Whose GitHub and Vercel accounts should the site live in: ours, or Sahaya's from day one?</li>
+        <li>Can Sahaya publish on their own, or should someone at our end approve each publish?</li>
+        <li>Is the Vercel free plan OK for the demo only? Its terms are for non-commercial use, so the live Sahaya site needs Pro.</li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#coverage">What the call asked</a>
+  <a href="#site">1a · Website</a>
+  <a href="#guard">1b · Guardrails</a>
+  <a href="#routes">1c · How they edit</a>
+  <a href="#see">Seeing edits live</a>
+  <a href="#release">Preview, publish, roll back</a>
+  <a href="#install">1d · Install by URL</a>
+  <a href="#timeline">Timeline</a>
+  <a href="#demo">Demo script</a>
+  <a href="#open">Open questions</a>
+  <a href="#part2">Part 2</a>
+</nav>
+
+<section class="band alt" id="coverage">
+  <div class="wrap">
+    <h2>Every ask from the call has a home in this plan</h2>
+    <p>The call is the source of truth. Each row is something Amith asked for and the section that delivers it.</p>
+    <table class="stack">
+      <thead><tr><th>Asked on the call</th><th>How this plan delivers it</th><th>Section</th></tr></thead>
+      <tbody id="cov"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="site">
+  <div class="wrap">
+    <h2>1a · Rebuild the site in Next.js, conservative and professional, with every page's content carried over</h2>
+    <p>This is the quick part. It has to be done first, because the editing demo needs a real site to edit.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">Content</span><h3>Copy every page from WordPress</h3><p>Pull pages, posts and media through the WordPress REST API (<code>/wp-json/wp/v2/pages</code>), or crawl the site if that's off. Each page becomes one content file (MDX or JSON) listing its blocks. Keep a URL map so old links get 301 redirects, because search rankings matter for Part 2.</p></div>
+      <div class="card"><span class="tag">Look</span><h3>Lending-industry tone, not flashy</h3><p>Pick one or two well-regarded home-loan or lending sites as references for structure and tone, without copying their design or assets. Use a restrained palette from Sahaya's brand colours, one sans-serif typeface, generous white space, and no animation beyond subtle hovers. Make trust signals visible: registration details, contact, branches and grievance info.</p></div>
+      <div class="card"><span class="tag">Stack</span><h3>Next.js App Router on Vercel</h3><p>Static pages, with Tailwind driven by design tokens, an EMI calculator and lead forms as components, and metadata and sitemap generated from the content files. Deploy from GitHub to Vercel. The free plan is fine for the demo, but the live site needs Pro because Hobby is for non-commercial use.</p></div>
+    </div>
+    <p class="note" style="margin-top:14px">Day-one task: list every page on the current WordPress site and the block types it needs. That list becomes the Storybook catalogue in 1b.</p>
+  </div>
+</section>
+
+<section class="band alt" id="guard">
+  <div class="wrap">
+    <h2>1b · Storybook defines what can exist; skills and checks make Claude stay inside it</h2>
+    <p>Pages are built only from approved blocks in the Storybook catalogue, such as Hero, Rate table, Loan product card, EMI calculator, FAQ, Call to action, Lead form and Article. Content files say which blocks a page uses and in what order, plus their text and images. Sahaya's requests change content files, not component code. A new kind of block is a request to us.</p>
+    <div class="flow">
+      <div><b>Request</b><span>“Add a FAQ about prepayment charges”</span></div>
+      <div><b>Skill picks the move</b><span><code>edit-content</code>, <code>add-page</code>, <code>add-article</code>, <code>reorder-blocks</code></span></div>
+      <div><b>Only catalogue blocks</b><span>Props must match the Storybook story and its schema (zod)</span></div>
+      <div><b>Hooks block the rest</b><span>Edits outside <code>content/</code> and <code>public/</code> are refused</span></div>
+      <div><b>CI before preview</b><span>Lint, types, build, block-schema check, Storybook build</span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>CLAUDE.md</h3><p>Brand voice for a lender: plain, careful and no promises. Rules on rates and claims, for example never inventing rates or eligibility terms. Where content lives, and what to say when a request needs a new block.</p></div>
+      <div class="card"><h3>Storybook</h3><p>Every block has a story for each allowed variant. It's published with each build as a visual catalogue that Sahaya can browse (“what can my pages contain?”). A visual check such as Chromatic is optional, for Part 1 polish.</p></div>
+      <div class="card"><h3>Skills in the repo</h3><p>They live in <code>.claude/skills/</code> in the site repo, so any Claude session working on the repo gets them automatically. Sahaya installs nothing extra.</p></div>
+    </div>
+    <p class="note" style="margin-top:14px">Next step: a Storybook walkthrough with the front-end team, to copy how they keep Claude on the guidelines in their own projects.</p>
+  </div>
+</section>
+
+<section class="band" id="routes">
+  <div class="wrap">
+    <h2>1c · Three ways for Sahaya to edit: demo on the cloud session, spike the connector, keep the dev box as a fallback</h2>
+    <p>All three keep the code off Sahaya's machines. They differ in how fast the preview updates, how exact point-and-ask is, and how much we have to build.</p>
+    <table class="stack">
+      <thead><tr><th></th><th>A · Cloud session</th><th>B · Remote dev box</th><th>C · Website connector</th></tr></thead>
+      <tbody id="routes-rows"></tbody>
+    </table>
+    <div class="grid">
+      <div class="card"><span class="tag">Demo tomorrow</span><h3>A · Claude Code cloud session</h3><p>This is Amith's suggestion. In Claude's Code tab, Sahaya switches from Local to Cloud and picks the site's GitHub repo. Claude edits in Anthropic's sandbox and pushes to the draft branch, and the draft preview shows the change within seconds. The skills come with the repo, so there's nothing to install.</p><ul><li>The docs describe no way to view a dev server running in a cloud session, and the preview pane and pointer are documented only for local and SSH sessions. So Sahaya watches the draft preview instead.</li><li>To point at something, they click a block on the draft preview, which copies its name for the chat, or they paste a screenshot with an arrow.</li></ul></div>
+      <div class="card"><span class="tag d">Spike, days 2–3</span><h3>C · Website connector (“Claude module”)</h3><p>We host a small server and Sahaya adds its URL to Claude as a connector, which works in ordinary Claude chat on desktop, web or mobile. Its tools are only <code>list_pages</code>, <code>update_block</code>, <code>add_page</code>, <code>preview</code>, <code>publish</code>, <code>rollback</code> and <code>versions</code>, and each edit is checked against the block schema before it's committed. The page preview with clickable blocks shows inside the chat. This is the strongest guardrail and the simplest experience, but the most to build. Check with Ashur on the Claude module work.</p></div>
+      <div class="card"><span class="tag o">Fallback</span><h3>B · Remote dev box over SSH</h3><p>This was the earlier plan. <code>next dev</code> runs on a VM we host, Claude Desktop connects over SSH, and the preview hot-reloads with exact Alt+click selection. This is the only documented way to get true hot reload with the pointer. Keep it for later if Sahaya needs instant feedback or exact selection. It costs about $12–63 per editor per month plus upkeep.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="see">
+  <div class="wrap">
+    <h2>Sahaya sees edits within seconds through a draft preview that reads the branch, not through a dev server</h2>
+    <p>A cloud session can't show its dev server: the docs describe no port forwarding, preview URL or preview pane for cloud sessions. We don't need one, because Sahaya only ever changes content files, never component code. So we deploy one extra copy of the site, the draft preview, which loads page content straight from the draft branch on every request instead of building it in.</p>
+    <div class="flow">
+      <div><b>Claude commits</b><span>A content file on the draft branch changes</span></div>
+      <div><b>Draft preview notices</b><span>The page checks the branch's latest commit every 3 seconds</span></div>
+      <div><b>Page re-renders</b><span>Reads the new content from GitHub and draws it with the same Storybook blocks</span></div>
+      <div><b>Sahaya sees it</b><span>In Claude's browser pane or any browser, with no rebuild</span></div>
+    </div>
+    <div class="two" style="margin-top:28px">
+      <div>
+        <h3>Time from Claude's edit to seeing it</h3>
+        <div id="bars"></div>
+        <p class="note" style="margin-top:8px">Estimates to confirm during Thursday's build.</p>
+      </div>
+      <div>
+        <h3>How it's built</h3>
+        <ul style="padding-left:18px;margin:0">
+          <li>A second Vercel project from the same repo, with <code>DRAFT_MODE=1</code>. It fetches <code>content/</code> from the draft branch through the GitHub API, using a server-side token, with caching turned off.</li>
+          <li>A small script on the page polls the branch's latest commit and reloads when it changes, so the page updates on its own.</li>
+          <li>A click layer in draft mode only: clicking a block outlines it and copies a reference such as <code>[RateTable · home-loans]</code> to paste into the chat.</li>
+          <li>Behind a password or Vercel's deployment protection, so drafts aren't public.</li>
+          <li>Changes to component code still go through a normal Vercel build (about a minute), but those come from us, not Sahaya.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="tag o">Bonus test, Friday</span><h3>A tunnel out of the cloud sandbox</h3><p>Run <code>next dev</code> in the cloud session with a <code>cloudflared</code> tunnel and open its URL in Claude. The default network allowlist blocks tunnels, so this needs Full network access, and the docs don't say whether it works. It also exposes the dev server, so it would need its own protection. Spend 15 minutes on it; don't plan the demo around it.</p></div>
+      <div class="card"><span class="tag o">If seconds aren't enough</span><h3>Route B gives true hot reload</h3><p>A dev box over SSH is the documented way to get the live dev server and the point-and-select tool in Claude's browser pane. Use it if Sahaya needs instant feedback.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="release">
+  <div class="wrap">
+    <h2>Two links, numbered versions, and Roll back is one request</h2>
+    <p>Sahaya can keep experimenting on the draft preview without touching the live link. Each Publish creates a numbered version with a plain-English note, and any earlier version can be restored.</p>
+    <figure>
+      <div class="fig">
+      <svg viewBox="0 0 1000 250" role="img" aria-label="Release flow: edits land on the draft branch, and the draft preview shows each one within seconds. Publish merges the draft into main and tags a version, such as v3. The live link serves main. Roll back points the live link at the previous version, v2, in seconds, without a rebuild.">
+        <defs>
+          <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+          <marker id="rr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8fa3"/></marker>
+        </defs>
+        <g font-family="Inter, sans-serif" fill="currentColor" font-size="13">
+          <text x="20" y="64" font-weight="600">draft</text>
+          <text x="20" y="82" font-size="12" fill="#c9b8cf">draft preview</text>
+          <line x1="120" y1="70" x2="960" y2="70" stroke="#8f7aa8" stroke-width="3"/>
+          <text x="20" y="184" font-weight="600">main</text>
+          <text x="20" y="202" font-size="12" fill="#c9b8cf">live link</text>
+          <line x1="120" y1="190" x2="960" y2="190" stroke="#ff8fa3" stroke-width="3"/>
+          <g fill="#8f7aa8"><circle cx="180" cy="70" r="7"/><circle cx="240" cy="70" r="7"/><circle cx="460" cy="70" r="7"/><circle cx="520" cy="70" r="7"/><circle cx="580" cy="70" r="7"/><circle cx="780" cy="70" r="7"/></g>
+          <text x="210" y="48" text-anchor="middle" font-size="12">edits</text>
+          <text x="520" y="48" text-anchor="middle" font-size="12">edits</text>
+          <text x="780" y="48" text-anchor="middle" font-size="12">edit</text>
+          <line x1="250" y1="78" x2="300" y2="182" stroke="currentColor" stroke-width="1.6" marker-end="url(#r)"/>
+          <text x="282" y="128" font-size="12">Publish</text>
+          <line x1="590" y1="78" x2="640" y2="182" stroke="currentColor" stroke-width="1.6" marker-end="url(#r)"/>
+          <text x="622" y="128" font-size="12">Publish</text>
+          <g><circle cx="160" cy="190" r="10" fill="#1a0f1f" stroke="#ff8fa3" stroke-width="3"/><text x="160" y="226" text-anchor="middle" font-weight="600">v1</text></g>
+          <g><circle cx="305" cy="190" r="10" fill="#1a0f1f" stroke="#ff8fa3" stroke-width="3"/><text x="305" y="226" text-anchor="middle" font-weight="600">v2</text></g>
+          <g><circle cx="645" cy="190" r="10" fill="#ff8fa3"/><text x="645" y="226" text-anchor="middle" font-weight="600">v3</text><text x="645" y="244" text-anchor="middle" font-size="12" fill="#c9b8cf">“New FAQ, rate updated”</text></g>
+          <path d="M640 172 C 600 120, 360 120, 312 174" fill="none" stroke="#ff8fa3" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#rr)"/>
+          <text x="476" y="150" text-anchor="middle" font-size="12" fill="#ff8fa3">Roll back: live points at v2 again, in seconds</text>
+        </g>
+      </svg>
+      </div>
+      <figcaption>Publish merges the draft into <code>main</code>, tags the version and writes the note. Roll back uses Vercel's instant rollback to the earlier production deployment, then reverts <code>main</code> so the next Publish doesn't bring the change back. Check how far back instant rollback reaches on the chosen Vercel plan.</figcaption>
+    </figure>
+    <div class="grid">
+      <div class="card"><h3>What Sahaya says</h3><p>“Publish”, “What changed since last week?”, “Show me the versions”, “Roll back to yesterday's version”, “Throw away my draft”.</p></div>
+      <div class="card"><h3>What protects live</h3><p>Branch protection on <code>main</code>: only the publish flow merges, after CI passes. Optionally an approval from our side, per decision 3.</p></div>
+      <div class="card"><h3>What stays stable</h3><p>The draft preview has one fixed address, so Sahaya can bookmark it and share it internally before publishing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="install">
+  <div class="wrap">
+    <h2>1d · Sahaya gets a URL, not a file: “Ask Claude to set up the Sahaya website from this link”</h2>
+    <p>This follows the AWS pattern Amith showed: a raw instructions file at a public GitHub URL that Claude reads and acts on. There's no CLI and no Python or Node on Sahaya's machines. A few clicks stay with the user, such as signing in to GitHub or approving a connector, and the instructions say exactly where to click.</p>
+    <div class="two" style="margin-top:12px">
+      <div>
+        <h3>What the URL sets up</h3>
+        <ul style="padding-left:18px;margin:0">
+          <li><b>Route A:</b> walks them through connecting GitHub and choosing Cloud with the Sahaya repo. Skills and rules arrive with the repo.</li>
+          <li><b>Route C:</b> gives the connector URL to add in Claude's settings. After that, everything happens in chat.</li>
+          <li>Both: a short “first edit” tour, and links to the preview, live site and Storybook catalogue.</li>
+        </ul>
+        <p class="note" style="margin-top:12px">To confirm: how much of this Claude can do by itself from the link, and which steps need a click from Sahaya.</p>
+      </div>
+      <div>
+        <h3>What Sahaya pastes into Claude</h3>
+        <pre id="inst">Set up the Sahaya website for me using the instructions at
+https://raw.githubusercontent.com/&lt;org&gt;/sahaya-website/main/SETUP.md</pre>
+        <button class="copy" id="cp" type="button">Copy</button>
+        <p class="note" style="margin-top:8px">The org and repo names are placeholders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="timeline">
+  <div class="wrap">
+    <h2>A light demo on Friday and Part 1 done by Monday</h2>
+    <p class="note">Dates assume the call was on Thursday 17 December. Amith asked for a light demo tomorrow and Part 1 in one to two days.</p>
+    <div class="days">
+      <div class="day"><h3>Thu 17 Dec · Build</h3><ul><li>Inventory the WordPress pages and export the content</li><li>Next.js scaffold, design tokens and the core blocks with stories</li><li>All pages rebuilt from content files, redirects mapped</li><li>Deployed on Vercel with draft and main branches, plus the draft preview reading the branch live</li><li>CLAUDE.md, the four skills and hooks in the repo</li></ul><p class="exit">Exit: the new site is live on a Vercel URL, with Storybook alongside it.</p></div>
+      <div class="day"><h3>Fri 18 Dec · Light demo</h3><ul><li>Route A end to end: cloud session, edit, preview, publish</li><li>Time edit-to-screen on the draft preview; 15-minute tunnel test as a bonus</li><li>Rollback and versions working</li><li>Guardrail test: an off-brand request is steered back</li><li>Demo to Amith</li></ul><p class="exit">Exit: Amith sees the whole loop without anyone touching code.</p></div>
+      <div class="day"><h3>Mon 21 Dec · Part 1 complete</h3><ul><li><code>SETUP.md</code> install-by-URL, tested on a clean Claude account</li><li>Route C spike: connector with three tools and an in-chat preview</li><li>Recommend A or C for Sahaya, with findings</li><li>Sahaya demo ready: “this is possible, do you want it?”</li></ul><p class="exit">Exit: a non-technical tester sets it up from the URL and publishes an edit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="demo">
+  <div class="wrap">
+    <h2>The Sahaya demo takes ten minutes and touches no code</h2>
+    <div class="demo">
+      <div><p><b>Before and after.</b> The old WordPress site next to the new one on its live link.</p></div>
+      <div><p><b>Set up.</b> Paste the setup link into Claude and show it getting ready.</p></div>
+      <div><p><b>Ask.</b> “Change the home-loan headline and add an FAQ about prepayment.” The draft preview updates within seconds while the live link stays the same.</p></div>
+      <div><p><b>Point.</b> Click the rate table on the draft preview, paste its reference into Claude and ask “make this the first section”.</p></div>
+      <div><p><b>Guardrail.</b> “Make the button flashing neon.” Claude offers only the approved button styles and explains why.</p></div>
+      <div><p><b>Publish and roll back.</b> Publish, show v2 live, then “roll back” to v1 in seconds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="open">
+  <div class="wrap">
+    <h2>Five things to prove early, each with a fallback</h2>
+    <table class="stack">
+      <thead><tr><th>Question</th><th>How we check</th><th>If the answer is no</th></tr></thead>
+      <tbody id="risk"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band alt" id="part2">
+  <div class="wrap">
+    <h2>Part 2 comes after Part 1: Claude tells Sahaya what to write and how the site is doing</h2>
+    <div class="grid">
+      <div class="card"><h3>Weekly ideas</h3><p>Keyword research finds rising searches, such as housing loans in a particular region, and turns them into five article ideas, drafted and ready to publish through the same flow.</p></div>
+      <div class="card"><h3>Site health</h3><p>SEO and AEO score, content quality, page speed, and whether the site is ready for AI agents and agent browsers.</p></div>
+      <div class="card"><h3>Built on Part 1</h3><p>It reuses the <code>add-article</code> skill and the publish flow, plus a scheduled task and the APIs Amith mentioned. The redirect map from 1a protects existing rankings.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Plan for the Sahaya website, Part 1. Example rates, prompts, URLs and dates are samples.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const row=r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+const cov=[
+ ['Rebuild the WordPress site in Next.js, styled after a good lending site, with all content copied','Content export, a lending-industry tone, Next.js App Router','1a'],
+ ['Professional and conservative, not flashy','Restrained tokens, no showy motion, visible trust signals','1a'],
+ ['Deploy on Vercel (free is fine)','Free plan for the demo; Pro for the live site (Hobby is non-commercial)','1a'],
+ ['Code follows Storybook and Claude skills so it can’t deviate','Block catalogue, schema checks, repo skills, hooks, CI','1b'],
+ ['Edit without downloading code or thinking about code','Three routes, all with code off their machines','1c'],
+ ['Try Claude Code cloud mode with GitHub','Route A, the demo route','1c'],
+ ['Point at the page and ask for edits','Click a block on the draft preview to copy its reference (Route A), or clickable blocks in chat (Route C)','Seeing edits'],
+ ['See edits live while working','Draft preview reads the branch on every load, so changes show in seconds with no dev server','Seeing edits'],
+ ['Separate preview and prod links; prod changes only on Publish','Draft branch preview link, main live link','Release'],
+ ['Publish, go live, roll back, keep versions','Tagged versions, Vercel instant rollback','Release'],
+ ['Explore the Claude module idea','Route C: connector with its UI inside Claude','1c'],
+ ['Give a URL, not an agent file; avoid the CLI','Raw SETUP.md link Claude follows, no CLI','1d'],
+ ['Bare-minimum demo for Sahaya, in one to two days','Light demo Fri, Part 1 by Mon, ten-minute script','Timeline'],
+ ['Part 2: keyword research, articles, SEO and AEO, speed, agent readiness','Scoped as the next phase','Part 2']
+];
+document.getElementById('cov').innerHTML=cov.map(r=>row(r.map(esc))).join('');
+const routes=[
+ ['Sahaya needs','Claude app, GitHub sign-in','Claude Desktop, SSH config set up by us','Claude only (desktop, web or mobile)'],
+ ['Seeing edits','Seconds, through the draft preview (no dev server)','Instant (hot reload on the dev server)','Seconds, through the draft preview or the in-chat preview'],
+ ['Point and ask','Click a block on the draft preview to copy its reference, or a screenshot','Exact pointer selection in Claude’s browser pane','Clickable blocks in the chat preview'],
+ ['Guardrails','Repo skills, hooks, CI','Repo skills, hooks, CI','Tools accept only valid blocks, plus CI'],
+ ['We build','Site, skills and the draft preview','VM, proxy, access control, overlay','Connector server and in-chat UI'],
+ ['Running cost','Vercel only','≈ $12–63 per editor per month plus upkeep','Small server plus Vercel'],
+ ['Ready for Friday','<b>Yes</b>','No','Spike only']
+];
+document.getElementById('routes-rows').innerHTML=routes.map(r=>row([esc(r[0]),...r.slice(1).map(c=>c.startsWith('<b>')?c:esc(c))])).join('');
+const risk=[
+ ['Does the draft preview show edits fast enough, within GitHub API limits?','Time it on Thursday; watch the API rate limit','Swap polling for a GitHub webhook that triggers a refresh; Route B for instant feedback'],
+ ['Can a cloud session show its own dev server through a tunnel?','15-minute test on Friday with Full network access','Not needed: the draft preview covers it'],
+ ['How much of the setup can Claude do from the link alone?','Run SETUP.md on a clean Claude account','Keep the clicks it can’t do short, with screenshots in SETUP.md'],
+ ['Can a connector show an interactive preview inside chat?','Route C spike on Monday','Connector tools only, with the preview opened as a link'],
+ ['Whose accounts, and when do we move the domain off WordPress?','Decision 2 with Amith','Keep WordPress live until Sahaya approves the new site']
+];
+const bars=[['Route B: dev server hot reload','≈ 1 s',4],['Draft preview reading the branch','≈ 3–6 s',12],['Vercel build after each push','≈ 60 s',100]];
+document.getElementById('bars').innerHTML=bars.map(([n,t,w],i)=>'<div class="bar"><span>'+esc(n)+'</span><div><i style="width:'+Math.max(w*0.8,3)+'%"'+(i==1?' class="hi"':'')+'></i><b>'+esc(t)+'</b></div></div>').join('');
+document.getElementById('risk').innerHTML=risk.map(r=>row(r.map(esc))).join('');
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('inst').textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy the text'}setTimeout(()=>b.textContent='Copy',2000)});
+}
+</script>
+</body>
+</html>

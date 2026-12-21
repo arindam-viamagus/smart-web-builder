@@ -1,0 +1,25 @@
+---
+name: publish
+description: Publish the draft to the live website as a new numbered version, list versions, show what changed, or throw away the draft. Use when the site owner says publish, go live, show versions, what changed, or discard my draft.
+---
+
+# Publish, versions and discarding the draft
+
+## Publish
+1. Show what will go live: `git fetch origin && git diff --stat origin/main...draft -- content public`
+   and summarise it in plain words (pages and sections changed). Don't show the diff.
+2. Ask the person to confirm, and agree a short note ("New FAQ, rate updated").
+3. Run `npm run publish:site -- "<note>"`. It checks the content, pushes the draft
+   and creates the next version tag (v1, v2, …). CI then merges it into the live site.
+4. Tell them the version number, that the live site updates in about two minutes,
+   and the live link from SETUP.md.
+
+## Versions / "what changed?"
+- `npm run versions` lists versions with dates and notes. Summarise them.
+- "What changed since last week?": `git log --since="1 week ago" --oneline origin/main -- content`
+  and describe it in plain words.
+
+## Throw away the draft
+- Confirm first: this deletes every unpublished edit. Then `npm run discard-draft`.
+
+Never push to `main`, merge into it, or force-push yourself. Hooks will block it.

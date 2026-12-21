@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* Design tokens for the block catalogue. Blocks use only these;
+   Claude never adds raw colours, fonts or spacing outside this file.
+   The site imports this file when its pages are built from blocks. */
+@theme {
+  --color-brand: #12395b;
+  --color-brand-strong: #0b2740;
+  --color-brand-soft: #e8eef4;
+  --color-accent: #b5762a;
+  --color-ink: #1d2733;
+  --color-muted: #5b6776;
+  --color-line: #d9dfe6;
+  --color-surface: #ffffff;
+  --color-canvas: #f6f8fa;
+  --font-sans: var(--font-body, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 0.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

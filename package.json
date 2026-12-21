@@ -1,0 +1,42 @@
+{
+  "name": "smart-web-builder",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check:blocks": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-blocks.mts",
+    "check:paths": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-paths.mts",
+    "check": "npm run lint && npm run typecheck && npm run check:blocks",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "publish:site": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/release.mts publish",
+    "versions": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/release.mts versions",
+    "rollback": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/release.mts rollback",
+    "discard-draft": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/release.mts discard-draft"
+  },
+  "dependencies": {
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@storybook/nextjs-vite": "^11.0.7",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.2",
+    "storybook": "^11.0.7",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vite": "^8.4.4"
+  }
+}

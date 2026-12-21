@@ -1,0 +1,24 @@
+---
+name: edit-content
+description: Change text, links, images, FAQs, rates or any other content on an existing page of the website. Use when the site owner asks to update, fix, reword, add to or remove something on a page.
+---
+
+# Edit content on a page
+
+1. Find the page: `content/pages/<slug>.json` (`home.json` is the home page). If the
+   person pasted a reference like `[Faq #4 · home-loans]`, it's block 4 (from 1) of
+   `content/pages/home-loans.json`.
+2. Check the block's allowed fields in `lib/blocks/schemas.ts`. Change only those
+   fields. Keep within the length limits.
+3. Rates, fees, eligibility, legal and registration text: only use figures the person
+   gave you in this chat. Ask for the source and date, and put the date in the
+   RateTable `note`. Never estimate or round a rate.
+4. Images: put the file in `public/images/` and reference it as `/images/<file>`.
+5. Run `npm run check:blocks` and fix anything it reports.
+6. Commit on `draft` with a plain-English message and `git push origin draft`.
+7. Tell the person, in one or two sentences, what changed and that the draft preview
+   shows it now. Remind them nothing is live until they say "publish".
+
+If the request needs a style, colour, layout or block that isn't in the catalogue,
+don't improvise: offer the closest approved option, and log the request in
+`content/requests.md`.
