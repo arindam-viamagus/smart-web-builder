@@ -13,7 +13,7 @@ export function Hero({ eyebrow, heading, body, primary, secondary, tone = "light
               {eyebrow}
             </p>
           )}
-          <h1 className={`text-3xl font-bold tracking-tight text-balance sm:text-5xl sm:leading-tight ${brand ? "text-fg-inverse" : "text-fg-heading"}`}>
+          <h1 className={`text-3xl font-bold tracking-tight text-balance sm:text-5xl ${brand ? "text-fg-inverse" : "text-fg-heading"}`}>
             {heading}
           </h1>
           {body && <p className={`mt-5 text-lg leading-relaxed ${brand ? "text-fg-inverse-muted" : "text-fg-muted"}`}>{body}</p>}
