@@ -26,7 +26,9 @@ description: Change how the website looks or works, such as colours, fonts, spac
    Follow the brand voice in CLAUDE.md for any text.
 4. Run `npm run check` and `npm run build`. Fix everything they report.
 5. Commit on `draft` with a plain-English message ("Add a Steps section and use it on
-   home loans") and `git push origin draft`.
+   home loans") and `git push origin draft`. Then follow "After every push to draft" in CLAUDE.md: say the update is in progress,
+   run `npm run wait:draft`, and when it is done open or reload the draft preview in
+   Claude's built-in browser.
 6. Tell the person what changed and where to look in the draft preview, and ask them to
    check it on a phone too. Remind them nothing is live until they say "publish", and
    that a published change can be rolled back.

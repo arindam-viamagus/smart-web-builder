@@ -12,4 +12,6 @@ description: Move, remove or duplicate sections on a page. Use when the site own
    contact details are never removed. Ask before deleting a section that holds
    rates, legal text or contact details.
 4. `npm run check:blocks`, commit on `draft` ("Move rate table to the top of Home loans"),
-   `git push origin draft`, and tell the person to look at the draft preview.
+   `git push origin draft`. Then follow "After every push to draft" in CLAUDE.md: say the update is in progress,
+   run `npm run wait:draft`, and when it is done open or reload the draft preview in
+   Claude's built-in browser. Tell the person to look at it there.

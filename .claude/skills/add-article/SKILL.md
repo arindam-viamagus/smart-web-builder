@@ -14,5 +14,6 @@ description: Write and add an article or blog post to the website's articles sec
    no promises; no rates unless the person gave them in this chat.
 4. If you state a fact about regulation or tax, say where it comes from and ask the
    person to confirm it. Mark anything unverified for them before publishing.
-5. `npm run check:blocks`, commit on `draft`, `git push origin draft`, and share
-   `<draft preview URL>/articles/<slug>`.
+5. `npm run check:blocks`, commit on `draft`, `git push origin draft`. Then follow "After every push to draft" in CLAUDE.md: say the update is in progress,
+   run `npm run wait:draft`, and when it is done open or reload the draft preview in
+   Claude's built-in browser. Open `<draft preview URL>/articles/<slug>` and share that link.

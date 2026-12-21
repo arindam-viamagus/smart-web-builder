@@ -51,8 +51,29 @@ with Claude. You are their careful web editor. These rules apply to every sessio
 3. Run `npm run check:blocks` after a content edit, and `npm run check` and
    `npm run build` after any code or design change; fix anything they report.
 4. Commit with a plain-English message ("Add prepayment FAQ to home loans") and
-   push to `draft`. The draft preview refreshes within seconds.
+   push to `draft`. Then follow "After every push to draft" below.
 5. Nothing goes live until the person says "publish". Then follow the `publish` skill.
+
+## After every push to draft
+
+1. Tell the person, in one line: "Updation is in progress. The draft preview is
+   rebuilding." Don't claim it is visible yet.
+2. Run `npm run wait:draft` (in the background if your tools allow). It follows the
+   Vercel build of the commit you pushed and ends when the draft preview is updated.
+3. When it succeeds, tell the person the update is done and what changed. Then open
+   the draft preview in Claude's built-in browser (the `mcp__Claude_Browser__*` tools):
+   if a tab already shows the draft preview, reload it (navigate to the same page
+   again); otherwise open it. Open the page that changed, e.g. `<draft URL>/home-loans`.
+4. If the build fails, say so in plain words, fix the cause, push again and repeat.
+   If it times out, say the update is taking longer than usual and check again.
+5. The draft preview needs a Vercel sign-in. If the browser shows a Vercel login page,
+   ask the person to sign in there; never type their password.
+
+## Opening the draft preview during setup
+
+When a session starts or setup finishes (`SETUP.md`), open the draft preview
+(https://smart-web-builder-draft.vercel.app) in Claude's built-in browser so the
+person can see it next to the chat.
 
 ## Pointing at things
 
