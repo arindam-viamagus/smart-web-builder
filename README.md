@@ -25,9 +25,7 @@ The site itself (in `app/`) is untouched; this repo adds the editing system arou
 - `main` is the live site. Only the release workflow changes its content.
 - `draft` is where Claude commits edits, content or code. CI must pass before a publish.
 - Vercel project **smart-web-builder** (live): https://smart-web-builder.vercel.app, production branch `main`.
-- Vercel project **smart-web-builder-draft** (draft preview): https://smart-web-builder-draft-git-draft-creativearindams-projects.vercel.app
-  (the `draft` branch's own deployment, so draft code changes show too; the project's production domain
-  https://smart-web-builder-draft.vercel.app follows its production branch instead),
+- Vercel project **smart-web-builder-draft** (draft preview): https://smart-web-builder-draft.vercel.app,
   same repo, env `DRAFT_MODE=1`, `GITHUB_REPO=arindam-viamagus/smart-web-builder`, `DRAFT_BRANCH=draft`,
   plus two secrets set by hand: `GITHUB_TOKEN` (fine-grained, read-only Contents on this repo) and
   `DRAFT_PASSWORD` (checked by `proxy.ts`, which shows a password page and then sets a 30-day signed cookie; changing it signs everyone out). On Hobby, Vercel's own deployment
