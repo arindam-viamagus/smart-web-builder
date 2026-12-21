@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BlockRenderer } from "@/components/blocks/BlockRenderer";
+import { PageSkeleton } from "@/components/site/PageSkeleton";
 import { getPage } from "@/lib/content/current";
 import { getPublishedSlugs, segmentsToSlug, slugToSegments } from "@/lib/content/load";
 
@@ -31,7 +32,7 @@ async function PageContent({ params }: { params: PageProps<"/[[...slug]]">["para
 
 export default function Page({ params }: PageProps<"/[[...slug]]">) {
   return (
-    <Suspense fallback={<div className="min-h-[60vh]" />}>
+    <Suspense fallback={<PageSkeleton />}>
       <PageContent params={params} />
     </Suspense>
   );

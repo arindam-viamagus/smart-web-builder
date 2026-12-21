@@ -9,7 +9,7 @@ export function ProductCards({ heading, cards }: Omit<ProductCardsBlock, "type">
       {heading && <SectionHeading align="center">{heading}</SectionHeading>}
       <div className={`grid gap-6 sm:grid-cols-2 ${cards.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} ${heading ? "mt-10" : ""}`}>
         {cards.map((card) => (
-          <article key={card.title} className="group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card">
+          <article key={card.title} className="group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card card-lift">
             {card.image && (
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Picture image={card.image} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="transition-transform duration-300 group-hover:scale-[1.03]" />

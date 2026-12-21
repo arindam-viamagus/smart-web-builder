@@ -28,7 +28,7 @@ export function PersonCard({ name, role, photo, bio }: { name: string; role: str
 
   return (
     <>
-      <button type="button" onClick={() => ref.current?.showModal()} className={`${cardClass} transition-shadow hover:shadow-raised`} aria-haspopup="dialog">
+      <button type="button" onClick={() => ref.current?.showModal()} className={`${cardClass} card-lift`} aria-haspopup="dialog">
         {card}
       </button>
       <dialog

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Fira_Sans, Noto_Sans_Devanagari, Noto_Sans_Kannada, Noto_Sans_Malayalam, Noto_Sans_Tamil, Noto_Sans_Telugu } from "next/font/google";
 import { Suspense } from "react";
 import { DraftLayer } from "@/components/draft/DraftLayer";
+import { MotionProvider } from "@/components/motion/MotionProvider";
+import { FooterSkeleton } from "@/components/site/PageSkeleton";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { getSite, isDraftMode } from "@/lib/content/current";
@@ -37,9 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
         </Suspense>
         <main id="main" className="flex-1">
-          {children}
+          <MotionProvider>{children}</MotionProvider>
         </main>
-        <Suspense>
+        <Suspense fallback={<FooterSkeleton />}>
           <Footer />
         </Suspense>
         {isDraftMode() && <DraftLayer />}
