@@ -9,7 +9,7 @@
 
 ## What they get
 
-- **Draft preview:** https://smart-web-builder-draft.vercel.app. Every edit shows here within seconds. Private.
+- **Draft preview:** https://smart-web-builder-draft-git-draft-creativearindams-projects.vercel.app. Every edit shows here within seconds. Private (password).
 - **Live site:** https://smart-web-builder.vercel.app. Changes only when they say "publish".
 - **Block catalogue:** `<STORYBOOK_URL>` (not deployed yet). Every kind of section their pages can contain.
 
