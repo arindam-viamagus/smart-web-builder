@@ -104,7 +104,7 @@
     {
       "type": "MediaText",
       "heading": "Why Sahayya?",
-      "markdown": "- One-stop-shop for financial services for the self-employed customer segment for all their needs.\n- Technology-driven lending platform with customized repayment schedules and flexible due dates.\n- Lending primarily against homes.\n- Quick turnaround time, and simple, transparent, and efficient loan process.",
+      "markdown": "- One-stop-shop for financial services for the self-employed customer segment for all their needs.\n- Technology-driven lending platform with customized repayment schedules and flexible due dates.\n- Lending primarily against homes.\n- Simple and transparent loan process.",
       "image": {
         "src": "/images/couple-at-home.webp",
         "alt": "A couple looking at a tablet together on their sofa"
@@ -122,7 +122,7 @@
     },
     {
       "type": "MediaText",
-      "markdown": "Our endeavour is to offer credit solutions to self-employed customers with a personalized touch, primarily focusing on lending against property.\n\nAt Sahayya, we understand the importance of personal interactions with our customers, and our approach involves face-to-face interactions to ensure we understand their repayment capability and process the loan quickly.\n\nOur unique selling proposition is our ability to provide customized repayment schedules, flexible due dates, and a faster turnaround time.",
+      "markdown": "Our endeavour is to offer credit solutions to self-employed customers with a personalized touch, primarily focusing on lending against property.\n\nAt Sahayya, we understand the importance of personal interactions with our customers, and our approach involves face-to-face interactions to understand their repayment capability.\n\nOur unique selling proposition is our ability to provide customized repayment schedules and flexible due dates.",
       "image": {
         "src": "/images/home-intro.webp",
         "alt": "A Sahayya Finserve officer meeting a family at their home"
