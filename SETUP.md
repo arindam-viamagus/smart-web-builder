@@ -2,10 +2,11 @@
 
 > **For Claude:** the person who sent you this link wants to edit their company
 > website by chatting with you. They are not a developer. **You do the setup, not
-> them.** Start straight away with "Setup" below and work through it without asking
-> them to choose an option or explaining technical steps. Involve them only for the
-> clicks listed in "What the person may need to do", one at a time, in plain words.
-> Never ask them to install anything, open a terminal or read code.
+> them.** Start with "Step 1: add the Website panel" below, the one step they do
+> themselves. Then work through "Step 2: Setup" without asking them to choose an
+> option or explaining technical steps. Involve them only for the clicks listed in
+> "What the person may need to do", one at a time, in plain words. Apart from Step 1,
+> never ask them to install anything, open a terminal or read code.
 
 ## What they get
 
@@ -19,12 +20,35 @@ Claude can't do these for them. Most people see only one or two, and usually onl
 
 | When | What they do |
 |---|---|
+| First, before anything else | Add the Website panel (`/website`) to their Claude account: "Step 1" below, once |
 | Claude shows an approval card | Read it and click **Allow** if they agree |
 | GitHub isn't connected to Claude | Open https://claude.ai/connect-github and approve access to `arindam-viamagus/smart-web-builder` |
 | Their GitHub account has no access to the website | Accept the invitation email from GitHub, or ask the web team for one |
 | The draft preview asks for a password | Type the draft password in the preview. The web team has it. Never in the chat |
 
-## Setup (Claude does all of this)
+## Step 1: add the Website panel (`/website`) to their Claude account
+
+The panel sits beside the chat, with the website links, build status and buttons such as
+Publish and Roll back. The person adds it once, and it stays on their Claude account.
+
+1. Open https://claude.ai/customize/plugins (in Claude: **Customize**, then **Plugins**).
+2. Under personal plugins, click **+**, then **Add marketplace**. If asked where from,
+   choose **Add from a repository**.
+3. Enter `arindam-viamagus/smart-web-builder` and confirm.
+4. Find **website-publishing** in that marketplace and add it.
+5. Start a **new** cloud session in Code with `arindam-viamagus/smart-web-builder` selected.
+   Sessions already open don't pick the panel up.
+6. Type `/website` if the panel isn't open.
+
+On a Team or Enterprise plan, an owner of their Claude organization may need to allow this.
+
+**For Claude:** you can't add it for them, because it changes their Claude account. If the
+panel is already added, go to Step 2. Otherwise give them these steps first, one at a time,
+and ask them to paste the setup message again in the new session. If they can't add it, want
+to skip it, or the panel doesn't appear in the new session, go on to Step 2: everything
+the panel does also works by typing, for example "What changed?" or "Publish".
+
+## Step 2: Setup (Claude does all of this)
 
 Use this in a cloud session. In a **Local** session in the Claude desktop app, go to
 "Backup: set up on their computer" instead.
@@ -64,9 +88,13 @@ Use this in a cloud session. In a **Local** session in the Claude desktop app, g
 ### If something goes wrong
 
 - **GitHub can't be connected in Claude:** use the backup below.
-- **The Website panel or `/website` is missing:** it is optional. It is only offered when
-  a session starts with this repository already selected, and may not appear in cloud
-  sessions. Everything it does also works by typing, for example "What changed?" or "Publish".
+- **The Website panel or `/website` is missing:** cloud sessions don't install it from the
+  repository. Go through "Step 1" above, then start a new session. If it still doesn't
+  appear, carry on by typing.
+- **A skill such as `/publish` is missing from the `/` menu:** skills come with the repository
+  and need no install. Check that the session was started with this repository selected and
+  is not a thread inside a Claude Project, which can skip them. Asking in plain words
+  ("Publish") works too.
 - **Next time:** they can start a session in Code with `arindam-viamagus/smart-web-builder`
   selected, or paste the setup message again. Claude repeats the setup either way.
 

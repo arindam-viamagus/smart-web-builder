@@ -4,6 +4,23 @@ A Next.js site that non-technical owners edit by chatting with Claude: content, 
 
 The site itself (in `app/`) is untouched; this repo adds the editing system around it.
 
+## First step: add the `/website` plugin to your Claude account
+
+Everyone who edits the site does this once, before their first session. It adds the Website
+panel beside the chat: site links, build status, and Publish and Roll back buttons.
+
+1. Open https://claude.ai/customize/plugins (in Claude: **Customize**, then **Plugins**).
+2. Under personal plugins, click **+**, then **Add marketplace**. If asked where from,
+   choose **Add from a repository**.
+3. Enter `arindam-viamagus/smart-web-builder` and confirm.
+4. Find **website-publishing** in that marketplace and add it.
+5. Start a new cloud session with this repository selected, then type `/website` if the panel
+   isn't open. Sessions already open don't pick it up.
+
+On a Team or Enterprise plan, an owner of the Claude organization may need to allow this.
+Without the panel, editing and publishing still work by typing. Next, follow
+[SETUP.md](SETUP.md).
+
 ## How it fits together
 
 | Piece | Where | What it does |
