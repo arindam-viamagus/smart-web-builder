@@ -9,6 +9,7 @@
 // Exit codes: 0 = updated, 1 = failed, 2 = timed out or unknown,
 // 3 = GitHub refused to show the status (the build itself may be fine).
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 
 const TARGETS = {
   draft: { url: "https://smart-web-builder-draft.vercel.app", context: "Vercel – smart-web-builder-draft", name: "Draft preview" },
@@ -96,26 +97,39 @@ async function poll<T>(fn: () => Promise<T | undefined>): Promise<T> {
   fail(`Still not finished after ${Math.round(TIMEOUT_MS / 60000)} minutes.`, 2);
 }
 
-type Run = { head_branch: string; status: string; conclusion: string | null; html_url: string; path: string };
+type Run = { head_branch: string; head_sha: string; status: string; conclusion: string | null; html_url: string; path: string };
 
-// Live: first wait for the Release job of the publish/rollback tag to finish.
+// The commit that asked for this publish or rollback, if it was asked for from this checkout.
+function requestCommit(tag: string): string | undefined {
+  try {
+    if (JSON.parse(readFileSync("release-request.json", "utf8")).tag !== tag) return undefined;
+    return git("log", "-1", "--format=%H", "--", "release-request.json");
+  } catch {
+    return undefined;
+  }
+}
+
+// Live: first wait for the release job of the publish/rollback to finish.
 if (which === "live") {
+  const asked = arg && requestCommit(arg);
   let announced = false;
   const run = await poll(async () => {
     const { workflow_runs } = await api<{ workflow_runs: Run[] }>("actions/runs?event=push&per_page=30");
     const releases = workflow_runs.filter(
-      (r) => r.path.endsWith("release.yml") && (arg ? r.head_branch === arg : /^(v\d+|rollback\/)/.test(r.head_branch)),
+      (r) =>
+        (r.path.endsWith("/release-request.yml") && (arg ? r.head_sha === asked : true)) ||
+        (r.path.endsWith("/release.yml") && (arg ? r.head_branch === arg : /^(v\d+|rollback\/)/.test(r.head_branch))),
     );
     const r = releases[0]; // newest first
     if (!r) return undefined;
     if (!announced) {
-      console.log(`… Publishing ${r.head_branch}: running checks before it goes live`);
+      console.log(`… Release ${arg ?? r.head_branch}: running checks before it goes live`);
       announced = true;
     }
     return r.status === "completed" ? r : undefined;
   });
   if (run.conclusion !== "success") {
-    fail(`The checks for ${run.head_branch} failed, so the live site was not changed. Details: ${run.html_url}`);
+    fail(`The release job for ${arg ?? run.head_branch} failed, so the live site was not changed. Details: ${run.html_url}`);
   }
 }
 

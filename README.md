@@ -16,7 +16,7 @@ The site itself (in `app/`) is untouched; this repo adds the editing system arou
 | Hooks | `.claude/settings.json`, `.claude/hooks/` | Block pushes to `main` and force-pushes; re-check content after each edit. edits outside `content/` and `public/` are allowed with a warning (silenced by `.sahaya-dev`) |
 | Checks | `scripts/check-blocks.mts` | Content must match the catalogue; every block has a component, story and examples; every page passes the search rules in `lib/seo/check.ts` |
 | CI | `.github/workflows/ci.yml` | Lint, types, block check, build, Storybook build |
-| Release | `scripts/release.mts`, `.github/workflows/release.yml` | Publish = version tag checked and merged to `main`; rollback restores the whole site; draft kept in step |
+| Release | `scripts/release.mts`, `.github/workflows/release-request.yml`, `.github/workflows/release.yml` | Publish = a request committed to `draft`; CI merges `draft` into `main`, checks it, tags the version, and Vercel deploys `main`; rollback restores the whole site; draft kept in step |
 | Draft preview | `lib/content/`, `app/api/draft-version/`, `components/draft/` | Reads `content/` live from the `draft` branch, polls for new commits, Option-click copies a reference or starts a new Claude cloud session with it |
 | Install by URL | `SETUP.md` | What the site owner pastes into Claude |
 

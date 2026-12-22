@@ -9,7 +9,8 @@ description: Roll the live website back to an earlier published version. Use whe
    ("yesterday's" = the latest version dated before today).
 2. Confirm in plain words: "The live site will go back to v2 (‘New FAQ’, 18 Dec).
    Changes published after that will be undone on the live site."
-3. Run `npm run rollback -- v<N>`. CI restores the live site (content and design) to that
+3. On an up-to-date `draft`, run `npm run rollback -- v<N>`. It commits a rollback request
+   to `draft` (it does not publish unpublished edits). CI restores the live site (content and design) to that
    version and the draft follows it, so the next publish doesn't bring the change back.
 4. Say "Updation is in progress. The live site is going back to v<N>." Then follow
    "After every publish or rollback" in CLAUDE.md: run `npm run wait:live -- <tag>` with

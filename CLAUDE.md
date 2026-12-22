@@ -110,8 +110,9 @@ standing permission to push to `draft` instead. This applies to every session.
    `git pull --no-rebase --no-edit origin draft`, run the checks again and push again. If the
    same words were changed in both places, ask the person which to keep. Never force-push.
 5. **Never push a `claude/...` or any other branch**, and don't open a pull request unless
-   the person asks for one. Version and rollback tags are still pushed by the `publish`
-   and `rollback` commands. `main` changes only through those.
+   the person asks for one. The `publish` and `rollback` commands commit a request
+   (`release-request.json`) to `draft`; GitHub then updates `main` and creates the version
+   tag. `main` changes only through those. Never edit that file or push a tag by hand.
 
 ## After every push to draft
 
