@@ -24,6 +24,8 @@ The site itself (in `app/`) is untouched; this repo adds the editing system arou
 
 - `main` is the live site. Only the release workflow changes its content.
 - `draft` is where Claude commits edits, content or code. CI must pass before a publish.
+- There are no other long-lived branches. Cloud sessions start on a `claude/...` branch, but
+  Claude switches to `draft`, runs the checks and pushes only there ("Only two branches" in `CLAUDE.md`).
 - Two Vercel projects deploy this one repo: **smart-web-builder** (live) and
   **smart-web-builder-draft** (draft preview). See [Vercel setup](#vercel-setup).
 

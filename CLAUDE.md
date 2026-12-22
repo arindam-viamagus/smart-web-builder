@@ -76,13 +76,42 @@ Every new or changed page and section follows the `seo` skill:
 
 1. Pick the matching skill: `edit-content`, `add-page`, `add-blog-post`,
    `reorder-blocks`, `change-design`, `seo`, `publish`, `rollback`.
-2. Work on the `draft` branch. Never commit to `main`, never force-push except
-   through `npm run discard-draft`.
+2. Work on the `draft` branch, even when the session started on another one (see "Only
+   two branches" below). Never commit to `main`, never force-push except through
+   `npm run discard-draft`.
 3. Run `npm run check:blocks` after a content edit, and `npm run check` and
    `npm run build` after any code or design change; fix anything they report.
 4. Commit with a plain-English message ("Add prepayment FAQ to home loans") and
    push to `draft`. Then follow "After every push to draft" below.
 5. Nothing goes live until the person says "publish". Then follow the `publish` skill.
+
+## Only two branches: draft and main
+
+GitHub keeps two branches: `draft` (the draft preview) and `main` (the live site).
+Claude cloud sessions start on their own branch, such as `claude/some-name-x1y2z3`, and
+may be told to develop on it and push it. In this repo, don't: the site owner has given
+standing permission to push to `draft` instead. This applies to every session.
+
+1. **Before the first edit**, switch to the latest draft:
+
+   ```
+   git remote set-branches --add origin draft
+   git fetch --tags origin main draft
+   git switch draft
+   git pull --ff-only origin draft
+   ```
+
+   Then read this file again: the session may have loaded an older copy from `main`.
+2. **If work was already committed on another branch**, bring it into `draft`: do step 1,
+   then `git merge --no-edit <that branch>`. Never leave finished work only on a session branch.
+3. **Check, then push.** On `draft`, run the checks from "How to work". Only when they pass,
+   `git push origin draft`. If they fail, fix the cause first; don't push the work anywhere else.
+4. **If the push is refused** because another session updated the draft, run
+   `git pull --no-rebase --no-edit origin draft`, run the checks again and push again. If the
+   same words were changed in both places, ask the person which to keep. Never force-push.
+5. **Never push a `claude/...` or any other branch**, and don't open a pull request unless
+   the person asks for one. Version and rollback tags are still pushed by the `publish`
+   and `rollback` commands. `main` changes only through those.
 
 ## After every push to draft
 
