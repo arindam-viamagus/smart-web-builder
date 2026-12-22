@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/[[...slug]]">): P
   return {
     title: key === "home" ? { absolute: page.title } : page.title,
     description: page.description,
-    alternates: { canonical: path, languages: languageVersions(page) },
+    alternates: { canonical: path, languages: languageVersions(page, path) },
     openGraph: {
       type: "website",
       url: path,

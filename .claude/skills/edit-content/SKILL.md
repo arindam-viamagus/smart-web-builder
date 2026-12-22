@@ -14,9 +14,12 @@ description: Change text, links, images, FAQs, rates or any other content on an 
    gave you in this chat. Ask for the source and date, and put the date in the
    RateTable `note`. Never estimate or round a rate.
 4. Images: convert the file to WebP first (`cwebp -q 82 -m 6 <in> -o public/images/<name>.webp`; add `-lossless` for logos, and `-resize 1920 0` if it is wider than 1920px), then reference it as `/images/<name>.webp`. Give a replaced image a new file name so caches pick it up.
-5. Run `npm run check:blocks` and fix anything it reports.
-6. Commit on `draft` with a plain-English message and `git push origin draft`.
-7. Follow "After every push to draft" in CLAUDE.md: say the update is in progress,
+5. If you change a title, description or heading, or add a section, follow the `seo`
+   skill: keep the page's main keyword in place, use descriptive headings and link text,
+   and update `keywords` if the page's subject changed.
+6. Run `npm run check:blocks` and fix anything it reports.
+7. Commit on `draft` with a plain-English message and `git push origin draft`.
+8. Follow "After every push to draft" in CLAUDE.md: say the update is in progress,
    run `npm run wait:draft`, and when it is done open or reload the draft preview in
    Claude's built-in browser. Tell the person, in one or two sentences, what changed
    and that the draft preview shows it now. Remind them nothing is live until they say "publish".

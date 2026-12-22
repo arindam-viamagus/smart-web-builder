@@ -1,10 +1,18 @@
 {
   "title": "Loan Against Property for Self-Employed",
-  "description": "Loan against property from ₹3 lakhs to ₹1 crore for business or personal needs, with tenures up to 15 years. See features, eligibility and documents.",
+  "description": "Loan against property for self-employed and salaried borrowers, from ₹3 lakhs to ₹1 crore, with tenures up to 15 years. Check eligibility and documents.",
+  "keywords": [
+    "loan against property",
+    "loan against property for self-employed",
+    "LAP loan",
+    "mortgage loan",
+    "loan against property eligibility",
+    "loan against property documents"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Empower Your Finances By Harnessing Your Property's Value for Flexible Loans",
+      "heading": "Loan against property for self-employed and salaried borrowers",
       "crumb": "Loan Against Property",
       "image": {
         "src": "/images/sari-merchant.webp",

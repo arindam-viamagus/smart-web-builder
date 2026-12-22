@@ -1,6 +1,11 @@
 {
-  "title": "Our Team – Leadership",
-  "description": "Meet the leadership team of Sahayya Finserve and read about their experience in banking and lending.",
+  "title": "Our Management and Leadership Team",
+  "description": "Meet the management and leadership team of Sahayya Finserve and read about their experience in banking and lending to self-employed customers.",
+  "keywords": [
+    "Sahayya Finserve team",
+    "management team",
+    "leadership team"
+  ],
   "blocks": [
     {
       "type": "PageHeader",

@@ -1,10 +1,18 @@
 {
-  "title": "Home Loan, Balance Transfer and Top-Up Loan",
-  "description": "Personalised home loans to buy your home, with home loan balance transfer and top-up loan options. See features, eligibility criteria and required documents.",
+  "title": "Home Loan, Balance Transfer & Top-Up",
+  "description": "Home loan for self-employed and salaried buyers, from ₹3 lakhs to ₹1 crore, with balance transfer and top-up options. Check eligibility and documents.",
+  "keywords": [
+    "home loan",
+    "home loan balance transfer",
+    "home loan top-up",
+    "home loan for self-employed",
+    "home loan eligibility",
+    "home loan documents"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Powering Your Dreams with Personalized Home Loans",
+      "heading": "Home loans with balance transfer and top-up options",
       "crumb": "Home Loan",
       "image": {
         "src": "/images/family-outdoors.webp",

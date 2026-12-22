@@ -1,15 +1,27 @@
 {
   "title": "Loan Calculators: EMI, Prepayment and APR",
   "description": "Free loan calculators from Sahayya Finserve: estimate your loan EMI, prepayment savings and APR. All figures are indicative and subject to eligibility.",
+  "keywords": [
+    "loan calculators",
+    "EMI calculator",
+    "prepayment calculator",
+    "APR calculator"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Calculators"
+      "heading": "Loan calculators: EMI, prepayment and APR",
+      "crumb": "Calculators"
     },
     {
       "type": "EmiCalculator",
       "heading": "Loan Calculator",
       "disclaimer": "*All figures are indicative and based on the details entered."
+    },
+    {
+      "type": "Prose",
+      "heading": "More loan calculators",
+      "markdown": "- [Loan prepayment calculator](/sahayyas-loan-prepayment-calculator): see how a part-prepayment could change your EMI or tenure.\n- [Home loan prepayment calculator](/home-loan-prepay-calculator): the same estimate for a home loan.\n- [Loan APR calculator](/sahayyas-loan-apr-calculator): see the yearly cost of a loan with fees included.\n- [Loan EMI calculator guide](/sahayyas-loan-emi-calculator): how the EMI estimate works, with common questions."
     }
   ]
 }

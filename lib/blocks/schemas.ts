@@ -323,6 +323,12 @@ export const blockSchema = z.discriminatedUnion("type", [
 export const pageSchema = z.object({
   title: text(70),
   description: text(170),
+  // What people type into a search engine to find this page, most important first.
+  // Not shown to visitors. Required by scripts/check-blocks.mts; see the `seo` skill.
+  keywords: z.array(text(60)).min(1).max(8).optional(),
+  // Articles only: the dates shown to search engines (YYYY-MM-DD).
+  published: z.iso.date().optional(),
+  updated: z.iso.date().optional(),
   blocks: z.array(blockSchema).min(1).max(40),
 });
 

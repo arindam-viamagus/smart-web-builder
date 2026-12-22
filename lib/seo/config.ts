@@ -50,6 +50,17 @@ export const LOAN_PRODUCTS: Record<string, { name: string; loanType: string; cat
   construction: { name: "Self-Construction Loan", loanType: "Home construction loan", category: "Home loan" },
 };
 
+/** Legal pages named after a language whose text is still in English (see
+ * docs/page-inventory.md). They are not announced to search engines as translations.
+ * Remove a page from this list once its translated text is supplied. */
+export const UNTRANSLATED_PAGES = [
+  "/fair-practice-code-kannada",
+  "/fair-practice-code-tamil",
+  "/fair-practice-code-malayalam",
+  "/mitc-kannada",
+  "/mitc-tamil",
+];
+
 /** Search priority for the sitemap. Pages not listed get 0.5. */
 export const SITEMAP_PRIORITY: Record<string, number> = {
   home: 1,

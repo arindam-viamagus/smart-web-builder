@@ -1,10 +1,17 @@
 {
-  "title": "Self-Construction Loan (Home Construction Loan)",
-  "description": "Home construction loan to build your own house, from ₹3 lakhs to ₹1 crore, with flexible repayment. See features, eligibility criteria and documents.",
+  "title": "Self-Construction Loan to Build a House",
+  "description": "Self-construction loan, also called a home construction loan, to build your own house. From ₹3 lakhs to ₹1 crore. Check eligibility and documents.",
+  "keywords": [
+    "self-construction loan",
+    "home construction loan",
+    "loan to build a house",
+    "house construction loan",
+    "construction loan documents"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Lay Your Dream Home’s Foundation With Affordable and Hassle-free Financing",
+      "heading": "Self-construction loan to build your own house",
       "crumb": "Self - Construction Loan",
       "image": {
         "src": "/images/bricklayers.webp",

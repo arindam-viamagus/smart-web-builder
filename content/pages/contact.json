@@ -1,10 +1,17 @@
 {
-  "title": "Contact Us – Head Office and Branches",
+  "title": "Contact Us: Head Office and Branches",
   "description": "Contact Sahayya Finserve: head office in T Dasarahalli, Bangalore, and branches in Nellore, Ongole, Hyderabad (LB Nagar), Shadnagar, Hisar and Bhiwani.",
+  "keywords": [
+    "contact Sahayya Finserve",
+    "Sahayya Finserve branches",
+    "NBFC in Bangalore",
+    "loan office in Nellore",
+    "loan office in Hisar"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Discover a New Era of Lending Solutions",
+      "heading": "Contact Sahayya Finserve: head office and branches",
       "crumb": "Contact"
     },
     {

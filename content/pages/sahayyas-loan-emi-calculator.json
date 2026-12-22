@@ -1,10 +1,17 @@
 {
-  "title": "Sahayya Loan EMI Calculator: Check Your EMI",
-  "description": "Estimate the monthly EMI on a home loan or loan against property with the Sahayya Loan EMI Calculator. All figures are indicative and subject to eligibility.",
+  "title": "Loan EMI Calculator: Estimate Your EMI",
+  "description": "Use the loan EMI calculator to estimate the monthly EMI on a home loan or loan against property. All figures are indicative and subject to eligibility.",
+  "keywords": [
+    "loan EMI calculator",
+    "home loan EMI calculator",
+    "loan against property EMI calculator",
+    "monthly EMI"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Sahayya Loan EMI Calculator"
+      "heading": "Loan EMI calculator for home loans and loans against property",
+      "crumb": "Sahayya Loan EMI Calculator"
     },
     {
       "type": "Prose",

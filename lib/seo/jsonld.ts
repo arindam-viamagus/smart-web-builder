@@ -3,7 +3,7 @@
 // is, what each loan product is, the FAQs, the calculators and the branches.
 // It only restates what the page already shows: no rates, fees or promises.
 import type { Block, Page } from "@/lib/blocks/schemas";
-import { absoluteUrl, LOAN_PRODUCTS, ORG, SITE_URL } from "./config";
+import { absoluteUrl, LOAN_PRODUCTS, ORG, SITE_URL, UNTRANSLATED_PAGES } from "./config";
 import { pageCrumb, pageHeading, plainText } from "./text";
 
 type Node = Record<string, unknown>;
@@ -95,10 +95,29 @@ function breadcrumbs(page: Page, url: string, slug: string): Node | null {
   };
 }
 
+/** The loan amount and longest tenure, read from the page's own feature text so
+ * structured data can never state a figure the page doesn't show. */
+function loanTerms(text: string): Node {
+  const unit = (u: string) => (/crore/i.test(u) ? 10_000_000 : 100_000);
+  const amount = text.match(/₹\s*([\d.]+)\s*(lakhs?|crores?)\s*(?:to|–|-)\s*₹\s*([\d.]+)\s*(lakhs?|crores?)/i);
+  const years = text.match(/tenures?[^.]*?up to (\d+) years/i);
+  return {
+    ...(amount && {
+      amount: {
+        "@type": "MonetaryAmount",
+        currency: "INR",
+        minValue: Number(amount[1]) * unit(amount[2]),
+        maxValue: Number(amount[3]) * unit(amount[4]),
+      },
+    }),
+    ...(years && { loanTerm: { "@type": "QuantitativeValue", maxValue: Number(years[1]), unitCode: "ANN", unitText: "years" } }),
+  };
+}
+
 function loanProduct(page: Page, url: string, slug: string): Node | null {
   const product = LOAN_PRODUCTS[slug];
   if (!product) return null;
-  const features = page.blocks.flatMap((b) => (b.type === "FeatureList" ? b.items.map((i) => `${i.title}: ${i.text}`) : []));
+  const features = page.blocks.flatMap((b) => (b.type === "FeatureList" ? b.items.map((i) => i.text) : []));
   const lists = page.blocks.flatMap((b) => (b.type === "Checklists" ? b.groups : []));
   const eligibility = lists.find((g) => /eligib/i.test(g.heading));
   const documents = lists.find((g) => /document/i.test(g.heading));
@@ -117,7 +136,7 @@ function loanProduct(page: Page, url: string, slug: string): Node | null {
     brand: { "@id": ORG_ID },
     areaServed: ORG.areaServed.map((name) => ({ "@type": "State", name })),
     image: pageImage(page) ? absoluteUrl(pageImage(page)!) : undefined,
-    additionalProperty: features.map((f) => ({ "@type": "PropertyValue", name: f.split(":")[0], value: f.slice(f.indexOf(":") + 1).trim() })),
+    ...loanTerms(features.join(" ")),
     ...(eligibility && { audience: { "@type": "Audience", audienceType: "Self-employed and salaried individuals in India", description: eligibility.items.join("; ") } }),
     ...(slug === "loan-against-property" && { requiredCollateral: "Property with a clear and marketable title" }),
     ...(documents && { termsOfService: `Documents needed: ${documents.items.join("; ")}. All terms are subject to eligibility and Sahayya Finserve's credit policy.` }),
@@ -167,6 +186,7 @@ function people(page: Page, url: string): Node[] {
     b.type === "PeopleGrid"
       ? b.people.map((p) => ({
           "@type": "Person",
+          "@id": `${url}#${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
           name: p.name,
           jobTitle: p.role,
           worksFor: { "@id": ORG_ID },
@@ -178,14 +198,19 @@ function people(page: Page, url: string): Node[] {
   );
 }
 
-function branches(page: Page): Node[] {
+// Branches named after something other than their city.
+const BRANCH_CITY: Record<string, string> = { "Head Office": "Bangalore", "LB Nagar": "Hyderabad" };
+
+function branches(page: Page, url: string): Node[] {
   return page.blocks.flatMap((b) =>
     b.type === "BranchLocator"
       ? b.branches.map((br) => ({
           "@type": "FinancialService",
+          "@id": `${url}#branch-${br.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+          url,
           name: br.name === "Head Office" ? `${ORG.name} – Head Office, Bangalore` : `${ORG.name} – ${br.name} Branch`,
           parentOrganization: { "@id": ORG_ID },
-          address: { "@type": "PostalAddress", streetAddress: br.address.replace(/^Sahayya Finserve Private Limited,\s*/, ""), addressRegion: br.state, addressCountry: "IN" },
+          address: { "@type": "PostalAddress", streetAddress: br.address.replace(/^Sahayya Finserve Private Limited,\s*/, ""), addressLocality: BRANCH_CITY[br.name] ?? br.name, addressRegion: br.state, postalCode: br.address.match(/\b\d{6}\b/)?.[0], addressCountry: "IN" },
           geo: { "@type": "GeoCoordinates", latitude: br.lat, longitude: br.lng },
           email: ORG.email,
           image: absoluteUrl(ORG.logo),
@@ -194,8 +219,38 @@ function branches(page: Page): Node[] {
   );
 }
 
+function article(page: Page, url: string, slug: string): Node | null {
+  if (!slug.startsWith("articles/")) return null;
+  const image = pageImage(page) ?? ORG.image;
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: page.title,
+    description: page.description,
+    image: absoluteUrl(image),
+    inLanguage: pageLanguage(page),
+    datePublished: page.published,
+    dateModified: page.updated ?? page.published,
+    keywords: page.keywords,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+  };
+}
+
+const WEB_PAGE_TYPE: Record<string, string> = {
+  contact: "ContactPage",
+  "about-us": "AboutPage",
+  "our-team": "AboutPage",
+  "board-of-directors": "AboutPage",
+  investors: "AboutPage",
+  calculator: "CollectionPage",
+  policies: "CollectionPage",
+  "investor-relations": "CollectionPage",
+};
+
 function webPage(page: Page, url: string, slug: string): Node {
-  const type = slug === "contact" ? "ContactPage" : ["about-us", "our-team", "board-of-directors"].includes(slug) ? "AboutPage" : "WebPage";
+  const type = WEB_PAGE_TYPE[slug] ?? "WebPage";
   const image = pageImage(page);
   const product = LOAN_PRODUCTS[slug];
   return {
@@ -205,6 +260,7 @@ function webPage(page: Page, url: string, slug: string): Node {
     name: slug === "home" ? page.title : `${page.title} – ${ORG.name}`,
     headline: pageHeading(page),
     description: page.description,
+    keywords: page.keywords,
     inLanguage: pageLanguage(page),
     isPartOf: { "@id": SITE_ID },
     about: { "@id": product ? `${url}#product` : ORG_ID },
@@ -216,11 +272,12 @@ function webPage(page: Page, url: string, slug: string): Node {
 }
 
 /** The same document in other languages, from the page's language links. */
-export function languageVersions(page: Page): Record<string, string> | undefined {
+export function languageVersions(page: Page, path: string): Record<string, string> | undefined {
+  if (UNTRANSLATED_PAGES.includes(path)) return undefined;
   const tabs = page.blocks.find((b) => b.type === "LinkTabs");
   if (tabs?.type !== "LinkTabs") return undefined;
   const codes: Record<string, string> = { English: LANG.en, Hindi: LANG.hi, Kannada: LANG.kn, Tamil: LANG.ta, Telugu: LANG.te, Malayalam: LANG.ml };
-  const versions = tabs.items.filter((i) => codes[i.label]).map((i) => [codes[i.label], i.href]);
+  const versions = tabs.items.filter((i) => codes[i.label] && !UNTRANSLATED_PAGES.includes(i.href)).map((i) => [codes[i.label], i.href]);
   if (versions.length < 2) return undefined;
   const english = tabs.items.find((i) => i.label === "English");
   return Object.fromEntries([...versions, ...(english ? [["x-default", english.href]] : [])]);
@@ -238,7 +295,8 @@ export function pageJsonLd(page: Page, slug: string): Node {
     faqPage(page.blocks, url),
     ...calculators(page, url),
     ...people(page, url),
-    ...branches(page),
+    ...branches(page, url),
+    article(page, url, slug),
   ].filter((n): n is Node => n !== null);
   // Drop empty values so the output stays clean.
   return JSON.parse(JSON.stringify({ "@context": "https://schema.org", "@graph": nodes }));

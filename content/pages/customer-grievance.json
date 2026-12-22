@@ -1,6 +1,13 @@
 {
   "title": "Customer Grievance Redressal",
-  "description": "How to raise a complaint with Sahayya Finserve and escalate it to the Grievance Redressal Officer, the Principal Nodal Officer and the RBI Ombudsman.",
+  "description": "Customer grievance redressal at Sahayya Finserve: how to raise a complaint and escalate it to the Principal Nodal Officer and the RBI Ombudsman.",
+  "keywords": [
+    "customer grievance redressal",
+    "grievance redressal policy",
+    "loan complaint",
+    "grievance redressal officer",
+    "RBI Ombudsman complaint"
+  ],
   "blocks": [
     {
       "type": "PageHeader",

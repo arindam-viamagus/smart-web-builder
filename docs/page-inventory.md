@@ -27,7 +27,7 @@ Addresses are the same as on the old site (without the trailing slash), so exist
 | 6 | `/customer-grievance` | Customer Grievance | PageHeader → Prose → Faq |
 | 7 | `/flowchart-grievance-redressal-mechanism` | Customer Grievance Redressal Mechanism | PageHeader → ProcessSteps → DocumentList |
 | 8 | `/customer-awareness-of-loan-repayment` | Customer Awareness of Loan Repayment | PageHeader → Prose |
-| 9 | `/calculator` | Calculators | PageHeader → EmiCalculator |
+| 9 | `/calculator` | Calculators | PageHeader → EmiCalculator → Prose |
 | 10 | `/sahayyas-loan-emi-calculator` | Sahayya Loan EMI Calculator | PageHeader → Prose → FeatureList → EmiCalculator → Faq → Prose |
 | 11 | `/sahayyas-loan-prepayment-calculator` | Sahayya Loan Prepayment Calculator | PageHeader → Prose → FeatureList → PrepaymentCalculator → Faq → Prose |
 | 12 | `/sahayyas-loan-apr-calculator` | Sahayya Loan APR Calculator | PageHeader → Prose → FeatureList → AprCalculator → Faq → Prose |
@@ -62,7 +62,6 @@ Addresses are the same as on the old site (without the trailing slash), so exist
 | 26 | `/investors` | Investors | PageHeader → LogoGrid |
 | 27 | `/board-of-directors` | Board of Directors | PageHeader → PeopleGrid |
 | 28 | `/our-team` | Team | PageHeader → PeopleGrid |
-| 28a | `/management-team` | Management Team (added; a copy of Team) | PageHeader → PeopleGrid |
 | 29 | `/investor-relations` | Investor Relations | PageHeader → DocumentList |
 
 ## Contact and legal
@@ -114,6 +113,10 @@ Addresses are the same as on the old site (without the trailing slash), so exist
 - `Procedure-for-Return-of-Original-Movable-and-Immovable-property-documents-to-the-legal-heirs.docx`
 - `Schedule-of-Charges_05Nov2026.pdf`
 - `Whistle-Blower-Policy.pdf`
+
+## Removed pages
+
+- `/management-team`: a copy of Team, removed on 2026-12-22. The address redirects to `/our-team` (`next.config.ts`).
 
 ## Notes from the old site, copied as they are
 

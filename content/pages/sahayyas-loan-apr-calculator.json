@@ -1,10 +1,17 @@
 {
-  "title": "Sahayya Loan APR Calculator",
-  "description": "Work out the Annual Percentage Rate (APR) of a loan, including processing fees and upfront charges, with the Sahayya Loan APR Calculator. Indicative only.",
+  "title": "Loan APR Calculator With Processing Fees",
+  "description": "Use the loan APR calculator to work out the Annual Percentage Rate of a loan, including processing fees and other upfront charges. Figures are indicative.",
+  "keywords": [
+    "loan APR calculator",
+    "annual percentage rate",
+    "APR with processing fee",
+    "cost of a loan"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Sahayya Loan APR Calculator"
+      "heading": "Loan APR calculator: see the yearly cost with fees",
+      "crumb": "Sahayya Loan APR Calculator"
     },
     {
       "type": "Prose",

@@ -1,6 +1,11 @@
 {
-  "title": "Customer Grievance Redressal Mechanism",
-  "description": "The steps to raise and escalate a complaint with Sahayya Finserve, from customer care to the RBI Ombudsman.",
+  "title": "Grievance Redressal Mechanism: Steps",
+  "description": "The grievance redressal mechanism at Sahayya Finserve: the steps to raise and escalate a complaint, from customer care to the RBI Ombudsman.",
+  "keywords": [
+    "grievance redressal mechanism",
+    "complaint escalation steps",
+    "NBFC grievance redressal"
+  ],
   "blocks": [
     {
       "type": "PageHeader",

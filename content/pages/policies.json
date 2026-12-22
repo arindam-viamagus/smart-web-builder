@@ -1,6 +1,13 @@
 {
   "title": "Policies & Agreements",
   "description": "Policies, agreements and customer documents of Sahayya Finserve: KYC, interest rate, grievance redressal, schedule of charges and more.",
+  "keywords": [
+    "Sahayya Finserve policies",
+    "policies and agreements",
+    "schedule of charges",
+    "interest rate policy",
+    "KYC policy"
+  ],
   "blocks": [
     {
       "type": "PageHeader",

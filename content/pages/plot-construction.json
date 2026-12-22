@@ -1,10 +1,17 @@
 {
   "title": "Plot Purchase + Construction Loan",
-  "description": "One loan to buy a residential plot and build your home on it, from ₹3 lakhs to ₹1 crore. See features, eligibility criteria and required documents.",
+  "description": "Plot purchase and construction loan: one loan to buy a residential plot and build your home, from ₹3 lakhs to ₹1 crore. Check eligibility and documents.",
+  "keywords": [
+    "plot purchase and construction loan",
+    "plot and construction loan",
+    "composite loan",
+    "plot loan",
+    "residential plot loan"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Build Your Dream Home With Custom, Transparent, Reliable Financing Solutions",
+      "heading": "Plot purchase and construction loan to buy land and build your home",
       "crumb": "Plot Purchase + Construction Loan",
       "image": {
         "src": "/images/modern-home.webp",

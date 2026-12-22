@@ -1,10 +1,15 @@
 {
-  "title": "About Us – Our Vision",
-  "description": "Sahayya Finserve offers tech-enabled, personalised lending to India's self-employed through a branch-led model, helping them move from informal to formal credit.",
+  "title": "About Us: Lending for the Self-Employed",
+  "description": "About Sahayya Finserve, an NBFC lending to India's self-employed through its branches and technology, helping them move from informal to formal credit.",
+  "keywords": [
+    "about Sahayya Finserve",
+    "NBFC for self-employed",
+    "loans for self-employed"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Empowering Dreams Through Tech-Enabled and Personalized Lending Solutions",
+      "heading": "About Sahayya Finserve: lending for the self-employed",
       "crumb": "Vision"
     },
     {
