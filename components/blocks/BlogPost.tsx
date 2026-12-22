@@ -1,6 +1,7 @@
 import type { BlogPostBlock } from "@/lib/blocks/schemas";
 import { Skyline } from "@/components/art/Skyline";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { ContentsList } from "@/components/ui/ContentsList";
 import { Markdown } from "@/components/ui/Markdown";
 import { Picture } from "@/components/ui/Picture";
 import { SmartLink } from "@/components/ui/SmartLink";
@@ -77,20 +78,10 @@ export function BlogPost({ heading, intro, author = ORG.name, cover, keyPoints, 
         </section>
 
         <div className="mt-12 grid gap-12 lg:mt-20 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16 lg:px-10">
-          <nav aria-labelledby="on-this-page" className="self-start lg:sticky lg:top-32 lg:max-h-[calc(100dvh-9rem)] lg:overflow-y-auto">
-            <h2 id="on-this-page" className="font-semibold text-fg-heading">
-              On this page
-            </h2>
-            <ol className="mt-3 border-l border-line-strong">
-              {sections.map((s, i) => (
-                <li key={s.heading}>
-                  <a href={`#${sectionId(s.heading, i)}`} className="block py-1.5 pl-4 text-sm leading-snug text-fg-muted underline-offset-4 hover:text-link-hover hover:underline">
-                    {s.heading}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <ContentsList
+            items={sections.map((s, i) => ({ id: sectionId(s.heading, i), label: s.heading }))}
+            className="self-start lg:sticky lg:top-32 lg:max-h-[calc(100dvh-9rem)] lg:overflow-y-auto"
+          />
 
           <div className="max-w-reading space-y-14">
             {sections.map((s, i) => (

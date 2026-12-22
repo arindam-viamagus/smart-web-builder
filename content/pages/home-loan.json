@@ -78,6 +78,10 @@
       ]
     },
     {
+      "type": "Prose",
+      "markdown": "Do you run your own business? Read our guide on [how to get a home loan when you are self-employed](/blog/how-to-get-home-loan-self-employed)."
+    },
+    {
       "type": "ProductCards",
       "heading": "Our other loans",
       "cards": [

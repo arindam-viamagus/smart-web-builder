@@ -229,6 +229,21 @@ body {
     transform: scale(2.6);
   }
 }
+/* Text that turns bolder without getting wider, so lines never wrap differently: the
+   weight is an outline on the letters. Browsers can't animate the outline itself, only
+   a registered length. Used by the "On this page" list. */
+@property --embolden {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@utility embolden {
+  -webkit-text-stroke-width: var(--embolden);
+  transition: --embolden 350ms cubic-bezier(0.2, 0, 0, 1), color 350ms cubic-bezier(0.2, 0, 0, 1);
+  &[aria-current] {
+    --embolden: 0.55px;
+  }
+}
 /* Stages of the house in the BuildJourney section. */
 .stage {
   transition: opacity 500ms cubic-bezier(0.2, 0, 0, 1), translate 700ms cubic-bezier(0.2, 0, 0, 1);
