@@ -1,6 +1,10 @@
 {
-  "title": "Investors",
-  "description": "The investors in Sahayya Finserve.",
+  "title": "Our Investors",
+  "description": "The investors in Sahayya Finserve: Mukul Mahavir Agrawal & Associates, Karur Vysya Bank and Motilal Oswal.",
+  "keywords": [
+    "Sahayya Finserve investors",
+    "NBFC investors"
+  ],
   "blocks": [
     {
       "type": "PageHeader",

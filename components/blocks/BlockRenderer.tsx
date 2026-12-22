@@ -1,7 +1,10 @@
+import { Suspense } from "react";
 import type { Block } from "@/lib/blocks/schemas";
 import { Reveal } from "@/components/motion/Reveal";
 import { AprCalculator } from "./AprCalculator";
 import { BranchLocator } from "./BranchLocator";
+import { BranchMap } from "./BranchMap";
+import { BuildJourney } from "./BuildJourney";
 import { Checklists } from "./Checklists";
 import { ContactDetails } from "./ContactDetails";
 import { ContactForm } from "./ContactForm";
@@ -49,7 +52,13 @@ function renderBlock(block: Block, path: string) {
     case "EmiCalculator":
       return <EmiCalculator {...block} />;
     case "PrepaymentCalculator":
-      return <PrepaymentCalculator {...block} />;
+      // It starts from today's date, so only this section waits for the visitor's
+      // request; the rest of the page is served ready-made.
+      return (
+        <Suspense fallback={<div className="min-h-[56rem] bg-surface-subtle" />}>
+          <PrepaymentCalculator {...block} />
+        </Suspense>
+      );
     case "AprCalculator":
       return <AprCalculator {...block} />;
     case "Faq":
@@ -70,6 +79,10 @@ function renderBlock(block: Block, path: string) {
       return <PeopleGrid {...block} />;
     case "ProcessSteps":
       return <ProcessSteps {...block} />;
+    case "BuildJourney":
+      return <BuildJourney {...block} />;
+    case "BranchMap":
+      return <BranchMap {...block} />;
     case "LinkTabs":
       return <LinkTabs {...block} currentPath={path} />;
   }
@@ -83,7 +96,7 @@ export function BlockRenderer({ blocks, slug }: { blocks: Block[]; slug: string 
     <>
       {blocks.map((block, i) => (
         <section key={i} data-block={block.type} data-block-index={i + 1} data-page={slug}>
-          {/* The first block (page title or hero) arrives with the page; later ones fade in as you scroll. */}
+          {/* The first block (page title or hero) arrives with the page; later ones arrive as you scroll. */}
           {i === 0 ? renderBlock(block, path) : <Reveal>{renderBlock(block, path)}</Reveal>}
         </section>
       ))}

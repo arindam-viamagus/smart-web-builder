@@ -2,7 +2,8 @@ import { absoluteUrl, ORG } from "@/lib/seo/config";
 
 // A list of this site's resources for AI agents, in the Agentic Resource
 // Discovery format (https://agenticresourcediscovery.org/spec/).
-// It points to the llms.txt guide, the full text of the site and the sitemap.
+// It points to the llms.txt guide and the full text of the site. The sitemap is for
+// search engines and is listed in robots.txt instead.
 const PUBLISHER = "sahayyafinserve.com";
 
 export function GET() {
@@ -40,14 +41,6 @@ export function GET() {
           `What documents do I need for a home loan from ${ORG.name}?`,
           `How do I raise a complaint with ${ORG.name}?`,
         ],
-        publisher: { identifier: PUBLISHER, displayName: ORG.legalName },
-      },
-      {
-        identifier: `urn:air:${PUBLISHER}:sitemap`,
-        displayName: `${ORG.name} sitemap`,
-        type: "application/xml",
-        url: absoluteUrl("/sitemap.xml"),
-        description: "Every public page of the website.",
         publisher: { identifier: PUBLISHER, displayName: ORG.legalName },
       },
     ],

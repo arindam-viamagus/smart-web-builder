@@ -1,14 +1,22 @@
 {
   "title": "Loan Against Property for Self-Employed",
-  "description": "Loan against property from ₹3 lakhs to ₹1 crore for business or personal needs, with tenures up to 15 years. See features, eligibility and documents.",
+  "description": "Loan against property for self-employed and salaried borrowers, from ₹3 lakhs to ₹1 crore, with tenures up to 15 years. Check eligibility and documents.",
+  "keywords": [
+    "loan against property",
+    "loan against property for self-employed",
+    "LAP loan",
+    "mortgage loan",
+    "loan against property eligibility",
+    "loan against property documents"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Empower Your Finances By Harnessing Your Property's Value for Flexible Loans",
+      "heading": "Loan against property for self-employed and salaried borrowers",
       "crumb": "Loan Against Property",
       "image": {
-        "src": "/images/Loan-against-Property-2.webp",
-        "alt": ""
+        "src": "/images/sari-merchant.webp",
+        "alt": "A sari merchant sitting in front of his shelves of fabric"
       }
     },
     {
@@ -38,8 +46,8 @@
           "text": "Experience a hassle-free application process with minimal documentation requirements, streamlining the entire procedure."
         },
         {
-          "title": "Quick Processing",
-          "text": "Our efficient loan processing system ensures prompt approval, enabling you to access the funds when you need them the most."
+          "title": "Clear Loan Process",
+          "text": "We review your application and documents, and explain each step along the way. Approval is subject to eligibility and our credit policy."
         },
         {
           "title": "Expert Assistance",
@@ -67,6 +75,39 @@
             "Income documents (salary slips, bank statements, ITR)",
             "Property documents (title deeds, tax receipts, utility bills)"
           ]
+        }
+      ]
+    },
+    {
+      "type": "ProductCards",
+      "heading": "Our other loans",
+      "cards": [
+        {
+          "title": "Plot Purchase + Construction Loan",
+          "summary": "One loan to buy a residential plot and build your home on it.",
+          "illustration": "plot",
+          "link": {
+            "label": "About plot purchase + construction loans",
+            "href": "/plot-construction"
+          }
+        },
+        {
+          "title": "Self - Construction Loan",
+          "summary": "A loan to build your own house, with flexible repayment.",
+          "illustration": "construction",
+          "link": {
+            "label": "About self-construction loans",
+            "href": "/construction"
+          }
+        },
+        {
+          "title": "Home Loan",
+          "summary": "Loans to buy your home, with balance transfer and top-up options.",
+          "link": {
+            "label": "About home loans",
+            "href": "/home-loan"
+          },
+          "illustration": "home"
         }
       ]
     },

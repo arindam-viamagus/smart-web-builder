@@ -1,6 +1,11 @@
 {
-  "title": "Investor Relations",
-  "description": "Annual returns (Form MGT-7) of Sahayya Finserve Private Limited.",
+  "title": "Investor Relations and Annual Returns",
+  "description": "Sahayya Finserve investor relations: company information for investors, including annual returns (Form MGT-7) to download.",
+  "keywords": [
+    "Sahayya Finserve investor relations",
+    "annual return",
+    "Form MGT-7"
+  ],
   "blocks": [
     {
       "type": "PageHeader",

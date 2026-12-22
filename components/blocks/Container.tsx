@@ -10,6 +10,7 @@ const tones = {
   default: "bg-surface text-fg",
   subtle: "bg-surface-subtle text-fg",
   brand: "bg-surface-inverse text-fg-inverse",
+  deep: "bg-surface-inverse-deep text-fg-inverse",
 } as const;
 export type Tone = keyof typeof tones;
 
@@ -44,16 +45,10 @@ export function SectionHeading({
   as?: "h2" | "h3";
 }) {
   return (
-    <div className={align === "center" ? "text-center" : ""}>
-      <span
-        aria-hidden
-        className={`mb-4 block h-1 w-10 rounded-full ${inverse ? "bg-fg-inverse-muted" : "bg-accent"} ${align === "center" ? "mx-auto" : ""}`}
-      />
-      <Tag
-        className={`text-3xl font-extrabold tracking-tight text-balance sm:text-4xl sm:leading-[1.15] ${inverse ? "text-fg-inverse" : "text-fg-heading"}`}
-      >
-        {children}
-      </Tag>
-    </div>
+    <Tag
+      className={`text-3xl font-semibold tracking-tight text-balance sm:text-[2.75rem] sm:leading-[1.1] ${align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-2xl"} ${inverse ? "text-fg-inverse" : "text-fg-heading"}`}
+    >
+      {children}
+    </Tag>
   );
 }

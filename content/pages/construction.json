@@ -1,14 +1,21 @@
 {
-  "title": "Self-Construction Loan (Home Construction Loan)",
-  "description": "Home construction loan to build your own house, from ₹3 lakhs to ₹1 crore, with flexible repayment. See features, eligibility criteria and documents.",
+  "title": "Self-Construction Loan to Build a House",
+  "description": "Self-construction loan, also called a home construction loan, to build your own house. From ₹3 lakhs to ₹1 crore. Check eligibility and documents.",
+  "keywords": [
+    "self-construction loan",
+    "home construction loan",
+    "loan to build a house",
+    "house construction loan",
+    "construction loan documents"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Lay Your Dream Home’s Foundation With Affordable and Hassle-free Financing",
+      "heading": "Self-construction loan to build your own house",
       "crumb": "Self - Construction Loan",
       "image": {
-        "src": "/images/Construction-loan-header.webp",
-        "alt": ""
+        "src": "/images/bricklayers.webp",
+        "alt": "Two bricklayers building the wall of a house"
       }
     },
     {
@@ -38,8 +45,8 @@
           "text": "Experience a stress-free application process with minimal documentation needed."
         },
         {
-          "title": "Quick Processing",
-          "text": "Take advantage of our fast and efficient loan processing system to obtain your Home Construction Loan approval promptly."
+          "title": "Clear Loan Process",
+          "text": "We review your application and documents, and explain each step along the way. Approval is subject to eligibility and our credit policy."
         },
         {
           "title": "Customized Loan Solutions",
@@ -67,6 +74,39 @@
             "Income documents (salary slips, bank statements, ITR)",
             "Approved construction plan and estimated construction cost"
           ]
+        }
+      ]
+    },
+    {
+      "type": "ProductCards",
+      "heading": "Our other loans",
+      "cards": [
+        {
+          "title": "Loan Against Property",
+          "summary": "A loan against your property, for business or personal needs.",
+          "link": {
+            "label": "About loan against property",
+            "href": "/loan-against-property"
+          },
+          "illustration": "property"
+        },
+        {
+          "title": "Plot Purchase + Construction Loan",
+          "summary": "One loan to buy a residential plot and build your home on it.",
+          "illustration": "plot",
+          "link": {
+            "label": "About plot purchase + construction loans",
+            "href": "/plot-construction"
+          }
+        },
+        {
+          "title": "Home Loan",
+          "summary": "Loans to buy your home, with balance transfer and top-up options.",
+          "link": {
+            "label": "About home loans",
+            "href": "/home-loan"
+          },
+          "illustration": "home"
         }
       ]
     },

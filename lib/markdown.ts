@@ -27,6 +27,6 @@ export function renderMarkdown(source: string): string {
   // Wide tables scroll sideways inside their own box on small screens.
   return marked
     .parse(source, { async: false })
-    .replaceAll("<table>", '<div class="table-scroll"><table>')
+    .replaceAll("<table>", '<div class="table-scroll" tabindex="0"><table>')
     .replaceAll("</table>", "</table></div>");
 }

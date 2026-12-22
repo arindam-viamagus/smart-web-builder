@@ -1,15 +1,22 @@
 {
-  "title": "Contact Us – Head Office and Branches",
+  "title": "Contact Us: Head Office and Branches",
   "description": "Contact Sahayya Finserve: head office in T Dasarahalli, Bangalore, and branches in Nellore, Ongole, Hyderabad (LB Nagar), Shadnagar, Hisar and Bhiwani.",
+  "keywords": [
+    "contact Sahayya Finserve",
+    "Sahayya Finserve branches",
+    "NBFC in Bangalore",
+    "loan office in Nellore",
+    "loan office in Hisar"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Discover a New Era of Lending Solutions",
+      "heading": "Contact Sahayya Finserve: head office and branches",
       "crumb": "Contact"
     },
     {
       "type": "Prose",
-      "markdown": "At Sahayya Finserve, we are dedicated to providing personalized lending solutions with a primary focus towards self-employed customers. We aim to bridge the gap between informal and formal sources of borrowing by offering tailor-made financial products that cater to your unique needs. Reach out to us today to learn more about how we can help you achieve your financial goals.\n\n**Why Choose Sahayya Finserve?**\n\n- Unique product offerings with customized repayment schedules and flexible due dates\n- Quick turnaround times leveraging state-of-the-art technology\n- A commitment to transparency, operational efficiency, and superior customer experience\n\n**Our Competitive Edge**\n\nWith a deep understanding of the nuances of the self- employed customer be it cash flows, collateral risks and industry wise credit cycles. Our technologically-enabled lending solutions, combined with our focus on personalized customer relationships, set us apart from our competitors in the market.\n\n***Contact us today to embark on a journey towards financial empowerment and growth with Sahayya Finserve.***\n\n***We are here to help you every step of the way.***"
+      "markdown": "At Sahayya Finserve, we are dedicated to providing personalized lending solutions with a primary focus towards self-employed customers. We aim to bridge the gap between informal and formal sources of borrowing by offering tailor-made financial products that cater to your unique needs. Reach out to us today to learn more about how we can help you achieve your financial goals.\n\n**Why Choose Sahayya Finserve?**\n\n- Unique product offerings with customized repayment schedules and flexible due dates\n- Technology-supported loan process, with each step explained to you\n- A commitment to transparency, operational efficiency, and superior customer experience\n\n**Our Competitive Edge**\n\nWith a deep understanding of the nuances of the self- employed customer be it cash flows, collateral risks and industry wise credit cycles. Our technologically-enabled lending solutions, combined with our focus on personalized customer relationships, set us apart from our competitors in the market.\n\n***Contact us today to embark on a journey towards financial empowerment and growth with Sahayya Finserve.***\n\n***We are here to help you every step of the way.***"
     },
     {
       "type": "ContactDetails",

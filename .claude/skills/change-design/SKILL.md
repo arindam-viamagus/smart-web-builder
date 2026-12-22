@@ -18,7 +18,8 @@ description: Change how the website looks or works, such as colours, fonts, spac
    - **A new kind of section:** add a block. Add its schema to `lib/blocks/schemas.ts`
      (and the union), a component in `components/blocks/`, a case in `BlockRenderer.tsx`,
      examples in `lib/blocks/examples.ts` and a story. Use the tokens for styling.
-     Then use it on the page the person asked about.
+     Add a case to `lib/seo/text.ts` so search and AI tools can read it, and schema if a
+     type fits (see the `seo` skill). Then use it on the page the person asked about.
    - **Something outside the blocks** (site layout, `app/`, config): make the change,
      and keep the draft preview layer, publish and rollback working.
 3. Keep it accessible and mobile-friendly: real headings, labels and alt text,

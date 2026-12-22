@@ -1,14 +1,22 @@
 {
-  "title": "Home Loan, Balance Transfer and Top-Up Loan",
-  "description": "Personalised home loans to buy your home, with home loan balance transfer and top-up loan options. See features, eligibility criteria and required documents.",
+  "title": "Home Loan, Balance Transfer & Top-Up",
+  "description": "Home loan for self-employed and salaried buyers, from ₹3 lakhs to ₹1 crore, with balance transfer and top-up options. Check eligibility and documents.",
+  "keywords": [
+    "home loan",
+    "home loan balance transfer",
+    "home loan top-up",
+    "home loan for self-employed",
+    "home loan eligibility",
+    "home loan documents"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Powering Your Dreams with Personalized Home Loans",
+      "heading": "Home loans with balance transfer and top-up options",
       "crumb": "Home Loan",
       "image": {
-        "src": "/images/Home-Ln.webp",
-        "alt": ""
+        "src": "/images/family-outdoors.webp",
+        "alt": "Three generations of a family standing together outdoors"
       }
     },
     {
@@ -34,8 +42,8 @@
           "text": "Choose from a range of repayment tenures to suit your financial needs and capacity."
         },
         {
-          "title": "Quick Processing",
-          "text": "Benefit from our swift and efficient loan processing system to receive your Home Loan approval in no time."
+          "title": "Clear Loan Process",
+          "text": "We review your application and documents, and explain each step along the way. Approval is subject to eligibility and our credit policy."
         },
         {
           "title": "Balance Transfer Facility",
@@ -66,6 +74,39 @@
             "Income documents (salary slips, bank statements, ITR)",
             "Property documents (sale agreement, title deeds, etc.)"
           ]
+        }
+      ]
+    },
+    {
+      "type": "ProductCards",
+      "heading": "Our other loans",
+      "cards": [
+        {
+          "title": "Loan Against Property",
+          "summary": "A loan against your property, for business or personal needs.",
+          "link": {
+            "label": "About loan against property",
+            "href": "/loan-against-property"
+          },
+          "illustration": "property"
+        },
+        {
+          "title": "Plot Purchase + Construction Loan",
+          "summary": "One loan to buy a residential plot and build your home on it.",
+          "illustration": "plot",
+          "link": {
+            "label": "About plot purchase + construction loans",
+            "href": "/plot-construction"
+          }
+        },
+        {
+          "title": "Self - Construction Loan",
+          "summary": "A loan to build your own house, with flexible repayment.",
+          "illustration": "construction",
+          "link": {
+            "label": "About self-construction loans",
+            "href": "/construction"
+          }
         }
       ]
     },

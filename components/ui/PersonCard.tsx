@@ -8,7 +8,7 @@ export function PersonCard({ name, role, photo, bio }: { name: string; role: str
   const ref = useRef<HTMLDialogElement>(null);
   const card = (
     <>
-      <div className="relative aspect-[4/5] overflow-hidden bg-surface-brand-soft">
+      <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden bg-surface-brand-soft">
         {photo ?? (
           <span aria-hidden className="grid h-full place-items-center text-5xl font-semibold text-line-strong">
             {name.charAt(0)}
@@ -22,7 +22,7 @@ export function PersonCard({ name, role, photo, bio }: { name: string; role: str
       </div>
     </>
   );
-  const cardClass = "group block h-full w-full overflow-hidden rounded-card border border-line bg-surface shadow-card";
+  const cardClass = "group flex h-full flex-col w-full overflow-hidden rounded-card bg-surface ring-1 ring-line-sand";
 
   if (!bio) return <div className={cardClass}>{card}</div>;
 

@@ -32,6 +32,7 @@ export function EmiCalculator({
       <CalculatorShell
         heading={heading}
         disclaimer={disclaimer}
+        chart={{ principal: amount, interest: Math.max(0, total - amount) }}
         inputs={
           <>
             <RangeField label="Loan Amount (Rs)" prefix="₹" value={amount} onChange={setAmount} min={50000} max={100000000} step={50000} showWords />

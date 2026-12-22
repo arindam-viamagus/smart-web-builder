@@ -5,13 +5,15 @@ import { Container } from "@/components/blocks/Container";
 // It is tall enough to keep the footer below the screen until the page arrives.
 const bar = "rounded-control bg-line/70 motion-safe:animate-pulse";
 
+const band = "rounded-control bg-fg-inverse/10 motion-safe:animate-pulse";
+
 export function PageSkeleton() {
   return (
     <div aria-busy="true" aria-label="Loading page" className="min-h-dvh">
-      <div className="border-b border-line bg-surface-brand-soft">
-        <Container className="py-10 sm:py-14">
-          <div className={`${bar} h-9 w-2/3 max-w-xl sm:h-10`} />
-          <div className={`${bar} mt-5 h-4 w-40`} />
+      <div className="bg-surface-inverse-deep">
+        <Container className="pt-12 pb-24 sm:pt-16 sm:pb-44">
+          <div className={`${band} h-4 w-40`} />
+          <div className={`${band} mt-6 h-10 w-2/3 max-w-xl sm:h-12`} />
         </Container>
       </div>
       <Container className="py-section">
@@ -29,5 +31,5 @@ export function PageSkeleton() {
 }
 
 export function FooterSkeleton() {
-  return <div aria-hidden className="min-h-[24rem] border-t border-line bg-surface-subtle" />;
+  return <div aria-hidden className="min-h-[24rem] bg-surface-inverse-deep" />;
 }

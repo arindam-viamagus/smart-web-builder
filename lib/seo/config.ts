@@ -16,7 +16,7 @@ export const ORG = {
     "Sahayya Finserve Private Limited is a non-banking finance company (NBFC) in India that offers loans against property, home loans, plot purchase + construction loans and self-construction loans, with a primary focus on self-employed customers. It works through a branch-led model with personalised, face-to-face service.",
   email: "contact@sahayyafinserve.com",
   logo: "/images/sahayya-finserve-logo.webp",
-  image: "/images/home-intro.webp",
+  image: "/images/share-card.jpg",
   cin: "U65999KA2020PTC132242",
   gst: "29ABDCS3583MIZO",
   address: {
@@ -49,6 +49,17 @@ export const LOAN_PRODUCTS: Record<string, { name: string; loanType: string; cat
   "plot-construction": { name: "Plot Purchase + Construction Loan", loanType: "Plot purchase and construction loan", category: "Home loan" },
   construction: { name: "Self-Construction Loan", loanType: "Home construction loan", category: "Home loan" },
 };
+
+/** Legal pages named after a language whose text is still in English (see
+ * docs/page-inventory.md). They are not announced to search engines as translations.
+ * Remove a page from this list once its translated text is supplied. */
+export const UNTRANSLATED_PAGES = [
+  "/fair-practice-code-kannada",
+  "/fair-practice-code-tamil",
+  "/fair-practice-code-malayalam",
+  "/mitc-kannada",
+  "/mitc-tamil",
+];
 
 /** Search priority for the sitemap. Pages not listed get 0.5. */
 export const SITEMAP_PRIORITY: Record<string, number> = {

@@ -69,7 +69,7 @@ function DropdownItems({ items, onNavigate }: { items: Child[]; onNavigate: () =
 }
 
 const topLink =
-  "relative inline-flex items-center gap-1 rounded-control px-3 py-2 text-[0.9375rem] font-medium text-fg-heading hover:bg-surface-subtle aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:-bottom-px aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-accent";
+  "relative inline-flex items-center gap-1 rounded-control px-3 py-2 text-[0.9375rem] font-medium text-fg-heading hover:bg-surface-subtle aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:bottom-0 aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-accent";
 
 /** Desktop menu bar: disclosure buttons (click, hover or keyboard). */
 export function DesktopNav({ nav }: { nav: NavItem[] }) {
@@ -142,7 +142,7 @@ export function MobileNav({ nav }: { nav: NavItem[] }) {
         </svg>
       </button>
       {open && (
-        <div id="mobile-menu" className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-var(--spacing-header))] overflow-y-auto border-t border-line bg-surface shadow-raised">
+        <div id="mobile-menu" className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-var(--spacing-header)-2rem)] overflow-y-auto mt-2 rounded-card bg-surface shadow-raised">
           <ul className="px-5 py-3">
             {nav.map((item) =>
               item.children?.length ? (

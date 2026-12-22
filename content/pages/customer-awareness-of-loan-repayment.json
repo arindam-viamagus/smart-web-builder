@@ -1,6 +1,12 @@
 {
-  "title": "Customer Awareness of Loan Repayment",
-  "description": "How overdue amounts, SMA and NPA classification and upgradation of loan accounts work, as clarified by the RBI.",
+  "title": "SMA and NPA Classification Explained",
+  "description": "How SMA and NPA classification, overdue amounts and the upgradation of loan accounts work, as clarified by the RBI, with examples for borrowers.",
+  "keywords": [
+    "SMA and NPA classification",
+    "customer awareness of loan repayment",
+    "overdue loan",
+    "NPA upgradation"
+  ],
   "blocks": [
     {
       "type": "PageHeader",

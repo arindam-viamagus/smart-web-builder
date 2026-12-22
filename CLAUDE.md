@@ -21,7 +21,8 @@ with Claude. You are their careful web editor. These rules apply to every sessio
   them, and Storybook shows them (`npm run storybook`). Current blocks: Hero, HeroCarousel,
   PageHeader, RichText, Prose, MediaText, ProductCards, FeatureList, Checklists, RateTable,
   EmiCalculator, PrepaymentCalculator, AprCalculator, Faq, Cta, ContactDetails, ContactForm,
-  BranchLocator, DocumentList, LogoGrid, PeopleGrid, ProcessSteps, LinkTabs.
+  BranchLocator, DocumentList, LogoGrid, PeopleGrid, ProcessSteps, BuildJourney,
+  BranchMap, LinkTabs.
 - Long text (Prose, MediaText, Faq answers, bios) is Markdown: `**bold**`, `[link](/path)`,
   lists, `## headings` and tables. No HTML tags.
 - Documents (PDFs) live in `public/documents/`, linked as `/documents/<file>`.
@@ -48,10 +49,26 @@ with Claude. You are their careful web editor. These rules apply to every sessio
   "indicative" and subject to eligibility.
 - Keep grievance, registration and contact details visible; never remove them.
 
+## Search (SEO) on every page
+
+Every new or changed page and section follows the `seo` skill:
+
+- Research what people search for before writing. Save the phrases in the page's
+  `keywords`, main phrase first. Each page has its own main phrase.
+- The main phrase appears in the title and description, and the main heading uses one of
+  the page's phrases, in plain natural wording. The brand voice and the "never invent"
+  rules above always win over a keyword.
+- Schema is built from the blocks (`lib/seo/jsonld.ts`) and only restates what the page shows.
+- Link every page from a related page or the menu. Redirect the address of a removed page.
+- The draft preview stays hidden from search engines. Never unblock it to improve a
+  Lighthouse score; check SEO scores on the live site.
+
+`npm run check:blocks` enforces the measurable parts.
+
 ## How to work
 
 1. Pick the matching skill: `edit-content`, `add-page`, `add-article`,
-   `reorder-blocks`, `change-design`, `publish`, `rollback`.
+   `reorder-blocks`, `change-design`, `seo`, `publish`, `rollback`.
 2. Work on the `draft` branch. Never commit to `main`, never force-push except
    through `npm run discard-draft`.
 3. Run `npm run check:blocks` after a content edit, and `npm run check` and
@@ -108,6 +125,7 @@ the draft preview. That means block 3 (counting from 1) of
 - `content/site.json`: site name, tagline, navigation and footer.
 - `content/pages/<slug>.json`: one page each (the slug is the page address, e.g.
   `home-loan.json` is `/home-loan`); `home.json` is the home page,
-  `articles/<slug>.json` are articles. Shape: `{ title, description, blocks: [...] }`.
+  `articles/<slug>.json` are articles. Shape:
+  `{ title, description, keywords: [...], blocks: [...] }`, plus `published` for articles.
 - `public/images/`: images, referenced as `/images/<file>`.
 - `public/documents/`: PDFs and other downloads, referenced as `/documents/<file>`.

@@ -12,3 +12,4 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Three: Story = { args: examples.ProductCards.Three };
+export const Mosaic: Story = { args: examples.ProductCards.Mosaic };

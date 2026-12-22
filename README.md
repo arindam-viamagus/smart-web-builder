@@ -12,9 +12,9 @@ The site itself (in `app/`) is untouched; this repo adds the editing system arou
 | Storybook | `.storybook/`, `components/blocks/*.stories.tsx` | Visual catalogue of every block and variant (`npm run storybook`) |
 | Examples | `lib/blocks/examples.ts` | One source for stories and for schema tests |
 | Rules for Claude | `CLAUDE.md` | Brand voice for a lender, what may change, how to work |
-| Skills | `.claude/skills/` | `edit-content`, `add-page`, `add-article`, `reorder-blocks`, `change-design`, `publish`, `rollback` |
+| Skills | `.claude/skills/` | `edit-content`, `add-page`, `add-article`, `reorder-blocks`, `change-design`, `seo`, `publish`, `rollback` |
 | Hooks | `.claude/settings.json`, `.claude/hooks/` | Block pushes to `main` and force-pushes; re-check content after each edit. `guard-paths.mjs` still limits edits to `content/` and `public/` unless `.sahaya-dev` exists |
-| Checks | `scripts/check-blocks.mts` | Content must match the catalogue; every block has a component, story and examples |
+| Checks | `scripts/check-blocks.mts` | Content must match the catalogue; every block has a component, story and examples; every page passes the search rules in `lib/seo/check.ts` |
 | CI | `.github/workflows/ci.yml` | Lint, types, block check, build, Storybook build |
 | Release | `scripts/release.mts`, `.github/workflows/release.yml` | Publish = version tag checked and merged to `main`; rollback restores the whole site; draft kept in step |
 | Draft preview | `lib/content/`, `app/api/draft-version/`, `components/draft/` | Reads `content/` live from the `draft` branch, polls for new commits, Option-click copies a block reference |

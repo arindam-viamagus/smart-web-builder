@@ -1,10 +1,17 @@
 {
-  "title": "Sahayya Loan Prepayment Calculator",
-  "description": "See how a part-prepayment could reduce your loan EMI or tenure with the Sahayya Loan Prepayment Calculator. All figures are indicative.",
+  "title": "Loan Prepayment Calculator: EMI or Tenure",
+  "description": "Use the loan prepayment calculator to see how a part-prepayment could reduce your EMI or tenure, and the interest you could save. Figures are indicative.",
+  "keywords": [
+    "loan prepayment calculator",
+    "part prepayment calculator",
+    "reduce EMI or tenure",
+    "loan interest saved"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Sahayya Loan Prepayment Calculator"
+      "heading": "Loan prepayment calculator: reduce your EMI or tenure",
+      "crumb": "Sahayya Loan Prepayment Calculator"
     },
     {
       "type": "Prose",

@@ -1,6 +1,10 @@
 {
   "title": "Privacy Policy",
-  "description": "How Sahayya Finserve collects, uses, shares and protects your personal information.",
+  "description": "The Sahayya Finserve privacy policy: how we collect, use, share and protect your personal information.",
+  "keywords": [
+    "Sahayya Finserve privacy policy",
+    "privacy policy"
+  ],
   "blocks": [
     {
       "type": "PageHeader",

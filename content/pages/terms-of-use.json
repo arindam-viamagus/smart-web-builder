@@ -1,6 +1,10 @@
 {
   "title": "Terms of Use",
-  "description": "The terms that apply when you use the Sahayya Finserve website.",
+  "description": "The Sahayya Finserve terms of use: the conditions that apply when you use this website, its content and its loan calculators.",
+  "keywords": [
+    "Sahayya Finserve terms of use",
+    "website terms of use"
+  ],
   "blocks": [
     {
       "type": "PageHeader",

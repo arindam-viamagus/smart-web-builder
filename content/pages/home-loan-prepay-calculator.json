@@ -1,10 +1,16 @@
 {
   "title": "Home Loan Prepayment Calculator",
-  "description": "Estimate how a prepayment changes your home loan EMI or tenure. All figures are indicative and subject to eligibility.",
+  "description": "Home loan prepayment calculator to estimate how a part-payment changes your home loan EMI or tenure. Figures are indicative and subject to eligibility.",
+  "keywords": [
+    "home loan prepayment calculator",
+    "home loan part payment calculator",
+    "home loan prepayment"
+  ],
   "blocks": [
     {
       "type": "PageHeader",
-      "heading": "Home Loan Prepay Calculator"
+      "heading": "Home loan prepayment calculator",
+      "crumb": "Home Loan Prepay Calculator"
     },
     {
       "type": "PrepaymentCalculator",
