@@ -78,11 +78,6 @@
       ]
     },
     {
-      "type": "Prose",
-      "heading": "New to home loans?",
-      "markdown": "Read our guide to [home loan facts in India](/blog/home-loan-facts-india). It explains EMIs, the APR, prepayment rules and when your property papers are returned."
-    },
-    {
       "type": "ProductCards",
       "heading": "Our other loans",
       "cards": [
