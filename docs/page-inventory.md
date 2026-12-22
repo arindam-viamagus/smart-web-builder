@@ -116,8 +116,10 @@ Addresses are the same as on the old site (without the trailing slash), so exist
 
 ## Blog
 
-No posts yet. The Blog page (`/blog`) and its menu link are added with the first post
-(`add-blog-post` skill). Every post: BlogPost → (Faq) → ProductCards → Cta.
+- `/blog`: PageHeader → BlogList
+- `/blog/how-to-get-home-loan-self-employed`: BlogPost → Faq → ProductCards → Cta (published 2026-12-22, linked from `/home-loan`)
+
+Every post: BlogPost → (Faq) → ProductCards → Cta.
 
 ## Removed pages
 

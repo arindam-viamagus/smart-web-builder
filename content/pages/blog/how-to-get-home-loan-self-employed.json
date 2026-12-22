@@ -1,0 +1,125 @@
+{
+  "title": "How to Get a Home Loan When Self-Employed",
+  "description": "How to get a home loan when self-employed: what lenders look at, papers to keep ready, how to plan your EMI and what to check before you sign.",
+  "keywords": [
+    "how to get a home loan when self-employed",
+    "home loan for shop owners",
+    "self-employed home loan documents",
+    "income proof for self-employed",
+    "Key Facts Statement"
+  ],
+  "published": "2026-12-22",
+  "blocks": [
+    {
+      "type": "BlogPost",
+      "heading": "How to get a home loan when you are self-employed",
+      "intro": "You can apply for a home loan without a salary slip. The lender uses your business records to understand what you earn, so the most useful step is to get those records in order before you apply.",
+      "cover": {
+        "src": "/images/blog/home-loan-self-employed-fabric-shop.webp",
+        "alt": "A fabric merchant sitting in his shop among stacks of folded, brightly coloured cloth"
+      },
+      "keyPoints": [
+        "Tax returns, bank statements and business papers do the job of a salary slip.",
+        "Keep your records up to date well before you apply.",
+        "Choose an EMI you can pay in a slow month, not only in a good one.",
+        "Read the Key Facts Statement before you sign. It shows the yearly cost and the charges."
+      ],
+      "sections": [
+        {
+          "heading": "How does a home loan work without a salary slip?",
+          "markdown": "A salaried person can show the same income every month. If you run a shop, a workshop or a small business, your income moves up and down. A lender therefore looks at your records over a longer period to see what you usually earn.\n\nThe loan itself works in the same way. You borrow an amount to buy a home and repay it in equated monthly instalments (EMIs). Each EMI covers part of the loan and the interest on it. The home is the security for the loan, so the lender checks the property papers as well as your income.\n\nYou can read about our own loan on the [Home Loan page](/home-loan)."
+        },
+        {
+          "heading": "What does a lender look at?",
+          "markdown": "Each lender has its own credit policy, but these are common points:\n\n- **Your income:** what remains after business costs, not only your total sales.\n- **Your business:** how long it has been running and how steady it is.\n- **Your other loans:** the EMIs you already pay.\n- **Your credit history:** how you have repaid earlier loans and cards.\n- **The property:** its value, and whether the ownership papers are clear.\n\nMeeting these points does not mean a loan will be approved. The decision depends on your eligibility and the lender's policy."
+        },
+        {
+          "heading": "Which papers should you keep ready?",
+          "markdown": "The exact list depends on the lender and on your business. Ask for it in writing before you start collecting papers.\n\n| Type of paper | Common examples |\n| --- | --- |\n| Identity and address | Proof of who you are and where you live |\n| Income | Income tax returns (ITR) and bank statements |\n| Business | Registration certificate or shop licence, GST returns if you file them, profit and loss account, balance sheet |\n| Property | Sale agreement and title deeds |\n\nCheck that your name and address match on every paper. If they don't, ask the lender what it needs to accept the difference."
+        },
+        {
+          "heading": "How can you prepare before you apply?",
+          "markdown": "1. **File your tax returns on time.** They are a formal record of your income. Report what you actually earn.\n2. **Put business income through your bank account.** Cash that is never deposited is hard for a lender to see.\n3. **Keep business and household money apart.** Separate accounts make your income easier to follow.\n4. **Pay current EMIs and card bills on time.** Late payments can show in your credit history.\n5. **Check your credit report.** If you have a credit score, you can ask each credit information company for one free full report every calendar year. If you find a mistake, ask for it to be corrected before you apply."
+        },
+        {
+          "heading": "How much EMI can you manage in a slow month?",
+          "markdown": "Look at your records for the past year and find your weakest months. Take away business costs, household costs and the EMIs you already pay. What is left shows how much room you have.\n\nThen try different loan amounts and tenures in our [EMI calculator](/sahayyas-loan-emi-calculator). A longer tenure usually lowers the EMI but raises the total interest you pay. Calculator results are indicative.\n\nIt also helps to keep some savings aside for EMIs, in case the shop has to close for a while or a customer pays late."
+        },
+        {
+          "heading": "What should you check before you sign?",
+          "markdown": "Before you sign a loan agreement, the lender must give you a **Key Facts Statement (KFS)**. This is a Reserve Bank of India (RBI) rule for retail loans. The statement must be in a language you understand, and the lender must explain it to you.\n\nLook for these points:\n\n- **Annual percentage rate (APR):** the yearly cost of the loan, including interest and other charges. It helps you compare one loan with another.\n- **Fees and charges:** a charge that is not in the statement can't be added later without your clear consent.\n- **Repayment schedule:** how much you pay each time, and how much of it is interest.\n\nAsk about anything that is not clear. Take the time you need before you sign."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Reserve Bank of India: Credit Information Companies Directions, 2025",
+          "href": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12926"
+        },
+        {
+          "label": "Reserve Bank of India: NBFC Responsible Business Conduct Directions, 2025",
+          "href": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12942"
+        }
+      ]
+    },
+    {
+      "type": "Faq",
+      "heading": "Common questions",
+      "items": [
+        {
+          "q": "Can I apply for a home loan if my income changes every month?",
+          "a": "Yes, you can apply. The lender will look at your records over a longer period to understand your usual income. Approval is subject to eligibility and the lender's credit policy."
+        },
+        {
+          "q": "What if I don't have every business paper?",
+          "a": "Tell the lender early and ask what else it can consider. Requirements differ between lenders. Don't submit a paper that is incorrect or that you can't explain."
+        },
+        {
+          "q": "Should I apply to several lenders at once?",
+          "a": "It is better to compare lenders first and then apply to the one that suits you. Lenders usually check your credit report when you apply, and several checks in a short time can affect your score."
+        }
+      ]
+    },
+    {
+      "type": "ProductCards",
+      "heading": "Related pages",
+      "cards": [
+        {
+          "title": "Home Loan",
+          "summary": "Features, eligibility and documents for our home loan.",
+          "illustration": "home",
+          "link": {
+            "label": "About home loans",
+            "href": "/home-loan"
+          }
+        },
+        {
+          "title": "Self - Construction Loan",
+          "summary": "A loan to build your own house, with flexible repayment.",
+          "illustration": "construction",
+          "link": {
+            "label": "About self-construction loans",
+            "href": "/construction"
+          }
+        },
+        {
+          "title": "Loan Against Property",
+          "summary": "A loan against your property, for business or personal needs.",
+          "illustration": "property",
+          "link": {
+            "label": "About loan against property",
+            "href": "/loan-against-property"
+          }
+        }
+      ]
+    },
+    {
+      "type": "Cta",
+      "heading": "Talk to us about your home loan",
+      "body": "Tell us about your business and the home you have in mind. We will explain the papers we need and the next steps.",
+      "action": {
+        "label": "Contact us",
+        "href": "/contact"
+      }
+    }
+  ]
+}
