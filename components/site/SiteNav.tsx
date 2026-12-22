@@ -69,7 +69,7 @@ function DropdownItems({ items, onNavigate }: { items: Child[]; onNavigate: () =
 }
 
 const topLink =
-  "relative inline-flex items-center gap-1 rounded-control px-3 py-2 text-[0.9375rem] font-medium text-fg-heading hover:bg-surface-subtle aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:bottom-0 aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-accent";
+  "relative inline-flex items-center gap-1 rounded-control px-2 py-2 text-sm whitespace-nowrap xl:px-3 xl:text-[0.9375rem] font-medium text-fg-heading hover:bg-surface-subtle aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-2 xl:aria-[current=page]:after:inset-x-3 aria-[current=page]:after:bottom-0 aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-accent";
 
 /** Desktop menu bar: disclosure buttons (click, hover or keyboard). */
 export function DesktopNav({ nav }: { nav: NavItem[] }) {
@@ -89,7 +89,7 @@ export function DesktopNav({ nav }: { nav: NavItem[] }) {
   }, []);
 
   return (
-    <ul ref={ref} className="hidden items-center gap-1 lg:flex">
+    <ul ref={ref} className="hidden items-center lg:flex xl:gap-1">
       {nav.map((item) =>
         item.children?.length ? (
           <li key={item.label} className="relative" onMouseEnter={() => setOpen(item.label)} onMouseLeave={() => setOpen(null)}>

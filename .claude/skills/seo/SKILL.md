@@ -33,7 +33,7 @@ approval", "without income proof", a city without a branch, or another lender's 
   "– Sahayya Finserve" that is added automatically (so about 46 of your own).
 - **Description:** 70 to 160 characters, contains the main phrase, says what the reader
   gets. Unique to the page. No promises; figures only if the page shows them.
-- **Main heading:** the first section is the only `PageHeader` or `Hero`. Its heading
+- **Main heading:** the first section is the only `PageHeader`, `Hero` or `BlogPost`. Its heading
   says plainly what the page is, using one of the keywords. No slogans.
 - **Section headings:** describe the section. Use a related phrase where it reads
   naturally. Don't repeat the main phrase in every heading.
@@ -44,6 +44,10 @@ approval", "without income proof", a city without a branch, or another lender's 
   to related pages. Link text names the destination, never "click here".
 - **Images:** `alt` says what the picture shows; empty only if it is decoration.
 - Read it aloud. If a phrase is there only for a search engine, take it out.
+
+**Share (og) tags** are automatic on every page: title, description, address and a
+1200x630 picture made from the page's main photo. After changing that photo, run
+`npm run media:share`. The check fails if the picture is missing.
 
 ## 3. Schema (structured data)
 
@@ -57,7 +61,7 @@ approval", "without income proof", a city without a branch, or another lender's 
 | A calculator block | WebApplication |
 | `PeopleGrid` | Person |
 | `BranchLocator` | FinancialService, one per branch |
-| `articles/<slug>` | Article, with `published` and `updated` dates |
+| `blog/<slug>` | BlogPosting, with dates, author, sources and any video |
 
 - **New loan product:** add its slug to `LOAN_PRODUCTS` and `SITEMAP_PRIORITY` in
   `lib/seo/config.ts`.

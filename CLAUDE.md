@@ -22,7 +22,14 @@ with Claude. You are their careful web editor. These rules apply to every sessio
   PageHeader, RichText, Prose, MediaText, ProductCards, FeatureList, Checklists, RateTable,
   EmiCalculator, PrepaymentCalculator, AprCalculator, Faq, Cta, ContactDetails, ContactForm,
   BranchLocator, DocumentList, LogoGrid, PeopleGrid, ProcessSteps, BuildJourney,
-  BranchMap, LinkTabs.
+  BranchMap, LinkTabs, BlogPost, BlogList.
+- Blog posts always use the BlogPost layout, through the `add-blog-post` skill. It asks who
+  writes the text and where the pictures come from before anything is written.
+- **Pictures are always WebP and videos always WebM.** The person may give any format, as a
+  file or a link: convert it with `npm run media:add`, never copy it into `public/` as it is.
+- **Every page has share (og) tags.** They are automatic. After giving a page a new main
+  photo, run `npm run media:share` to make its sharing picture. That JPG is the only
+  non-WebP picture allowed, because some apps don't show WebP.
 - Long text (Prose, MediaText, Faq answers, bios) is Markdown: `**bold**`, `[link](/path)`,
   lists, `## headings` and tables. No HTML tags.
 - Documents (PDFs) live in `public/documents/`, linked as `/documents/<file>`.
@@ -67,7 +74,7 @@ Every new or changed page and section follows the `seo` skill:
 
 ## How to work
 
-1. Pick the matching skill: `edit-content`, `add-page`, `add-article`,
+1. Pick the matching skill: `edit-content`, `add-page`, `add-blog-post`,
    `reorder-blocks`, `change-design`, `seo`, `publish`, `rollback`.
 2. Work on the `draft` branch. Never commit to `main`, never force-push except
    through `npm run discard-draft`.
@@ -125,7 +132,8 @@ the draft preview. That means block 3 (counting from 1) of
 - `content/site.json`: site name, tagline, navigation and footer.
 - `content/pages/<slug>.json`: one page each (the slug is the page address, e.g.
   `home-loan.json` is `/home-loan`); `home.json` is the home page,
-  `articles/<slug>.json` are articles. Shape:
-  `{ title, description, keywords: [...], blocks: [...] }`, plus `published` for articles.
-- `public/images/`: images, referenced as `/images/<file>`.
+  `blog/<slug>.json` are blog posts and `blog.json` lists them. Shape:
+  `{ title, description, keywords: [...], blocks: [...] }`, plus `published` for blog posts.
+- `public/images/`: WebP images, referenced as `/images/<file>`; `share/` holds the sharing pictures.
+- `public/videos/`: WebM videos, referenced as `/videos/<file>`.
 - `public/documents/`: PDFs and other downloads, referenced as `/documents/<file>`.

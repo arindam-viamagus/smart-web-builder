@@ -109,6 +109,17 @@ function blockToMarkdown(b: Block): string {
         .join("\n\n");
     case "LinkTabs":
       return `Other versions: ${b.items.map(link).join(", ")}`;
+    case "BlogPost":
+      return [
+        b.intro,
+        `## Key points\n\n${b.keyPoints.map((p) => `- ${p}`).join("\n")}`,
+        ...b.sections.map((s) => `## ${s.heading}\n\n${absoluteLinks(s.markdown)}`),
+        b.sources.length > 0 && `## Sources\n\n${b.sources.map((s) => `- ${link(s)}`).join("\n")}`,
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+    case "BlogList":
+      return b.intro ?? "";
     default:
       return "";
   }
@@ -117,7 +128,7 @@ function blockToMarkdown(b: Block): string {
 /** The main heading visitors see on a page. */
 export function pageHeading(page: Page): string {
   for (const b of page.blocks) {
-    if (b.type === "PageHeader" || b.type === "Hero") return b.heading;
+    if (b.type === "PageHeader" || b.type === "Hero" || b.type === "BlogPost") return b.heading;
     if (b.type === "HeroCarousel") return b.slides[0].heading;
   }
   return page.title;
@@ -126,7 +137,7 @@ export function pageHeading(page: Page): string {
 /** The label the breadcrumb shows for a page. */
 export function pageCrumb(page: Page): string {
   const header = page.blocks.find((b) => b.type === "PageHeader");
-  return header?.type === "PageHeader" ? (header.crumb ?? header.heading) : page.title;
+  return header?.type === "PageHeader" ? (header.crumb ?? header.heading) : pageHeading(page);
 }
 
 /** A whole page as Markdown, for AI assistants. */

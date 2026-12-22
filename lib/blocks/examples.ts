@@ -249,4 +249,32 @@ export const examples: Examples = {
       ],
     },
   },
+  BlogPost: {
+    WithCover: {
+      type: "BlogPost",
+      heading: "Sample blog post with a cover photo",
+      intro: "Sample introduction that answers the reader's question in a sentence or two.",
+      cover: { src: "/images/modern-home.webp", alt: "A modern two-storey home" },
+      keyPoints: ["Sample point one", "Sample point two", "Sample point three"],
+      sections: [
+        { heading: "First sample section", markdown: "Sample paragraph with **bold text** and a [link](/contact).\n\n### A smaller heading\n\n- A point\n- Another point", imageFit: "cover", image: { src: "/images/bricklayers.webp", alt: "Bricklayers building a wall" }, caption: "Sample caption" },
+        { heading: "Second sample section", markdown: "Sample paragraph.\n\n| Item | Basis |\n|---|---|\n| Sample | Sample |", imageFit: "cover" },
+      ],
+      sources: [{ label: "Sample source", href: "https://example.com/" }],
+    },
+    TextOnly: {
+      type: "BlogPost",
+      heading: "Sample blog post without pictures",
+      intro: "Sample introduction.",
+      keyPoints: ["Sample point one", "Sample point two"],
+      sections: [
+        { heading: "First sample section", markdown: "Sample paragraph with **bold text** and a [link](/contact).\n\n### A smaller heading\n\n- A point\n- Another point", imageFit: "cover" },
+        { heading: "Second sample section", markdown: "Sample paragraph.\n\n| Item | Basis |\n|---|---|\n| Sample | Sample |", imageFit: "cover" },
+      ],
+      sources: [],
+    },
+  },
+  BlogList: {
+    Default: { type: "BlogList", intro: "Sample introduction to the blog." },
+  },
 };

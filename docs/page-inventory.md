@@ -114,6 +114,11 @@ Addresses are the same as on the old site (without the trailing slash), so exist
 - `Schedule-of-Charges_05Nov2026.pdf`
 - `Whistle-Blower-Policy.pdf`
 
+## Blog
+
+No posts yet. The Blog page (`/blog`) and its menu link are added with the first post
+(`add-blog-post` skill). Every post: BlogPost → (Faq) → ProductCards → Cta.
+
 ## Removed pages
 
 - `/management-team`: a copy of Team, removed on 2026-12-22. The address redirects to `/our-team` (`next.config.ts`).

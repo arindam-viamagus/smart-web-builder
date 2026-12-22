@@ -1,7 +1,10 @@
 import { Suspense } from "react";
-import type { Block } from "@/lib/blocks/schemas";
+import type { Block, Page } from "@/lib/blocks/schemas";
+import { getPosts } from "@/lib/content/blog";
 import { Reveal } from "@/components/motion/Reveal";
 import { AprCalculator } from "./AprCalculator";
+import { BlogList } from "./BlogList";
+import { BlogPost } from "./BlogPost";
 import { BranchLocator } from "./BranchLocator";
 import { BranchMap } from "./BranchMap";
 import { BuildJourney } from "./BuildJourney";
@@ -27,7 +30,7 @@ import { Prose } from "./Prose";
 import { RateTable } from "./RateTable";
 import { RichText } from "./RichText";
 
-function renderBlock(block: Block, path: string) {
+function renderBlock(block: Block, path: string, page: Page) {
   switch (block.type) {
     case "Hero":
       return <Hero {...block} />;
@@ -85,19 +88,27 @@ function renderBlock(block: Block, path: string) {
       return <BranchMap {...block} />;
     case "LinkTabs":
       return <LinkTabs {...block} currentPath={path} />;
+    case "BlogPost":
+      return <BlogPost {...block} published={page.published} updated={page.updated} />;
+    case "BlogList":
+      return <AllPosts intro={block.intro} />;
   }
+}
+
+async function AllPosts({ intro }: { intro?: string }) {
+  return <BlogList intro={intro} posts={await getPosts()} />;
 }
 
 // Each block is wrapped with data attributes so the draft preview can
 // outline it and copy a reference like [RateTable #3 · home-loan].
-export function BlockRenderer({ blocks, slug }: { blocks: Block[]; slug: string }) {
+export function BlockRenderer({ page, slug }: { page: Page; slug: string }) {
   const path = slug === "home" ? "/" : `/${slug}`;
   return (
     <>
-      {blocks.map((block, i) => (
+      {page.blocks.map((block, i) => (
         <section key={i} data-block={block.type} data-block-index={i + 1} data-page={slug}>
           {/* The first block (page title or hero) arrives with the page; later ones arrive as you scroll. */}
-          {i === 0 ? renderBlock(block, path) : <Reveal>{renderBlock(block, path)}</Reveal>}
+          {i === 0 ? renderBlock(block, path, page) : <Reveal>{renderBlock(block, path, page)}</Reveal>}
         </section>
       ))}
     </>

@@ -13,5 +13,6 @@ customers or staff, so never caption them as such.
 | `modern-home.webp` | https://www.pexels.com/photo/32031452/ |
 | `couple-at-home.webp` | https://www.pexels.com/photo/4307939/ |
 
+The JPGs in `share/` are sharing copies of the page photos above, made by `npm run media:share`.
 `share-card.jpg` (the picture shown when the site is shared) uses the tailor photo.
 `branch-map.webp` is the existing branch map in the new colours.

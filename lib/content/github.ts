@@ -51,6 +51,16 @@ export async function getDraftPage(slug: string): Promise<Page | null> {
   return raw === null ? null : parsePage(raw, `draft: content/pages/${slug}.json`);
 }
 
+/** The blog posts on the draft branch right now. */
+export async function getDraftBlogSlugs(): Promise<string[]> {
+  const { repo, branch } = githubConfig();
+  const res = await github(`/repos/${repo}/contents/content/pages/blog?ref=${encodeURIComponent(branch)}`);
+  if (res.status === 404) return [];
+  if (!res.ok) throw new Error(`GitHub listing of blog posts failed: ${res.status}`);
+  const files: { name: string }[] = await res.json();
+  return files.filter((f) => f.name.endsWith(".json")).map((f) => `blog/${f.name.replace(/\.json$/, "")}`);
+}
+
 export async function getDraftSite(): Promise<Site> {
   const raw = await getDraftFile("content/site.json");
   if (raw === null) throw new Error("content/site.json is missing on the draft branch");

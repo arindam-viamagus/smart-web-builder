@@ -4,10 +4,13 @@
 //    catalogue blocks with valid props.
 // 3. Every page follows the search rules (lib/seo/check.ts): keywords, titles,
 //    descriptions, one main heading, working links.
+// 4. Pictures are WebP and videos are WebM, every file used exists, and every page
+//    has its sharing picture (lib/media.ts).
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { BLOCK_TYPES, blockSchema, pageSchema, siteSchema, type Page, type Site } from "../lib/blocks/schemas.ts";
 import { examples } from "../lib/blocks/examples.ts";
+import { isWrongFormat, pageShareImage } from "../lib/media.ts";
 import { checkSeo } from "../lib/seo/check.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -25,11 +28,11 @@ for (const type of BLOCK_TYPES) {
   }
 }
 
-function walk(dir: string): string[] {
+function walk(dir: string, keep = (name: string) => name.endsWith(".json")): string[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir).flatMap((name) => {
     const full = path.join(dir, name);
-    return statSync(full).isDirectory() ? walk(full) : name.endsWith(".json") ? [full] : [];
+    return statSync(full).isDirectory() ? walk(full, keep) : keep(name) ? [full] : [];
   });
 }
 
@@ -62,8 +65,28 @@ if (validPages.size === pages.length) {
   errors.push(...checkSeo(validPages, site, (p) => existsSync(path.join(root, "public", p))));
 }
 
+const publicDir = path.join(root, "public");
+for (const file of walk(publicDir, () => true)) {
+  const rel = `/${path.relative(publicDir, file).split(path.sep).join("/")}`;
+  if (isWrongFormat(rel)) errors.push(`public${rel}: pictures must be WebP and videos WebM. Convert it with npm run media:add, then delete this file`);
+}
+
+/** Every picture, video and captions file a piece of content uses. */
+function mediaFiles(value: unknown): string[] {
+  if (typeof value === "string") return /^\/(images|videos)\/\S+$/.test(value) ? [value] : [];
+  return value && typeof value === "object" ? Object.values(value).flatMap(mediaFiles) : [];
+}
+for (const [where, content] of [["content/site.json", site], ...[...validPages].map(([slug, page]) => [`content/pages/${slug}.json`, page])] as [string, unknown][]) {
+  for (const src of new Set(mediaFiles(content))) {
+    if (!existsSync(path.join(publicDir, src))) errors.push(`${where}: ${src} doesn't exist in public/`);
+  }
+}
+for (const [slug, page] of validPages) {
+  if (!existsSync(path.join(publicDir, pageShareImage(page)))) errors.push(`content/pages/${slug}.json: no sharing picture for its photo; run npm run media:share`);
+}
+
 if (errors.length) {
   console.error(`✗ Block check failed (${errors.length}):\n\n${errors.join("\n\n")}`);
   process.exit(1);
 }
-console.log(`✓ ${BLOCK_TYPES.length} blocks in the catalogue, ${pages.length} content pages valid, search checks passed`);
+console.log(`✓ ${BLOCK_TYPES.length} blocks in the catalogue, ${pages.length} content pages valid, search and media checks passed`);
