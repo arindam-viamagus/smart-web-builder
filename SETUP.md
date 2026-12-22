@@ -23,6 +23,7 @@ Claude can't do these for them. Most people see only one or two, and usually onl
 | GitHub isn't connected to Claude | Open https://claude.ai/connect-github and approve access to `arindam-viamagus/smart-web-builder` |
 | Their GitHub account has no access to the website | Accept the invitation email from GitHub, or ask the web team for one |
 | The draft preview asks for a password | Type the draft password in the preview. The web team has it. Never in the chat |
+| They want the Website panel in cloud sessions (optional) | Follow "Optional: add the Website panel" below, once |
 
 ## Setup (Claude does all of this)
 
@@ -64,11 +65,33 @@ Use this in a cloud session. In a **Local** session in the Claude desktop app, g
 ### If something goes wrong
 
 - **GitHub can't be connected in Claude:** use the backup below.
-- **The Website panel or `/website` is missing:** it is optional. It is only offered when
-  a session starts with this repository already selected, and may not appear in cloud
-  sessions. Everything it does also works by typing, for example "What changed?" or "Publish".
+- **The Website panel or `/website` is missing:** cloud sessions don't install it from the
+  repository. It is optional; see "Optional: add the Website panel" below.
+- **A skill such as `/publish` is missing from the `/` menu:** skills come with the repository
+  and need no install. Check that the session was started with this repository selected and
+  is not a thread inside a Claude Project, which can skip them. Asking in plain words
+  ("Publish") works too.
 - **Next time:** they can start a session in Code with `arindam-viamagus/smart-web-builder`
   selected, or paste the setup message again. Claude repeats the setup either way.
+
+## Optional: add the Website panel
+
+The panel sits beside the chat, with the website links, build status and buttons such as
+Publish and Roll back. Everything it does also works by typing, for example "What changed?"
+or "Publish", so setup is complete without it.
+
+**For Claude:** you can't do this for them, because it changes their Claude account. After
+setup, offer it in one line. If they want it, give them these steps one at a time:
+
+1. Open https://claude.ai/customize/plugins.
+2. Add a marketplace: `arindam-viamagus/smart-web-builder`.
+3. Add the **website-publishing** plugin from it.
+4. Start a new cloud session with this repository selected. Sessions already open don't
+   pick it up.
+5. Type `/website` if the panel isn't open.
+
+On a Team or Enterprise plan, an owner of their Claude organization may need to allow this.
+The panel may still not appear in some cloud sessions; if so, carry on by typing.
 
 ## Backup: set up on their computer
 
