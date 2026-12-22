@@ -41,14 +41,10 @@ const REPOSITORY = "arindam-viamagus/smart-web-builder";
 /**
  * Opens a new Claude cloud session with the selection filled in; the person adds
  * their request and sends it. Parameters: https://code.claude.com/docs/en/web-quickstart
- * ("Pre-fill sessions"). It can't choose a branch, so the prompt asks for the draft.
+ * ("Pre-fill sessions"). It can't choose a branch; CLAUDE.md tells Claude to switch to the draft.
  */
 export function newSessionUrl({ full }: Description): string {
-  const prompt = [
-    "My request: ",
-    `It is about this part of the draft preview:\n\n${full}`,
-    "Before editing, switch to the latest `draft` branch and read CLAUDE.md there.",
-  ].join("\n\n");
+  const prompt = `My request: \n\nIt is about this part of the draft preview:\n\n${full}`;
   return `https://claude.ai/code?prompt=${encodeURIComponent(prompt)}&repositories=${encodeURIComponent(REPOSITORY)}`;
 }
 
