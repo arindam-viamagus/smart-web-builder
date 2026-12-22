@@ -1,0 +1,108 @@
+{
+  "title": "Home Loan Facts in India for New Borrowers",
+  "description": "Home loan facts for first-time borrowers in India: what your EMI pays for, why APR matters, prepayment rules and when you get your property papers back.",
+  "keywords": [
+    "home loan facts India",
+    "first-time home loan borrower",
+    "things to know before taking a home loan",
+    "home loan prepayment rules",
+    "key facts statement home loan"
+  ],
+  "published": "2026-12-22",
+  "blocks": [
+    {
+      "type": "BlogPost",
+      "heading": "Home loan facts in India: a guide for first-time borrowers",
+      "intro": "Before you sign for a home loan, know what your EMI pays for, what the loan costs in total, and what the lender must tell you in writing. This guide explains each one, with the Reserve Bank of India (RBI) rules behind it.",
+      "keyPoints": [
+        "An EMI pays both interest and principal. In the early years, more of it usually goes to interest.",
+        "The APR includes the interest rate and the other charges, so it helps you compare loans.",
+        "Lenders must give you a Key Facts Statement before you sign the loan agreement.",
+        "RBI rules do not allow prepayment charges on floating rate home loans to individuals for non-business purposes.",
+        "Lenders must return your original property papers within 30 days of full repayment."
+      ],
+      "sections": [
+        {
+          "heading": "What does your EMI pay for?",
+          "markdown": "EMI stands for equated monthly instalment. It is a fixed amount you pay each month, and it has two parts:\n\n- **Principal:** the money you borrowed.\n- **Interest:** the cost of borrowing it.\n\nInterest is worked out on the amount you still owe. At the start you owe the most, so a larger part of each EMI usually goes to interest. As the balance falls, more of the EMI goes towards the principal.\n\nThe tenure, which is the time you take to repay, matters too. For the same loan and rate, a longer tenure means a smaller EMI but more interest in total.\n\nOn a floating rate loan, the interest rate can change during the tenure. Your EMI, your tenure or both may then change.\n\nTry different amounts and tenures in our [loan EMI calculator](/sahayyas-loan-emi-calculator). The results are indicative."
+        },
+        {
+          "heading": "Why look at the APR as well as the interest rate?",
+          "markdown": "The interest rate is only part of what a loan costs. There may also be a processing fee, legal charges or insurance.\n\nThe annual percentage rate (APR) brings these together. The RBI describes it as the annual cost of credit to the borrower, including the interest rate and all other charges associated with the loan.\n\nTwo loans can have the same interest rate and different APRs, because their charges differ. When you compare offers, compare the APR for the same loan amount and tenure.\n\nYou can work out an indicative figure with our [loan APR calculator](/sahayyas-loan-apr-calculator)."
+        },
+        {
+          "heading": "What is a Key Facts Statement?",
+          "markdown": "A Key Facts Statement (KFS) is a summary of your loan in simple language and a standard format. Under RBI rules, banks, NBFCs and housing finance companies must give one to people applying for retail term loans, which include home loans, before the loan agreement is signed.\n\n- It must be in a language you understand, and the lender must explain it to you.\n- It must show how the APR is worked out, and the repayment schedule over the full tenure.\n- For a home loan, it must stay valid for at least three working days, so you have time to read it. If you agree within that time, the lender is bound by its terms.\n- A fee that is not in the KFS cannot be charged later without your clear consent.\n\nRead it before you sign, and ask about anything that is not clear."
+        },
+        {
+          "heading": "Can you repay a home loan early?",
+          "markdown": "Yes. You can pay off part of the loan early, or all of it. This is called prepayment. It reduces the amount you owe, and so the interest you pay from then on.\n\nThe RBI's 2025 directions cover loans sanctioned or renewed on or after 1 January 2026. For floating rate loans given to individuals for purposes other than business:\n\n- the lender cannot charge you for prepaying, in part or in full\n- there is no minimum period you must wait\n- it does not matter where the money for the prepayment comes from.\n\nFixed rate loans and loans for business can be treated differently. If your loan has both fixed and floating periods, what counts is the type of rate at the time you prepay. Any prepayment charge must be stated in the sanction letter, the loan agreement and the KFS.\n\nTo see how a part payment could change your loan, use our [loan prepayment calculator](/sahayyas-loan-prepayment-calculator). For the charges on our own loans, see our [Most Important Terms and Conditions](/mitc-english)."
+        },
+        {
+          "heading": "When do you get your property papers back?",
+          "markdown": "The lender usually keeps your original property papers until the loan is repaid. RBI rules set out what happens next:\n\n- The lender must return all the original papers, and remove its charge from any registry, within 30 days of full repayment or settlement.\n- You can choose to collect them from the branch that handled your loan, or from another office of the lender where they are available.\n- If the lender causes a delay beyond 30 days, it must pay you ₹5,000 for each day of delay.\n- If the papers are lost or damaged, the lender must help you get duplicate or certified copies and bear the cost. It has 30 more days to do this.\n\nYour sanction letter should say when and where the papers will be returned. Keep a copy of it."
+        },
+        {
+          "heading": "What should you keep ready before you apply?",
+          "markdown": "Lenders look at your identity, your income and the property. For a [home loan](/home-loan) from us, you will need:\n\n- a completed application form\n- identity and address proof\n- income documents, such as salary slips, bank statements and income tax returns\n- property documents, such as the sale agreement and title deeds.\n\nPlan your own money too. A home loan does not usually cover the full price of a home, so you will need savings for the rest. Stamp duty, registration and moving costs may also come from your own pocket.\n\nCheck that the EMI leaves room for your household expenses and for months when income is lower. This matters most if you are self-employed. Every application is subject to eligibility and the lender's credit policy."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Reserve Bank of India: Key Facts Statement (KFS) for Loans & Advances, 15 April 2024",
+          "href": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12663&Mode=0"
+        },
+        {
+          "label": "Reserve Bank of India: Pre-payment Charges on Loans Directions, 2 July 2025",
+          "href": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12878&Mode=0"
+        },
+        {
+          "label": "Reserve Bank of India: Release of Property Documents on Repayment of Personal Loans, 13 September 2023",
+          "href": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12535&Mode=0"
+        }
+      ]
+    },
+    {
+      "type": "ProductCards",
+      "heading": "Related pages",
+      "cards": [
+        {
+          "title": "Home Loan",
+          "summary": "Features, eligibility and documents for our home loan, balance transfer and top-up.",
+          "illustration": "home",
+          "link": {
+            "label": "About home loans",
+            "href": "/home-loan"
+          }
+        },
+        {
+          "title": "Loan EMI Calculator",
+          "summary": "Estimate your monthly EMI. All figures are indicative.",
+          "illustration": "property",
+          "link": {
+            "label": "Use the EMI calculator",
+            "href": "/sahayyas-loan-emi-calculator"
+          }
+        },
+        {
+          "title": "Loan Prepayment Calculator",
+          "summary": "See how an early part payment could change your loan.",
+          "illustration": "construction",
+          "link": {
+            "label": "Use the prepayment calculator",
+            "href": "/sahayyas-loan-prepayment-calculator"
+          }
+        }
+      ]
+    },
+    {
+      "type": "Cta",
+      "heading": "Have a question about home loans?",
+      "body": "Write to us or visit your nearest branch.",
+      "action": {
+        "label": "Contact us",
+        "href": "/contact"
+      }
+    }
+  ]
+}
