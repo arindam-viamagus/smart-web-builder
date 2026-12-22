@@ -5,7 +5,7 @@ import type { LinkRef } from "@/lib/blocks/schemas";
 // Home and this one.
 export function Breadcrumb({ current, trail = [] }: { current: string; trail?: LinkRef[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-sm">
+    <nav data-component="Breadcrumb" aria-label="Breadcrumb" className="text-sm">
       <ol className="flex flex-wrap items-center gap-2 text-fg-inverse-muted">
         {[{ label: "Home", href: "/" }, ...trail].map((l) => (
           <li key={l.href} className="flex items-center gap-2">

@@ -1,7 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { Description } from "./describe";
+import { Inspector } from "./Inspector";
 
 // Copies text to the clipboard. Tries the older copy command first, because some
 // embedded browsers (such as Claude's built-in browser) deny the Clipboard API.
@@ -11,7 +13,8 @@ async function copyText(text: string): Promise<boolean> {
   ta.setAttribute("readonly", "");
   ta.style.position = "fixed";
   ta.style.opacity = "0";
-  document.body.appendChild(ta);
+  // While a dialog is open, everything outside it is inert and can't be copied from.
+  (document.querySelector("dialog[open]") ?? document.body).appendChild(ta);
   ta.select();
   let ok = false;
   try {
@@ -31,12 +34,13 @@ async function copyText(text: string): Promise<boolean> {
 
 // Shown only on the draft preview deployment.
 // 1. Polls the draft branch's latest commit and refreshes the page when it changes.
-// 2. Click any block to outline it and copy a reference to paste into Claude.
+// 2. Hold Option/Alt to highlight any text, picture or part of a page (Inspector);
+//    click it to copy a description to paste into Claude.
 export function DraftLayer() {
   const router = useRouter();
   const lastSha = useRef<string | null>(null);
   const [status, setStatus] = useState<string>("Watching the draft for changes");
-  const [copied, setCopied] = useState<{ ref: string; ok: boolean } | null>(null);
+  const [copied, setCopied] = useState<{ short: string; full: string; ok: boolean } | null>(null);
 
   useEffect(() => {
     let stopped = false;
@@ -62,28 +66,16 @@ export function DraftLayer() {
     };
   }, [router]);
 
-  useEffect(() => {
-    function onClick(e: MouseEvent) {
-      if (!e.altKey) return; // Alt/Option + click, so normal links still work
-      const el = (e.target as HTMLElement).closest<HTMLElement>("[data-block]");
-      if (!el) return;
-      e.preventDefault();
-      const ref = `[${el.dataset.block} #${el.dataset.blockIndex} · ${el.dataset.page}]`;
-      document.querySelectorAll("[data-block-selected]").forEach((n) => n.removeAttribute("data-block-selected"));
-      el.setAttribute("data-block-selected", "");
-      copyText(ref).then((ok) => setCopied({ ref, ok }));
-    }
-    document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+  const onPick = useCallback(async ({ short, full }: Description) => {
+    const ok = await copyText(full);
+    setCopied({ short, full, ok });
+    return ok;
   }, []);
 
   return (
     <>
-      <style>{`
-        [data-block]:hover { outline: 1px dashed var(--color-focus); outline-offset: -1px; }
-        [data-block-selected] { outline: 2px solid var(--color-focus) !important; outline-offset: -2px; }
-      `}</style>
-      <div className="fixed inset-x-0 bottom-0 z-50 flex flex-wrap items-center justify-between gap-2 bg-surface-inverse-strong px-4 py-2 text-xs text-white">
+      <Inspector onPick={onPick} />
+      <div data-draft-layer className="fixed inset-x-0 bottom-0 z-50 flex flex-wrap items-center justify-between gap-2 bg-surface-inverse-strong px-4 py-2 text-xs text-white">
         <span>
           <strong>Draft preview</strong> · {status}
         </span>
@@ -91,16 +83,16 @@ export function DraftLayer() {
           {copied ? (
             copied.ok ? (
               <>
-                Copied <code className="rounded bg-white/15 px-1">{copied.ref}</code>; paste it into Claude
+                Copied <code className="rounded bg-white/15 px-1">{copied.short}</code>; paste it into Claude
               </>
             ) : (
               <>
-                Couldn&apos;t copy. Type this into Claude:{" "}
-                <code className="select-all rounded bg-white/15 px-1">{copied.ref}</code>
+                Couldn&apos;t copy. Select this and paste it into Claude:{" "}
+                <code className="block select-all whitespace-pre-wrap rounded bg-white/15 px-1">{copied.full}</code>
               </>
             )
           ) : (
-            "Option/Alt + click a section to copy its reference for Claude"
+            "Hold Option/Alt and point at anything, then click to copy its details for Claude"
           )}
         </span>
       </div>
