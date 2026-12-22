@@ -6,7 +6,8 @@
 //                                 merges it into main, then the live Vercel build of main.
 //                                 Without a tag it follows the newest publish/rollback.
 //
-// Exit codes: 0 = updated, 1 = failed, 2 = timed out or unknown.
+// Exit codes: 0 = updated, 1 = failed, 2 = timed out or unknown,
+// 3 = GitHub refused to show the status (the build itself may be fine).
 import { execFileSync } from "node:child_process";
 
 const TARGETS = {
@@ -20,6 +21,7 @@ if (!target) fail("Say draft or live.", 2);
 
 const TIMEOUT_MS = Number(process.env.DEPLOY_WAIT_TIMEOUT_MS || 10 * 60 * 1000);
 const INTERVAL_MS = 5000;
+const MAX_REFUSED = 4;
 const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const repo = git("remote", "get-url", "origin").match(/github\.com[:/](.+?)(?:\.git)?$/)?.[1];
 if (!repo) fail("Couldn't tell which GitHub repository this is.", 2);
@@ -39,10 +41,32 @@ function token(): string | undefined {
 }
 const auth = token();
 
+// The GitHub CLI goes first: in a Claude cloud session GitHub is only reachable, signed in,
+// through the session's proxy. gh uses that proxy; Node's fetch doesn't, and gets a 401.
+function viaGh<T>(path: string): T | undefined {
+  try {
+    const out = execFileSync("gh", ["api", `repos/${repo}/${path}`], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+      timeout: 30_000,
+      maxBuffer: 50 * 1024 * 1024,
+    });
+    return JSON.parse(out) as T;
+  } catch {
+    return undefined; // gh is missing, signed out or failed: use fetch
+  }
+}
+
+class AccessError extends Error {}
+
 async function api<T>(path: string): Promise<T> {
+  const fromGh = viaGh<T>(path);
+  if (fromGh !== undefined) return fromGh;
   const res = await fetch(`https://api.github.com/repos/${repo}/${path}`, {
     headers: { Accept: "application/vnd.github+json", ...(auth ? { Authorization: `Bearer ${auth}` } : {}) },
+    signal: AbortSignal.timeout(30_000),
   });
+  if ([401, 403, 404].includes(res.status)) throw new AccessError(`GitHub answered ${res.status}`);
   if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
   return (await res.json()) as T;
 }
@@ -53,11 +77,18 @@ const timeLeft = () => Date.now() - start < TIMEOUT_MS;
 
 // Poll fn until it returns a value; it returns undefined while still waiting.
 async function poll<T>(fn: () => Promise<T | undefined>): Promise<T> {
+  let refused = 0;
   while (timeLeft()) {
     try {
       const v = await fn();
+      refused = 0;
       if (v !== undefined) return v;
     } catch (e) {
+      refused = e instanceof AccessError ? refused + 1 : 0;
+      // Waiting longer won't help, and the build may already be done.
+      if (refused >= MAX_REFUSED) {
+        fail(`Can't read the build status (${(e as Error).message}). This says nothing about the build itself.`, 3);
+      }
       console.error(`… couldn't read status (${(e as Error).message}), retrying`);
     }
     await sleep(INTERVAL_MS);

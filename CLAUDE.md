@@ -128,6 +128,14 @@ standing permission to push to `draft` instead. This applies to every session.
 5. The draft preview needs a Vercel sign-in. If the browser shows a Vercel login page,
    ask the person to sign in there; never type their password.
 
+6. **If `wait:draft` or `wait:live` says it can't read the build status**, or prints the same
+   error again and again, the check is broken, not the build. Stop it and look directly:
+   `gh api repos/arindam-viamagus/smart-web-builder/commits/<commit>/statuses` (the newest
+   entry for "Vercel – smart-web-builder-draft", or "Vercel – smart-web-builder" for live).
+   Report what it shows. Never leave the person waiting on a check that isn't working.
+7. In a cloud session without the built-in browser, give the person the link to the changed
+   page instead of opening it. Always finish with a message that the update is done or not.
+
 ## After every publish or rollback
 
 The same steps, for the live site (https://smart-web-builder.vercel.app):
