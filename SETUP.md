@@ -135,8 +135,9 @@ Suggest they try, in order:
 2. Open the draft preview, if it isn't open already.
 3. "Change the home page heading to …". Claude says the update is in progress, waits
    for the draft build, then reloads the draft preview, or asks them to refresh it.
-4. On the draft preview, hold **Option** (Mac) or **Alt** (Windows) and click a section.
-   A reference like `[Faq #4 · home]` is copied; paste it into Claude with a request.
+4. On the draft preview, hold **Option** (Mac) or **Alt** (Windows) and move the pointer:
+   the text, picture or button under it lights up in pink. Click it to copy its details
+   (they start like `[Faq #4 · home]`); paste them into Claude with a request.
 5. "What would go live if I publish?" then "Publish with the note 'First edit'".
 6. "Show me the versions" and, to practise, "Roll back to the previous version".
 

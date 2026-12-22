@@ -100,7 +100,8 @@ async function AllPosts({ intro }: { intro?: string }) {
 }
 
 // Each block is wrapped with data attributes so the draft preview can
-// outline it and copy a reference like [RateTable #3 · home-loan].
+// outline it and copy a reference like [RateTable #3 · home-loan]. Shared parts
+// inside blocks carry data-component with their own name for the same reason.
 export function BlockRenderer({ page, slug }: { page: Page; slug: string }) {
   const path = slug === "home" ? "/" : `/${slug}`;
   return (

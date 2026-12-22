@@ -89,7 +89,7 @@ export function DesktopNav({ nav }: { nav: NavItem[] }) {
   }, []);
 
   return (
-    <ul ref={ref} className="hidden items-center lg:flex xl:gap-1">
+    <ul ref={ref} data-component="DesktopNav" className="hidden items-center lg:flex xl:gap-1">
       {nav.map((item) =>
         item.children?.length ? (
           <li key={item.label} className="relative" onMouseEnter={() => setOpen(item.label)} onMouseLeave={() => setOpen(null)}>
@@ -128,7 +128,7 @@ export function MobileNav({ nav }: { nav: NavItem[] }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   return (
-    <div className="lg:hidden">
+    <div data-component="MobileNav" className="lg:hidden">
       <button
         type="button"
         aria-expanded={open}

@@ -127,6 +127,19 @@ The person may paste a reference like `[RateTable #3 · home-loans]` copied from
 the draft preview. That means block 3 (counting from 1) of
 `content/pages/home-loans.json`, which is a RateTable.
 
+Holding Option/Alt on the draft preview and clicking picks one exact piece of text, picture
+or part, and copies more lines after that reference:
+
+- `Component`: the smallest component around it and its file, then the ones it sits inside.
+  Edit these for design changes.
+- `Content`: the JSON file, the block (`blocks[2]` counts from 0, so it is block #3) and the
+  words to search for. Edit this for wording. Text that isn't there is written in the component.
+- `XPath`: which exact element was picked, when the same words appear more than once.
+
+Act on that one element, not the whole section, unless the person asks for more. A new shared
+component in `components/ui/` or `components/site/` gets `data-component="<Name>"` on its
+outer element (and a line in `components/draft/describe.ts` if its file has another name).
+
 ## Content layout
 
 - `content/site.json`: site name, tagline, navigation and footer.

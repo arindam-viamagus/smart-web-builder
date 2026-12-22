@@ -26,7 +26,7 @@ export function ButtonLink({
   size?: "md" | "sm";
 }) {
   return (
-    <SmartLink href={href} className={buttonClass(variant, size)}>
+    <SmartLink data-component="ButtonLink" href={href} className={buttonClass(variant, size)}>
       {label}
       {variant !== "secondary" && variant !== "outline" && (
         <span aria-hidden className="transition-transform duration-150 group-hover/btn:translate-x-0.5">

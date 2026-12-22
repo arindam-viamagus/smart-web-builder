@@ -20,6 +20,7 @@ export function Picture({
 }) {
   return (
     <Image
+      data-component="Picture"
       src={image.src}
       alt={image.alt}
       fill

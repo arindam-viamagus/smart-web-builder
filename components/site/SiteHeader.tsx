@@ -9,7 +9,7 @@ export function SiteHeader({ site }: { site: Site }) {
     <>
     {/* The dark strip the menu bar floats on at the top of the page. */}
     <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-32 bg-surface-inverse-deep" />
-    <aside aria-label="Contact and complaints" className="bg-surface-inverse-deep text-xs text-fg-inverse-muted sm:text-sm">
+    <aside data-component="SiteHeader" aria-label="Contact and complaints" className="bg-surface-inverse-deep text-xs text-fg-inverse-muted sm:text-sm">
       <div className="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 pt-3 pb-1 sm:px-8">
         <p className="hidden sm:block">{site.tagline}</p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-5">
@@ -24,7 +24,7 @@ export function SiteHeader({ site }: { site: Site }) {
         </div>
       </div>
     </aside>
-    <header className="sticky top-0 z-30 px-3 pt-2 pb-2 sm:px-5">
+    <header data-component="SiteHeader" className="sticky top-0 z-30 px-3 pt-2 pb-2 sm:px-5">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-control focus:bg-surface focus:px-4 focus:py-2">
         Skip to content
       </a>
