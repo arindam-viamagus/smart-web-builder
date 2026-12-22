@@ -7,37 +7,20 @@ import { INDIA_HEIGHT, INDIA_STATES, INDIA_WIDTH, projectIndia } from "@/lib/map
 import { ButtonLink } from "./ButtonLink";
 import { Section, SectionHeading } from "./Container";
 
-const PIN_LENGTH = 58; // from the place to the middle of the pin's head, in map units
-const PIN_HEAD = 23;
-const NEAR = 60; // pins closer than this lean apart, so each one can be pointed at
+const PIN_LENGTH = 44; // from the place to the middle of the pin's head, in map units
+const PIN_HEAD = 17;
+const PIN_GROW = 1.2; // how much the open pin grows
+const PIN_BOX = { width: 2 * PIN_HEAD + 4, height: PIN_LENGTH + PIN_HEAD + 4 }; // the pin and its outline; the tip is 2 above the bottom
 
-type Pin = Branch & { id: string; place: string; x: number; y: number; lean: number; headX: number; headY: number };
+type Pin = Branch & { id: string; place: string; x: number; y: number };
 
 const pinId = (state: string, place: string) => `${state}/${place}`;
 
-/** Puts each branch on the map. Neighbours lean away from each other like a fan. */
-function placePins(branches: Branch[]): Pin[] {
-  const spots = branches.map((b) => ({ ...b, id: pinId(b.state, branchPlace(b)), place: branchPlace(b), ...projectIndia(b.lat, b.lng) }));
-  const groups: (typeof spots)[] = [];
-  for (const spot of spots) {
-    const near = groups.filter((g) => g.some((s) => Math.hypot(s.x - spot.x, s.y - spot.y) < NEAR));
-    const rest = groups.filter((g) => !near.includes(g));
-    groups.splice(0, groups.length, ...rest, [...near.flat(), spot]);
-  }
-  return groups
-    .flatMap((group) => {
-      const spread = Math.min(38 * (group.length - 1), 80);
-      return [...group]
-        .sort((a, b) => a.x - b.x)
-        .map((s, i) => {
-          const lean = group.length === 1 ? 0 : -spread + (2 * spread * i) / (group.length - 1);
-          const rad = (lean * Math.PI) / 180;
-          const round = (v: number) => Math.round(v * 10) / 10;
-          return { ...s, lean, headX: round(s.x + PIN_LENGTH * Math.sin(rad)), headY: round(s.y - PIN_LENGTH * Math.cos(rad)) };
-        });
-    })
+/** Puts each branch on the map. Pins may overlap: the ones further south are in front. */
+const placePins = (branches: Branch[]): Pin[] =>
+  branches
+    .map((b) => ({ ...b, id: pinId(b.state, branchPlace(b)), place: branchPlace(b), ...projectIndia(b.lat, b.lng) }))
     .sort((a, b) => a.y - b.y);
-}
 
 const percent = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
 const isMouse = (e: PointerEvent) => e.pointerType !== "touch";
@@ -185,25 +168,36 @@ export function BranchMap({ heading, body, action, states, branches }: Omit<Bran
               ))}
               <g className="pointer-events-none">
                 {pins.map((p, i) => (
-                  <circle key={p.id} cx={p.x} cy={p.y} r="22" className="pin-ring fill-none stroke-highlight" strokeWidth="5" style={{ animationDelay: `${i * 260}ms` }} />
-                ))}
-                {/* The open pin is drawn last, on top of its neighbours. */}
-                {[...pins].sort((a, b) => Number(a.id === open?.id) - Number(b.id === open?.id)).map((p) => (
-                  <g
-                    key={p.id}
-                    transform={`translate(${p.x} ${p.y}) rotate(${p.lean})`}
-                    className={`transition-opacity duration-200 ${lit && lit !== p.state ? "opacity-45" : ""}`}
-                  >
-                    <path
-                      d={`M0 0C-6-20-${PIN_HEAD}-34-${PIN_HEAD}-${PIN_LENGTH}a${PIN_HEAD} ${PIN_HEAD} 0 0 1 ${2 * PIN_HEAD} 0C${PIN_HEAD}-34 6-20 0 0z`}
-                      className={`stroke-highlight-fg transition-[fill] duration-200 ${p.id === open?.id ? "fill-fg-inverse" : "fill-highlight"}`}
-                      strokeWidth="4"
-                    />
-                    <circle cy={-PIN_LENGTH} r="8" className="fill-highlight-fg" />
-                  </g>
+                  <circle key={p.id} cx={p.x} cy={p.y} r="17" className="pin-ring fill-none stroke-highlight" strokeWidth="5" style={{ animationDelay: `${i * 260}ms` }} />
                 ))}
               </g>
             </svg>
+
+            {/* Each pin is its own picture, so the open one can grow and come to the front smoothly. */}
+            <div aria-hidden className="pointer-events-none absolute inset-0 isolate">
+              {pins.map((p) => (
+                <svg
+                  key={p.id}
+                  data-pin={p.id}
+                  viewBox={`${-PIN_BOX.width / 2} ${2 - PIN_BOX.height} ${PIN_BOX.width} ${PIN_BOX.height}`}
+                  className={`absolute origin-bottom motion-safe:transition-[scale,opacity] motion-safe:duration-200 ${p.id === open?.id ? "z-10" : ""} ${lit && lit !== p.state ? "opacity-45" : ""}`}
+                  style={{
+                    left: percent(p.x - PIN_BOX.width / 2, INDIA_WIDTH),
+                    top: percent(p.y + 2 - PIN_BOX.height, INDIA_HEIGHT),
+                    width: percent(PIN_BOX.width, INDIA_WIDTH),
+                    scale: p.id === open?.id ? PIN_GROW : 1,
+                  }}
+                >
+                  <path
+                    d={`M0 0C-5-15-${PIN_HEAD}-26-${PIN_HEAD}-${PIN_LENGTH}a${PIN_HEAD} ${PIN_HEAD} 0 0 1 ${2 * PIN_HEAD} 0C${PIN_HEAD}-26 5-15 0 0z`}
+                    className={`stroke-highlight-fg transition-[fill] duration-200 ${p.id === open?.id ? "fill-fg-inverse" : "fill-highlight"}`}
+                    strokeWidth="3"
+                    strokeLinejoin="round"
+                  />
+                  <circle cy={-PIN_LENGTH} r="6" className="fill-highlight-fg" />
+                </svg>
+              ))}
+            </div>
 
             {pins.map((p) => {
               const below = p.y < INDIA_HEIGHT / 2;
@@ -214,8 +208,8 @@ export function BranchMap({ heading, body, action, states, branches }: Omit<Bran
                     aria-label={`${p.place}, ${p.state}: show the address`}
                     {...triggers(p.id)}
                     onClick={() => toggle(p.id)}
-                    className="absolute aspect-square w-[8%] min-w-6 -translate-x-1/2 -translate-y-1/2 rounded-full"
-                    style={{ left: percent(p.headX, INDIA_WIDTH), top: percent(p.headY, INDIA_HEIGHT) }}
+                    className="absolute aspect-square w-[5%] min-w-6 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                    style={{ left: percent(p.x, INDIA_WIDTH), top: percent(p.y - PIN_LENGTH, INDIA_HEIGHT) }}
                   />
                   {p.id === open?.id && (
                     <div
@@ -229,7 +223,7 @@ export function BranchMap({ heading, body, action, states, branches }: Omit<Bran
                       className="map-card absolute z-10 scroll-my-4 w-72 max-w-full -translate-x-1/2 rounded-card bg-surface p-5 text-fg shadow-raised"
                       style={{
                         left: `clamp(min(9rem, 50%), ${percent(p.x, INDIA_WIDTH)}, max(100% - 9rem, 50%))`,
-                        ...(below ? { top: percent(p.y + 52, INDIA_HEIGHT) } : { bottom: percent(INDIA_HEIGHT - p.headY + PIN_HEAD + 10, INDIA_HEIGHT) }),
+                        ...(below ? { top: percent(p.y + 52, INDIA_HEIGHT) } : { bottom: percent(INDIA_HEIGHT - p.y + PIN_GROW * PIN_BOX.height + 8, INDIA_HEIGHT) }),
                       }}
                     >
                       <p className="text-xs font-semibold uppercase tracking-wide text-accent">{p.state}</p>
