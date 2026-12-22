@@ -13,7 +13,7 @@ The site itself (in `app/`) is untouched; this repo adds the editing system arou
 | Examples | `lib/blocks/examples.ts` | One source for stories and for schema tests |
 | Rules for Claude | `CLAUDE.md` | Brand voice for a lender, what may change, how to work |
 | Skills | `.claude/skills/` | `edit-content`, `add-page`, `add-blog-post`, `reorder-blocks`, `change-design`, `seo`, `publish`, `rollback` |
-| Hooks | `.claude/settings.json`, `.claude/hooks/` | Block pushes to `main` and force-pushes; re-check content after each edit. `guard-paths.mjs` still limits edits to `content/` and `public/` unless `.sahaya-dev` exists |
+| Hooks | `.claude/settings.json`, `.claude/hooks/` | Block pushes to `main` and force-pushes; re-check content after each edit. edits outside `content/` and `public/` are allowed with a warning (silenced by `.sahaya-dev`) |
 | Checks | `scripts/check-blocks.mts` | Content must match the catalogue; every block has a component, story and examples; every page passes the search rules in `lib/seo/check.ts` |
 | CI | `.github/workflows/ci.yml` | Lint, types, block check, build, Storybook build |
 | Release | `scripts/release.mts`, `.github/workflows/release.yml` | Publish = version tag checked and merged to `main`; rollback restores the whole site; draft kept in step |
@@ -92,7 +92,7 @@ Pro before launch.
 
 ```bash
 npm install
-touch .sahaya-dev     # lifts the site-owner hooks on your machine (git-ignored)
+touch .sahaya-dev     # turns off the site-owner blocks and warnings on your machine (git-ignored)
 npm run dev           # the site
 npm run storybook     # the block catalogue
 npm run check         # lint, types, block check
