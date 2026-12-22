@@ -1,45 +1,81 @@
 # Set up website editing with Claude
 
 > **For Claude:** the person who sent you this link wants to edit their company
-> website by chatting with you. They are not a developer. Walk them through the
-> steps below one at a time, in plain words. Do the parts you can do yourself;
-> for steps that need their click (signing in, approving access), say exactly
-> where to click and wait for them. Never ask them to install anything, open a
-> terminal or read code.
+> website by chatting with you. They are not a developer. **You do the setup, not
+> them.** Start straight away with "Setup" below and work through it without asking
+> them to choose an option or explaining technical steps. Involve them only for the
+> clicks listed in "What the person may need to do", one at a time, in plain words.
+> Never ask them to install anything, open a terminal or read code.
 
 ## What they get
 
-- **Draft preview:** https://smart-web-builder-draft.vercel.app. Every edit shows here within seconds. Private.
+- **Draft preview:** https://smart-web-builder-draft.vercel.app. Every edit shows here
+  after a short rebuild. Private: it opens with the draft password.
 - **Live site:** https://smart-web-builder.vercel.app. Changes only when they say "publish".
-- **Block catalogue:** `<STORYBOOK_URL>` (not deployed yet). Every kind of section their pages can contain.
 
-## Choose how to connect
+## What the person may need to do
 
-There are two ways in. Ask which one they want, in plain words:
+Claude can't do these for them. Most people see only one or two, and usually only once.
 
-- **Option A · In the cloud** (Steps 1 and 2). Nothing runs on their computer, but
-  Claude needs the **GitHub connection** in Claude's settings.
-- **Option B · On this computer** (Steps 1B and 2B). Uses the Claude desktop app and
-  a secure SSH key on their own computer. Use this when the GitHub connection in
-  Claude isn't available or fails with "no working GitHub connection".
+| When | What they do |
+|---|---|
+| Claude shows an approval card | Read it and click **Allow** if they agree |
+| GitHub isn't connected to Claude | Open https://claude.ai/connect-github and approve access to `arindam-viamagus/smart-web-builder` |
+| Their GitHub account has no access to the website | Accept the invitation email from GitHub, or ask the web team for one |
+| The draft preview asks for a password | Type the draft password in the preview. The web team has it. Never in the chat |
 
-## Step 1 · Connect GitHub (one time, Option A)
+## Setup (Claude does all of this)
 
-1. In Claude, open **Code** (claude.ai/code, or the Code tab in the Claude app).
-2. If asked, click **Connect GitHub** and approve access to the repository
-   `arindam-viamagus/smart-web-builder` only. Their web team may have invited them to it already.
+Use this in a cloud session. In a **Local** session in the Claude desktop app, go to
+"Backup: set up on their computer" instead.
 
-## Step 2 · Start an editing session (Option A)
+1. **Say what is happening**, in one line: "I'm setting up your website for editing.
+   I'll tell you if I need a click from you."
+2. **Get the website files.** If the repository is already in the session, use it.
+   Otherwise attach `arindam-viamagus/smart-web-builder` with permission to push
+   (the `add_repo` tool with `access: "push"`), clone it as the tool says, and register
+   it (`register_repo_root`) so the editing rules and skills load.
+   If access is refused, give them the matching click from the table above and wait.
+3. **Switch to the draft.** In the website folder:
 
-1. In Code, choose **Cloud** as the environment and select the repository
-   `arindam-viamagus/smart-web-builder`.
-2. Start the session. The editing rules, skills and safety checks come with the
-   repository; nothing else to install.
-3. First message in that session (Claude does this): switch to the `draft` branch
-   with `git fetch origin draft && git checkout draft`, then opens the draft preview
-   (https://smart-web-builder-draft.vercel.app) in its built-in browser.
+   ```
+   git remote set-branches --add origin draft
+   git fetch --tags origin main draft
+   git checkout draft
+   ```
 
-## Step 1B · Connect GitHub with an SSH key (one time, Option B)
+   If `git rev-parse --is-shallow-repository` says `true`, also run
+   `git fetch --unshallow --tags origin`, so versions and comparisons work.
+4. **Install and check.** Run `npm ci` if `node_modules` is missing, then
+   `npm run check:blocks`. Run `git push --dry-run origin draft` to confirm that
+   edits can be saved. It changes nothing.
+5. **Check both websites answer.** Request the draft preview and the live site.
+   A 401 from the draft preview is normal: it is the password page. If the session's
+   network blocks either address, tell them in one sentence that Claude needs to
+   reach their website to confirm updates, then request only the blocked addresses,
+   together, so they see one card (`update_environment`). The card explains itself;
+   they only choose whether to allow it. If they decline, carry on: editing still works.
+6. **Open the draft preview** in Claude's built-in browser if this session has one.
+   If not, give them the link to open in their own browser.
+7. **Say it is ready**, in a few plain lines: what works, the draft preview link, that
+   nothing on the live site has changed, and the first edit to try. Leave out branches,
+   commands and settings. Say plainly if a step didn't work.
+
+### If something goes wrong
+
+- **GitHub can't be connected in Claude:** use the backup below.
+- **The Website panel or `/website` is missing:** it is optional. It is only offered when
+  a session starts with this repository already selected, and may not appear in cloud
+  sessions. Everything it does also works by typing, for example "What changed?" or "Publish".
+- **Next time:** they can start a session in Code with `arindam-viamagus/smart-web-builder`
+  selected, or paste the setup message again. Claude repeats the setup either way.
+
+## Backup: set up on their computer
+
+Use this only when the GitHub connection in Claude isn't available or fails with
+"no working GitHub connection".
+
+### B1 · Connect GitHub with an SSH key (one time)
 
 The person only opens the Claude desktop app and clicks in their browser. Claude
 runs every command below itself, in a **Local** Code session, and never asks the
@@ -73,7 +109,7 @@ person to type in a terminal. Tell them each command is safe before it runs.
 Never ask for or handle their GitHub password, and never print or copy the private
 key (`~/.ssh/id_ed25519`, without `.pub`).
 
-## Step 2B · Start an editing session (Option B)
+### B2 · Start an editing session
 
 1. **Get the website files (one time).** Claude runs
    `git clone git@github.com:arindam-viamagus/smart-web-builder.git ~/smart-web-builder`.
@@ -85,20 +121,20 @@ key (`~/.ssh/id_ed25519`, without `.pub`).
    with `git fetch origin draft && git checkout draft`, then `npm install` if
    `node_modules` is missing (needed for `npm run check:blocks`).
 4. Claude opens the draft preview (https://smart-web-builder-draft.vercel.app) in
-   its built-in browser so the person sees it next to the chat. If Vercel asks them
-   to sign in, they sign in there.
+   its built-in browser so the person sees it next to the chat. If it asks for the
+   draft password, they type it there themselves.
 5. Every later session: open a Local session in the same folder. Claude runs
    `git pull` on `draft` first and opens the draft preview again. Pushes go over SSH, so the GitHub connection in
    Claude is never needed.
 
-## Step 3 · First edit tour (about 3 minutes)
+## First edit tour (about 3 minutes)
 
 Suggest they try, in order:
 
 1. "Show me the pages on my site." (Claude lists `content/pages/`.)
-2. The draft preview is already open in Claude's built-in browser.
+2. Open the draft preview, if it isn't open already.
 3. "Change the home page heading to …". Claude says the update is in progress, waits
-   for the draft build, then reloads the draft preview to show it.
+   for the draft build, then reloads the draft preview, or asks them to refresh it.
 4. On the draft preview, hold **Option** (Mac) or **Alt** (Windows) and click a section.
    A reference like `[Faq #4 · home]` is copied; paste it into Claude with a request.
 5. "What would go live if I publish?" then "Publish with the note 'First edit'".
@@ -114,8 +150,9 @@ Suggest they try, in order:
 
 ---
 
-*For the web team:* replace the remaining `<…>` placeholder before sharing. The repository must
-be public (or this file hosted elsewhere) for the raw link to open. Share it as:
+*For the web team:* the block catalogue (Storybook) is not deployed yet; add its link under
+"What they get" when it is. Give each person the draft password separately. The repository
+must be public (or this file hosted elsewhere) for the raw link to open. Share it as:
 
 ```
 Set up my company website for editing using the instructions at
