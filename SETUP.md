@@ -138,6 +138,8 @@ Suggest they try, in order:
 4. On the draft preview, hold **Option** (Mac) or **Alt** (Windows) and move the pointer:
    the text, picture or button under it lights up in pink. Click it to copy its details
    (they start like `[Faq #4 · home]`); paste them into Claude with a request.
+   Or click **Start a new Claude session** in the bar at the bottom: Claude opens in a new
+   tab with the details filled in. Type the request at the top and send it.
 5. "What would go live if I publish?" then "Publish with the note 'First edit'".
 6. "Show me the versions" and, to practise, "Roll back to the previous version".
 

@@ -25,9 +25,32 @@ export type Description = {
   snippet: string;
   /** One line, e.g. [Faq #4 · home] <h3> "How do I prepay?" */
   short: string;
-  /** Everything Claude needs, over several lines. */
+  /** Everything Claude needs, over several lines, as a Markdown code block. */
   full: string;
 };
+
+/** Fenced with more backticks than the text contains, so nothing in it can end the block early. */
+function codeBlock(text: string): string {
+  const longest = Math.max(0, ...(text.match(/`+/g) ?? []).map((run) => run.length));
+  const fence = "`".repeat(Math.max(3, longest + 1));
+  return `${fence}text\n${text}\n${fence}`;
+}
+
+const REPOSITORY = "arindam-viamagus/smart-web-builder";
+
+/**
+ * Opens a new Claude cloud session with the selection filled in; the person adds
+ * their request and sends it. Parameters: https://code.claude.com/docs/en/web-quickstart
+ * ("Pre-fill sessions"). It can't choose a branch, so the prompt asks for the draft.
+ */
+export function newSessionUrl({ full }: Description): string {
+  const prompt = [
+    "My request: ",
+    `It is about this part of the draft preview:\n\n${full}`,
+    "Before editing, switch to the latest `draft` branch and read CLAUDE.md there.",
+  ].join("\n\n");
+  return `https://claude.ai/code?prompt=${encodeURIComponent(prompt)}&repositories=${encodeURIComponent(REPOSITORY)}`;
+}
 
 const clean = (s: string) => s.replace(/\s+/g, " ").trim();
 const clip = (s: string, max: number) => (s.length > max ? `${s.slice(0, max).trimEnd()}…` : s);
@@ -150,5 +173,5 @@ export function describe(target: Target): Description {
   if (href) lines.push(`Link: ${href}`);
   lines.push(`XPath: ${xpathOf(target)}`);
 
-  return { components: components.map((c) => c.name), tag, snippet, short, full: lines.join("\n") };
+  return { components: components.map((c) => c.name), tag, snippet, short, full: codeBlock(lines.join("\n")) };
 }

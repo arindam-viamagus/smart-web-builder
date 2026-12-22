@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Description } from "./describe";
+import { newSessionUrl, type Description } from "./describe";
 import { Inspector } from "./Inspector";
 
 // Copies text to the clipboard. Tries the older copy command first, because some
@@ -35,12 +35,13 @@ async function copyText(text: string): Promise<boolean> {
 // Shown only on the draft preview deployment.
 // 1. Polls the draft branch's latest commit and refreshes the page when it changes.
 // 2. Hold Option/Alt to highlight any text, picture or part of a page (Inspector);
-//    click it to copy a description to paste into Claude.
+//    click it to copy a description to paste into Claude, or to open a new
+//    Claude session that already has it.
 export function DraftLayer() {
   const router = useRouter();
   const lastSha = useRef<string | null>(null);
   const [status, setStatus] = useState<string>("Watching the draft for changes");
-  const [copied, setCopied] = useState<{ short: string; full: string; ok: boolean } | null>(null);
+  const [copied, setCopied] = useState<{ info: Description; ok: boolean } | null>(null);
 
   useEffect(() => {
     let stopped = false;
@@ -66,9 +67,10 @@ export function DraftLayer() {
     };
   }, [router]);
 
-  const onPick = useCallback(async ({ short, full }: Description) => {
-    const ok = await copyText(full);
-    setCopied({ short, full, ok });
+  const onPick = useCallback(async (info: Description) => {
+    // The blank line keeps whatever is typed after pasting outside the code block.
+    const ok = await copyText(`${info.full}\n\n`);
+    setCopied({ info, ok });
     return ok;
   }, []);
 
@@ -80,18 +82,34 @@ export function DraftLayer() {
         <span>
           <strong>Draft preview</strong> · {status}
         </span>
-        <span>
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
           {copied ? (
-            copied.ok ? (
-              <>
-                Copied <code className="rounded bg-white/15 px-1">{copied.short}</code>; paste it into Claude
-              </>
-            ) : (
-              <>
-                Couldn&apos;t copy. Select this and paste it into Claude:{" "}
-                <code className="block select-all whitespace-pre-wrap rounded bg-white/15 px-1">{copied.full}</code>
-              </>
-            )
+            <>
+              {copied.ok ? (
+                <span>
+                  Copied <code className="rounded bg-white/15 px-1">{copied.info.short}</code>; paste it into Claude, or
+                </span>
+              ) : (
+                <span>
+                  Couldn&apos;t copy. Select this and paste it into Claude:{" "}
+                  <code className="block select-all whitespace-pre-wrap rounded bg-white/15 px-1">{copied.info.full}</code>
+                </span>
+              )}
+              <a
+                href={newSessionUrl(copied.info)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  if (!e.altKey) return;
+                  // Option/Alt may still be held from picking; browsers would download the link.
+                  e.preventDefault();
+                  window.open(e.currentTarget.href, "_blank", "noopener,noreferrer");
+                }}
+                className="rounded bg-white px-3 py-1.5 font-semibold text-surface-inverse-strong hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Start a new Claude session<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </>
           ) : (
             "Hold Option/Alt and point at anything, then click to copy its details for Claude"
           )}

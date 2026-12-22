@@ -17,7 +17,7 @@ The site itself (in `app/`) is untouched; this repo adds the editing system arou
 | Checks | `scripts/check-blocks.mts` | Content must match the catalogue; every block has a component, story and examples; every page passes the search rules in `lib/seo/check.ts` |
 | CI | `.github/workflows/ci.yml` | Lint, types, block check, build, Storybook build |
 | Release | `scripts/release.mts`, `.github/workflows/release.yml` | Publish = version tag checked and merged to `main`; rollback restores the whole site; draft kept in step |
-| Draft preview | `lib/content/`, `app/api/draft-version/`, `components/draft/` | Reads `content/` live from the `draft` branch, polls for new commits, Option-click copies a block reference |
+| Draft preview | `lib/content/`, `app/api/draft-version/`, `components/draft/` | Reads `content/` live from the `draft` branch, polls for new commits, Option-click copies a reference or starts a new Claude cloud session with it |
 | Install by URL | `SETUP.md` | What the site owner pastes into Claude |
 
 ## Branches and deployments
