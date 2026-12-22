@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { newSessionUrl, type Description } from "./describe";
+import { desktopSessionUrl, newSessionUrl, type Description } from "./describe";
 import { Inspector } from "./Inspector";
 
 // Copies text to the clipboard. Tries the older copy command first, because some
@@ -108,6 +108,18 @@ export function DraftLayer() {
                 className="rounded bg-white px-3 py-1.5 font-semibold text-surface-inverse-strong hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Start a new Claude session<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <a
+                href={desktopSessionUrl(copied.info)}
+                title="In the app, choose Cloud and this website's repository if they aren't selected"
+                onClick={(e) => {
+                  if (!e.altKey) return;
+                  e.preventDefault();
+                  window.location.href = e.currentTarget.href;
+                }}
+                className="rounded py-1.5 underline underline-offset-2 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Open in desktop app
               </a>
             </>
           ) : (

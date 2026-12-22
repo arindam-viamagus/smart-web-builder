@@ -38,15 +38,22 @@ function codeBlock(text: string): string {
 
 const REPOSITORY = "arindam-viamagus/smart-web-builder";
 
+const newSessionPrompt = ({ full }: Description) =>
+  encodeURIComponent(`My request: \n\nIt is about this part of the draft preview:\n\n${full}`);
+
 /**
  * Opens a new Claude cloud session with the selection filled in; the person adds
  * their request and sends it. Parameters: https://code.claude.com/docs/en/web-quickstart
  * ("Pre-fill sessions"). It can't choose a branch; CLAUDE.md tells Claude to switch to the draft.
  */
-export function newSessionUrl({ full }: Description): string {
-  const prompt = `My request: \n\nIt is about this part of the draft preview:\n\n${full}`;
-  return `https://claude.ai/code?prompt=${encodeURIComponent(prompt)}&repositories=${encodeURIComponent(REPOSITORY)}`;
-}
+export const newSessionUrl = (info: Description) =>
+  `https://claude.ai/code?prompt=${newSessionPrompt(info)}&repositories=${encodeURIComponent(REPOSITORY)}`;
+
+/**
+ * The same in the Claude desktop app. Its links can't select a repository or a cloud
+ * session, so the person picks those: https://support.claude.com/en/articles/14729294
+ */
+export const desktopSessionUrl = (info: Description) => `claude://code/new?q=${newSessionPrompt(info)}`;
 
 const clean = (s: string) => s.replace(/\s+/g, " ").trim();
 const clip = (s: string, max: number) => (s.length > max ? `${s.slice(0, max).trimEnd()}…` : s);

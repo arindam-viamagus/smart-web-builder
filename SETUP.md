@@ -140,6 +140,8 @@ Suggest they try, in order:
    (they start like `[Faq #4 · home]`); paste them into Claude with a request.
    Or click **Start a new Claude session** in the bar at the bottom: Claude opens in a new
    tab with the details filled in. Type the request at the top and send it.
+   **Open in desktop app** does the same in the Claude desktop app, if they have it. There
+   they choose **Cloud** and this repository themselves if those aren't already selected.
 5. "What would go live if I publish?" then "Publish with the note 'First edit'".
 6. "Show me the versions" and, to practise, "Roll back to the previous version".
 
