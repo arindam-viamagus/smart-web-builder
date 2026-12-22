@@ -15,11 +15,13 @@ function toParts(paragraphs: string[]) {
 }
 
 export function RichText({ heading, paragraphs }: Omit<RichTextBlock, "type">) {
+  // A short opening paragraph on its own reads as a lead-in, so it is set larger.
+  const lead = !heading && paragraphs.length === 1;
   return (
     <Section>
-      <div className="max-w-reading">
+      <div className={`${lead ? "max-w-4xl" : "max-w-reading"}`}>
         {heading && <SectionHeading>{heading}</SectionHeading>}
-        <div className={`prose-content ${heading ? "mt-6" : ""}`}>
+        <div className={`prose-content ${heading ? "mt-6" : ""} ${lead ? "text-xl sm:text-2xl sm:leading-relaxed" : ""}`}>
           {toParts(paragraphs).map((part, i) =>
             part.kind === "p" ? (
               <p key={i}>{part.text}</p>

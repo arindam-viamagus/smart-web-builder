@@ -7,8 +7,8 @@ import { Section, SectionHeading } from "./Container";
 export function PeopleGrid({ heading, people }: Omit<PeopleGridBlock, "type">) {
   return (
     <Section tone="subtle">
-      {heading && <SectionHeading align="center">{heading}</SectionHeading>}
-      <ul className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-4 ${heading ? "mt-10" : ""}`}>
+      {heading && <SectionHeading>{heading}</SectionHeading>}
+      <ul className={`stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-4 ${heading ? "mt-10" : ""}`}>
         {people.map((p) => (
           <li key={p.name}>
             <PersonCard

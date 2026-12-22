@@ -13,3 +13,4 @@ type Story = StoryObj<typeof meta>;
 
 export const Light: Story = { args: examples.Hero.Light };
 export const Brand: Story = { args: examples.Hero.Brand };
+export const WithPhoto: Story = { args: examples.Hero.WithPhoto };

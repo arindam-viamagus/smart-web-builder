@@ -8,9 +8,9 @@ export function ContactDetails({ heading = "Contact us", items }: Omit<ContactDe
   return (
     <Section tone="subtle">
       <SectionHeading>{heading}</SectionHeading>
-      <dl className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <dl className="stagger mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => (
-          <div key={item.label} className="rounded-card border border-line bg-surface p-6 shadow-card">
+          <div key={item.label} className="rounded-card bg-surface p-7 ring-1 ring-line-sand">
             <dt className="text-lg font-semibold text-fg-heading">{item.label}</dt>
             <dd className="mt-3 leading-relaxed text-fg">
               {item.href ? (

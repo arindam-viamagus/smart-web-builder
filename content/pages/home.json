@@ -1,47 +1,117 @@
 {
-  "title": "Sahayya Finserve – Loan Against Property and Home Loans",
-  "description": "Loan against property, home loans, plot purchase + construction loans and self-construction loans for self-employed customers, with customised repayment schedules.",
+  "title": "Loan Against Property & Home Loans | Sahayya Finserve",
+  "description": "Loans against property, home loans and construction loans for the self-employed, with customised repayment schedules. 7 branches in 4 states. Estimate your EMI.",
   "blocks": [
     {
-      "type": "HeroCarousel",
-      "slides": [
+      "type": "Hero",
+      "heading": "Loans against property and home loans for the self-employed",
+      "body": "Tech-driven service with a human touch. We meet you face to face, understand how you earn, and shape a repayment schedule around it. All loans are subject to eligibility.",
+      "primary": {
+        "label": "Talk to us",
+        "href": "/contact"
+      },
+      "secondary": {
+        "label": "Estimate your EMI",
+        "href": "/sahayyas-loan-emi-calculator"
+      },
+      "tone": "brand",
+      "image": {
+        "src": "/images/tailor-at-work.webp",
+        "alt": "A tailor smiling as he works at his sewing machine"
+      },
+      "caption": "4 states, 7 branches"
+    },
+    {
+      "type": "ProductCards",
+      "heading": "Four loans, one starting point: your property",
+      "intro": "Whether you want to raise funds against a home you own, buy one, or build one from the ground up.",
+      "layout": "mosaic",
+      "cards": [
         {
-          "heading": "We Bridge the Gap with Tech-Driven Service and Human Touch",
-          "eyebrow": "Streamlined Onboarding | Cutting-Edge Tech | Unmatched Customer Experience",
-          "action": {
-            "label": "Contact Us",
-            "href": "/contact"
-          },
+          "title": "Loan Against Property",
+          "summary": "A loan against your property, for business or personal needs.",
           "image": {
-            "src": "/images/2-3.webp",
+            "src": "/images/sari-merchant.webp",
             "alt": ""
+          },
+          "link": {
+            "label": "About loan against property",
+            "href": "/loan-against-property"
           }
         },
         {
-          "heading": "Empowering Dreams with Personalized Lending",
-          "body": "Transform your dream home into a reality with tailored home loan solutions that meet your needs.",
-          "action": {
-            "label": "Contact Us",
-            "href": "/contact"
-          },
-          "image": {
-            "src": "/images/banner2.webp",
-            "alt": ""
+          "title": "Plot Purchase + Construction Loan",
+          "summary": "One loan to buy a residential plot and build your home on it.",
+          "illustration": "plot",
+          "link": {
+            "label": "About plot purchase + construction loans",
+            "href": "/plot-construction"
           }
         },
         {
-          "heading": "Tech-Driven Solutions for Swift Lending",
-          "eyebrow": "Unlocking Speed and Efficiency | Embrace Tech-Driven Solutions for Swift Lending",
-          "action": {
-            "label": "Contact Us",
-            "href": "/contact"
-          },
+          "title": "Self - Construction Loan",
+          "summary": "A loan to build your own house, with flexible repayment.",
+          "illustration": "construction",
+          "link": {
+            "label": "About self-construction loans",
+            "href": "/construction"
+          }
+        },
+        {
+          "title": "Home Loan",
+          "summary": "Loans to buy your home, with balance transfer and top-up options.",
           "image": {
-            "src": "/images/banner3.webp",
+            "src": "/images/family-outdoors.webp",
             "alt": ""
+          },
+          "link": {
+            "label": "About home loans",
+            "href": "/home-loan"
           }
         }
       ]
+    },
+    {
+      "type": "BuildJourney",
+      "heading": "How we build a loan with you",
+      "intro": "A loan goes up like a house: one stage at a time, with each stage resting on the last.",
+      "steps": [
+        {
+          "title": "Tell us what you are planning",
+          "text": "Buying, building, or raising funds against a property. Visit a branch or write to us, and we will talk through which loan suits the purpose."
+        },
+        {
+          "title": "Meet us face to face",
+          "text": "We meet you in person to understand your work, your income and what you can comfortably repay."
+        },
+        {
+          "title": "Share your documents",
+          "text": "An application form, identity and address proof, income documents and property documents. Each loan page lists what it needs."
+        },
+        {
+          "title": "Agree your repayment schedule",
+          "text": "If your loan is approved, repayments follow a schedule set around your cash flow, with flexible due dates."
+        }
+      ]
+    },
+    {
+      "type": "MediaText",
+      "heading": "Why Sahayya?",
+      "markdown": "- One-stop-shop for financial services for the self-employed customer segment for all their needs.\n- Technology-driven lending platform with customized repayment schedules and flexible due dates.\n- Lending primarily against homes.\n- Quick turnaround time, and simple, transparent, and efficient loan process.",
+      "image": {
+        "src": "/images/couple-at-home.webp",
+        "alt": "A couple looking at a tablet together on their sofa"
+      },
+      "imagePosition": "right",
+      "tone": "default"
+    },
+    {
+      "type": "EmiCalculator",
+      "heading": "See what a monthly EMI could look like",
+      "defaultAmount": 500000,
+      "defaultRate": 12,
+      "defaultYears": 10,
+      "disclaimer": "*All figures are indicative and based on the details entered. The interest rate shown is only a starting value for the calculator, not an offer."
     },
     {
       "type": "MediaText",
@@ -51,84 +121,119 @@
         "alt": "A Sahayya Finserve officer meeting a family at their home"
       },
       "imagePosition": "left",
-      "tone": "default",
+      "tone": "subtle",
       "heading": "About Sahayya"
     },
     {
-      "type": "MediaText",
-      "heading": "Why Sahayya?",
-      "markdown": "- One-stop-shop for financial services for the self-employed customer segment for all their needs.\n- Technology-driven lending platform with customized repayment schedules and flexible due dates.\n- Lending primarily against homes.\n- Quick turnaround time, and simple, transparent, and efficient loan process.",
-      "image": {
-        "src": "/images/why-sahayya.webp",
-        "alt": "A self-employed customer at their shop"
+      "type": "BranchMap",
+      "heading": "Our network is spread across 4 states and 7 branches",
+      "body": "Visit us at a branch near you, or get in touch and we will contact you.",
+      "action": {
+        "label": "Find a branch",
+        "href": "/contact"
       },
-      "imagePosition": "right",
-      "tone": "subtle"
-    },
-    {
-      "type": "ProductCards",
-      "heading": "Our Products",
-      "cards": [
+      "image": {
+        "src": "/images/branch-map.webp",
+        "alt": "Map of India showing Sahayya Finserve branches in Andhra Pradesh, Haryana, Karnataka and Telangana"
+      },
+      "pins": [
         {
-          "title": "Loan Against Property",
-          "image": {
-            "src": "/images/LAP-banner-768x456.webp",
-            "alt": ""
-          },
-          "link": {
-            "label": "Read More",
-            "href": "/loan-against-property"
-          },
-          "summary": "A loan against your property, for business or personal needs."
+          "x": 29.8,
+          "y": 24.1
         },
         {
-          "title": "Plot Purchase + Construction Loan",
-          "image": {
-            "src": "/images/Plot-Construction-banner-768x456.webp",
-            "alt": ""
-          },
-          "link": {
-            "label": "Read More",
-            "href": "/plot-construction"
-          },
-          "summary": "One loan to buy a residential plot and build your home on it."
+          "x": 30.9,
+          "y": 26.3
         },
         {
-          "title": "Self - Construction Loan",
-          "image": {
-            "src": "/images/Construction-banner-768x456.webp",
-            "alt": ""
-          },
-          "link": {
-            "label": "Read More",
-            "href": "/construction"
-          },
-          "summary": "A loan to build your own house, with flexible repayment."
+          "x": 38.9,
+          "y": 66
         },
         {
-          "title": "Home Loan",
-          "image": {
-            "src": "/images/homeloan-sec-768x456.webp",
-            "alt": ""
-          },
-          "link": {
-            "label": "Read More",
-            "href": "/home-loan"
-          },
-          "summary": "Loans to buy your home, with balance transfer and top-up options."
+          "x": 36.9,
+          "y": 68.3
+        },
+        {
+          "x": 42.9,
+          "y": 73.1
+        },
+        {
+          "x": 42.8,
+          "y": 76.9
+        },
+        {
+          "x": 35.3,
+          "y": 80.6
+        }
+      ],
+      "states": [
+        {
+          "name": "Karnataka",
+          "places": [
+            "Bangalore"
+          ]
+        },
+        {
+          "name": "Andhra Pradesh",
+          "places": [
+            "Nellore",
+            "Ongole"
+          ]
+        },
+        {
+          "name": "Telangana",
+          "places": [
+            "LB Nagar",
+            "Shadnagar"
+          ]
+        },
+        {
+          "name": "Haryana",
+          "places": [
+            "Hisar",
+            "Bhiwani"
+          ]
         }
       ]
     },
     {
-      "type": "MediaText",
-      "heading": "Our Network is spread across 4 States and 7 Branches",
-      "image": {
-        "src": "/images/MAP-4-states-7-branches.webp",
-        "alt": "Map of India showing Sahayya Finserve branches in Andhra Pradesh, Haryana, Karnataka and Telangana"
-      },
-      "imagePosition": "right",
-      "tone": "brand",
-      "markdown": "Visit us at a branch near you, or get in touch and we will contact you.\n\n[Find a branch](/contact)"
+      "type": "Faq",
+      "heading": "Questions people ask us",
+      "items": [
+        {
+          "q": "Who can apply for a loan from Sahayya Finserve?",
+          "a": "Indian residents aged between 21 and 65, either salaried or self-employed. Our primary focus is self-employed customers. Each loan has its own eligibility criteria, listed on its page: [Loan Against Property](/loan-against-property), [Home Loan](/home-loan), [Plot Purchase + Construction Loan](/plot-construction) and [Self-Construction Loan](/construction)."
+        },
+        {
+          "q": "How much can I borrow?",
+          "a": "Loan amounts range from ₹3 lakhs to ₹1 crore. The amount depends on your eligibility, your income and the property."
+        },
+        {
+          "q": "Which documents will I need?",
+          "a": "- Completed application form\n- Identity and address proof\n- Income documents (salary slips, bank statements, ITR)\n- Property documents, or an approved construction plan and estimated cost for a self-construction loan"
+        },
+        {
+          "q": "Can I move my existing home loan to Sahayya Finserve?",
+          "a": "Yes, you can apply for a balance transfer, and a top-up loan is also available on an existing home loan. Both are subject to eligibility. See [Home Loan](/home-loan)."
+        },
+        {
+          "q": "How do I work out my EMI?",
+          "a": "Use the [EMI calculator](/sahayyas-loan-emi-calculator) for an indicative figure. You can also see the effect of a [prepayment](/sahayyas-loan-prepayment-calculator) or work out the [APR](/sahayyas-loan-apr-calculator)."
+        },
+        {
+          "q": "How do I raise a complaint?",
+          "a": "The [Customer Grievance](/customer-grievance) page explains how to raise a complaint and how to escalate it if it is not resolved."
+        }
+      ]
+    },
+    {
+      "type": "Cta",
+      "heading": "Tell us what you are planning to buy or build",
+      "body": "Write to us or visit your nearest branch.",
+      "action": {
+        "label": "Contact us",
+        "href": "/contact"
+      }
     }
   ]
 }

@@ -43,6 +43,7 @@ function blockToMarkdown(b: Block): string {
     case "ProductCards":
       return [
         b.heading && `## ${b.heading}`,
+        b.intro,
         ...b.cards.map((c) =>
           [`### ${c.title}`, c.summary, ...c.points.map((p) => `- ${p}`), c.link && link(c.link)].filter(Boolean).join("\n"),
         ),
@@ -98,6 +99,12 @@ function blockToMarkdown(b: Block): string {
         b.heading && `## ${b.heading}`,
         b.steps.map((s, i) => [`${i + 1}. **${s.title}**`, ...s.details.map((d) => `   - ${d}`), s.note && `   - ${s.note}`].filter(Boolean).join("\n")).join("\n"),
       ]
+        .filter(Boolean)
+        .join("\n\n");
+    case "BuildJourney":
+      return [`## ${b.heading}`, b.intro, b.steps.map((s, i) => `${i + 1}. **${s.title}:** ${s.text}`).join("\n")].filter(Boolean).join("\n\n");
+    case "BranchMap":
+      return [`## ${b.heading}`, b.body, b.states.map((s) => `- **${s.name}:** ${s.places.join(", ")}`).join("\n"), b.action && link(b.action)]
         .filter(Boolean)
         .join("\n\n");
     case "LinkTabs":

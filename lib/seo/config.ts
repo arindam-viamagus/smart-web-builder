@@ -16,7 +16,7 @@ export const ORG = {
     "Sahayya Finserve Private Limited is a non-banking finance company (NBFC) in India that offers loans against property, home loans, plot purchase + construction loans and self-construction loans, with a primary focus on self-employed customers. It works through a branch-led model with personalised, face-to-face service.",
   email: "contact@sahayyafinserve.com",
   logo: "/images/sahayya-finserve-logo.webp",
-  image: "/images/home-intro.webp",
+  image: "/images/share-card.jpg",
   cin: "U65999KA2020PTC132242",
   gst: "29ABDCS3583MIZO",
   address: {

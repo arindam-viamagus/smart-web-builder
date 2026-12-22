@@ -34,6 +34,10 @@ export const heroSchema = z.object({
   primary: link.optional(),
   secondary: link.optional(),
   tone: z.enum(["light", "brand"]).default("light"),
+  // A photo turns the brand Hero into the home page opener: text beside a
+  // house-shaped photo, over a line drawing of a neighbourhood.
+  image: image.optional(),
+  caption: text(60).optional(), // a short fact shown on the photo
 });
 
 // Home page opener: up to five slides the visitor steps through. No autoplay.
@@ -89,12 +93,17 @@ export const mediaTextSchema = z.object({
 export const productCardsSchema = z.object({
   type: z.literal("ProductCards"),
   heading: text(90).optional(),
+  intro: text(280).optional(),
+  // "mosaic": wide and narrow cards mixed, best with four. "grid": equal columns.
+  layout: z.enum(["grid", "mosaic"]).default("grid"),
   cards: z
     .array(
       z.object({
         title: text(60),
         summary: text(220).optional(),
         image: image.optional(),
+        // A drawing instead of a photo.
+        illustration: z.enum(["property", "plot", "construction", "home"]).optional(),
         points: z.array(text(90)).max(5).default([]),
         link: link.optional(),
       }),
@@ -255,6 +264,27 @@ export const processStepsSchema = z.object({
     .max(10),
 });
 
+// How a loan goes from first talk to repayment, beside a home that is built as
+// the visitor scrolls. Three or four steps.
+export const buildJourneySchema = z.object({
+  type: z.literal("BuildJourney"),
+  heading: text(90),
+  intro: text(280).optional(),
+  steps: z.array(z.object({ title: text(60), text: text(240) })).min(3).max(4),
+});
+
+// The branch network: a map and the branch places by state.
+export const branchMapSchema = z.object({
+  type: z.literal("BranchMap"),
+  heading: text(120),
+  body: text(280).optional(),
+  action: link.optional(),
+  image,
+  // Where the rings go, as percentages of the map's width and height.
+  pins: z.array(z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).max(40).default([]),
+  states: z.array(z.object({ name: text(40), places: z.array(text(60)).min(1).max(20) })).min(1).max(12),
+});
+
 // A row of links between versions of one document (e.g. languages).
 export const linkTabsSchema = z.object({
   type: z.literal("LinkTabs"),
@@ -285,6 +315,8 @@ export const blockSchema = z.discriminatedUnion("type", [
   logoGridSchema,
   peopleGridSchema,
   processStepsSchema,
+  buildJourneySchema,
+  branchMapSchema,
   linkTabsSchema,
 ]);
 
@@ -348,6 +380,8 @@ export type DocumentListBlock = z.infer<typeof documentListSchema>;
 export type LogoGridBlock = z.infer<typeof logoGridSchema>;
 export type PeopleGridBlock = z.infer<typeof peopleGridSchema>;
 export type ProcessStepsBlock = z.infer<typeof processStepsSchema>;
+export type BuildJourneyBlock = z.infer<typeof buildJourneySchema>;
+export type BranchMapBlock = z.infer<typeof branchMapSchema>;
 export type LinkTabsBlock = z.infer<typeof linkTabsSchema>;
 
 export const BLOCK_TYPES = blockSchema.options.map((o) => o.shape.type.value);

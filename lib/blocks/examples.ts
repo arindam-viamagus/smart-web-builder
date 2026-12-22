@@ -24,6 +24,16 @@ export const examples: Examples = {
       primary: { label: "Apply now", href: "/apply" },
       tone: "brand",
     },
+    WithPhoto: {
+      type: "Hero",
+      heading: "Sample opening line for the home page",
+      body: "Sample supporting sentence.",
+      primary: { label: "Talk to us", href: "/contact" },
+      secondary: { label: "Estimate your EMI", href: "/calculator" },
+      tone: "brand",
+      image: { src: "/images/tailor-at-work.webp", alt: "A tailor at a sewing machine" },
+      caption: "Sample fact",
+    },
   },
   HeroCarousel: {
     TwoSlides: {
@@ -144,11 +154,48 @@ export const examples: Examples = {
     Three: {
       type: "ProductCards",
       heading: "Our loans",
+      layout: "grid",
       cards: [
         { title: "Home loan", summary: "Sample summary of the product.", image: { src: "/images/homeloan-sec-768x456.webp", alt: "" }, points: ["Sample point", "Sample point"], link: { label: "Learn more", href: "/home-loans" } },
         { title: "Home improvement loan", summary: "Sample summary of the product.", points: ["Sample point"], link: { label: "Learn more", href: "/home-improvement" } },
         { title: "Loan against property", summary: "Sample summary of the product.", points: [], link: { label: "Learn more", href: "/lap" } },
       ],
+    },
+    Mosaic: {
+      type: "ProductCards",
+      heading: "Our loans",
+      intro: "Sample supporting sentence.",
+      layout: "mosaic",
+      cards: [
+        { title: "Loan against property", summary: "Sample summary.", image: { src: "/images/sari-merchant.webp", alt: "" }, points: [], link: { label: "Learn more", href: "/lap" } },
+        { title: "Plot loan", summary: "Sample summary.", illustration: "plot", points: [], link: { label: "Learn more", href: "/plot" } },
+        { title: "Construction loan", summary: "Sample summary.", illustration: "construction", points: [], link: { label: "Learn more", href: "/construction" } },
+        { title: "Home loan", summary: "Sample summary.", image: { src: "/images/family-outdoors.webp", alt: "" }, points: [], link: { label: "Learn more", href: "/home-loan" } },
+      ],
+    },
+  },
+  BuildJourney: {
+    FourSteps: {
+      type: "BuildJourney",
+      heading: "Sample journey",
+      intro: "Sample supporting sentence.",
+      steps: [
+        { title: "First step", text: "One factual sentence." },
+        { title: "Second step", text: "One factual sentence." },
+        { title: "Third step", text: "One factual sentence." },
+        { title: "Fourth step", text: "One factual sentence." },
+      ],
+    },
+  },
+  BranchMap: {
+    Default: {
+      type: "BranchMap",
+      heading: "Sample branch heading",
+      body: "Sample supporting sentence.",
+      action: { label: "Find a branch", href: "/contact" },
+      image: { src: "/images/branch-map.webp", alt: "Sample map" },
+      pins: [{ x: 35, y: 83 }],
+      states: [{ name: "Karnataka", places: ["Sample place"] }, { name: "Telangana", places: ["Sample place", "Another place"] }],
     },
   },
   RateTable: {

@@ -7,8 +7,8 @@
       "heading": "Powering Your Dreams with Personalized Home Loans",
       "crumb": "Home Loan",
       "image": {
-        "src": "/images/Home-Ln.webp",
-        "alt": ""
+        "src": "/images/family-outdoors.webp",
+        "alt": "Three generations of a family standing together outdoors"
       }
     },
     {
@@ -66,6 +66,39 @@
             "Income documents (salary slips, bank statements, ITR)",
             "Property documents (sale agreement, title deeds, etc.)"
           ]
+        }
+      ]
+    },
+    {
+      "type": "ProductCards",
+      "heading": "Our other loans",
+      "cards": [
+        {
+          "title": "Loan Against Property",
+          "summary": "A loan against your property, for business or personal needs.",
+          "link": {
+            "label": "About loan against property",
+            "href": "/loan-against-property"
+          },
+          "illustration": "property"
+        },
+        {
+          "title": "Plot Purchase + Construction Loan",
+          "summary": "One loan to buy a residential plot and build your home on it.",
+          "illustration": "plot",
+          "link": {
+            "label": "About plot purchase + construction loans",
+            "href": "/plot-construction"
+          }
+        },
+        {
+          "title": "Self - Construction Loan",
+          "summary": "A loan to build your own house, with flexible repayment.",
+          "illustration": "construction",
+          "link": {
+            "label": "About self-construction loans",
+            "href": "/construction"
+          }
         }
       ]
     },

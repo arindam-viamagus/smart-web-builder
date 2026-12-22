@@ -7,8 +7,8 @@
       "heading": "Build Your Dream Home With Custom, Transparent, Reliable Financing Solutions",
       "crumb": "Plot Purchase + Construction Loan",
       "image": {
-        "src": "/images/Plot-Construction-2.webp",
-        "alt": ""
+        "src": "/images/modern-home.webp",
+        "alt": "A modern two-storey house behind a garden wall"
       }
     },
     {
@@ -67,6 +67,39 @@
             "Income documents (salary slips, bank statements, ITR)",
             "Property documents (sale agreement, title deeds, etc.)"
           ]
+        }
+      ]
+    },
+    {
+      "type": "ProductCards",
+      "heading": "Our other loans",
+      "cards": [
+        {
+          "title": "Loan Against Property",
+          "summary": "A loan against your property, for business or personal needs.",
+          "link": {
+            "label": "About loan against property",
+            "href": "/loan-against-property"
+          },
+          "illustration": "property"
+        },
+        {
+          "title": "Self - Construction Loan",
+          "summary": "A loan to build your own house, with flexible repayment.",
+          "illustration": "construction",
+          "link": {
+            "label": "About self-construction loans",
+            "href": "/construction"
+          }
+        },
+        {
+          "title": "Home Loan",
+          "summary": "Loans to buy your home, with balance transfer and top-up options.",
+          "link": {
+            "label": "About home loans",
+            "href": "/home-loan"
+          },
+          "illustration": "home"
         }
       ]
     },

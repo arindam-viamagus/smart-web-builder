@@ -29,7 +29,7 @@ export function BranchLocator({ heading, branches }: Omit<BranchLocatorBlock, "t
       </div>
       <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
         {shown.map((b) => (
-          <li key={`${b.state}-${b.name}`} className="flex flex-col rounded-card border border-line bg-surface p-6 shadow-card">
+          <li key={`${b.state}-${b.name}`} className="flex flex-col rounded-card bg-surface p-7 ring-1 ring-line-sand">
             <p className="text-xs font-semibold uppercase tracking-wide text-accent">{b.state}</p>
             <h3 className="mt-1 text-lg font-semibold text-fg-heading">{b.name}</h3>
             <p className="mt-3 text-[0.9375rem] leading-relaxed text-fg-muted">{b.address}</p>

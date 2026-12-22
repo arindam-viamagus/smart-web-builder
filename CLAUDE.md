@@ -21,7 +21,8 @@ with Claude. You are their careful web editor. These rules apply to every sessio
   them, and Storybook shows them (`npm run storybook`). Current blocks: Hero, HeroCarousel,
   PageHeader, RichText, Prose, MediaText, ProductCards, FeatureList, Checklists, RateTable,
   EmiCalculator, PrepaymentCalculator, AprCalculator, Faq, Cta, ContactDetails, ContactForm,
-  BranchLocator, DocumentList, LogoGrid, PeopleGrid, ProcessSteps, LinkTabs.
+  BranchLocator, DocumentList, LogoGrid, PeopleGrid, ProcessSteps, BuildJourney,
+  BranchMap, LinkTabs.
 - Long text (Prose, MediaText, Faq answers, bios) is Markdown: `**bold**`, `[link](/path)`,
   lists, `## headings` and tables. No HTML tags.
 - Documents (PDFs) live in `public/documents/`, linked as `/documents/<file>`.

@@ -73,7 +73,7 @@ export function RangeField({
         step={step}
         value={clamp(value)}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-3 w-full accent-[var(--color-action)]"
+        className="mt-3 w-full accent-[var(--color-accent)]"
       />
       <div className="mt-1 flex justify-between text-xs text-fg-subtle">
         <span>
@@ -111,18 +111,22 @@ export function CalculatorShell({
   inputs,
   results,
   disclaimer,
+  chart,
 }: {
   heading: string;
   inputs: ReactNode;
   results: ReactNode;
   disclaimer?: string;
+  /** Splits the total into principal and interest in a ring. */
+  chart?: { principal: number; interest: number };
 }) {
   return (
-    <div className="mx-auto max-w-5xl">
-      <h2 className="text-center text-2xl font-semibold text-fg-heading sm:text-3xl">{heading}</h2>
-      <div className="mt-8 grid overflow-hidden rounded-card border border-line bg-surface shadow-card lg:grid-cols-[1.4fr_1fr]">
-        <div className="space-y-7 p-6 sm:p-8">{inputs}</div>
-        <div className="bg-surface-inverse p-6 text-fg-inverse sm:p-8" aria-live="polite">
+    <div className="mx-auto max-w-6xl">
+      <h2 className="text-center text-3xl font-semibold tracking-tight text-fg-heading sm:text-[2.75rem] sm:leading-[1.1]">{heading}</h2>
+      <div className="mt-12 grid overflow-hidden rounded-frame bg-surface ring-1 ring-line-sand lg:grid-cols-[1.4fr_1fr]">
+        <div className="space-y-9 p-6 sm:p-10">{inputs}</div>
+        <div className="bg-surface-inverse-deep p-6 text-fg-inverse sm:p-10" aria-live="polite">
+          {chart && <SplitRing {...chart} />}
           {results}
         </div>
       </div>
@@ -131,11 +135,35 @@ export function CalculatorShell({
   );
 }
 
+function SplitRing({ principal, interest }: { principal: number; interest: number }) {
+  const total = principal + interest;
+  const share = total > 0 ? principal / total : 1;
+  const ring = "fill-none transition-[stroke-dasharray] duration-500";
+  return (
+    <div className="mb-8 flex items-center gap-7">
+      <svg aria-hidden viewBox="0 0 120 120" className="h-32 w-32 shrink-0 -rotate-90">
+        <circle cx="60" cy="60" r="48" className="fill-none stroke-highlight" strokeWidth="17" />
+        <circle cx="60" cy="60" r="48" pathLength={1} className={`${ring} stroke-accent-inverse`} strokeWidth="17" strokeDasharray={`${share} 1`} />
+      </svg>
+      <ul className="space-y-3 text-sm text-fg-inverse-muted">
+        <li className="flex items-center gap-2.5">
+          <span aria-hidden className="h-3 w-3 rounded-sm bg-accent-inverse" />
+          Loan amount, {Math.round(share * 100)}%
+        </li>
+        <li className="flex items-center gap-2.5">
+          <span aria-hidden className="h-3 w-3 rounded-sm bg-highlight" />
+          Interest, {100 - Math.round(share * 100)}%
+        </li>
+      </ul>
+    </div>
+  );
+}
+
 export function Result({ label, value, large = false }: { label: string; value: string; large?: boolean }) {
   return (
     <div className="border-b border-white/15 py-4 first:pt-0 last:border-0 last:pb-0">
       <p className="text-sm text-fg-inverse-muted">{label}</p>
-      <p className={`mt-1 font-semibold tabular-nums ${large ? "text-3xl" : "text-xl"}`}>{value}</p>
+      <p className={`mt-1 font-semibold tabular-nums ${large ? "font-display text-4xl text-highlight" : "text-xl"}`}>{value}</p>
     </div>
   );
 }

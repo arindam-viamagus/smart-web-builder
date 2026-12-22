@@ -1,31 +1,39 @@
 "use client";
 
-import { motion, useInView } from "motion/react";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { distance, duration, ease } from "./tokens";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 
-// Fades a section in once, the first time it scrolls into view.
+// The layout effect only matters in the browser; this keeps server rendering quiet.
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+// Brings a section in once, the first time it scrolls into view. The movement
+// itself is in tokens.css ("Scroll motion"), keyed on the data-reveal mark, so
+// cards can arrive one by one and drawings can draw themselves.
 // Sections already on screen when the page opens are never hidden, and without
 // JavaScript everything is simply visible.
 export function Reveal({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [belowFold, setBelowFold] = useState(false);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
 
-  useLayoutEffect(() => {
-    const top = ref.current?.getBoundingClientRect().top ?? 0;
-    if (top > window.innerHeight) setBelowFold(true);
+  useBrowserLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || el.getBoundingClientRect().top <= window.innerHeight) return;
+    el.dataset.reveal = "hidden";
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.dataset.reveal = "shown";
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    observer.observe(el);
+    // Keyboard and in-page search can reach a section before it scrolls in.
+    const show = () => (el.dataset.reveal = "shown");
+    el.addEventListener("focusin", show);
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("focusin", show);
+    };
   }, []);
 
-  const hidden = belowFold && !inView;
-  return (
-    <motion.div
-      ref={ref}
-      initial={false}
-      animate={hidden ? { opacity: 0, y: distance.reveal } : { opacity: 1, y: 0 }}
-      transition={hidden ? { duration: 0 } : { duration: duration.reveal, ease }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div ref={ref}>{children}</div>;
 }

@@ -20,6 +20,8 @@ export function pagePath(slug: string) {
 /** The first photo on a page, used for sharing previews and structured data. */
 export function pageImage(page: Page): string | undefined {
   for (const b of page.blocks) {
+    // The home page opener is a tall photo; sharing previews use the wide default image.
+    if (b.type === "Hero" && b.image) return undefined;
     if (b.type === "PageHeader" && b.image) return b.image.src;
     if (b.type === "HeroCarousel") return b.slides[0].image.src;
     if (b.type === "MediaText") return b.image.src;
@@ -211,6 +213,17 @@ function webPage(page: Page, url: string, slug: string): Node {
     ...(slug !== "home" && { breadcrumb: { "@id": `${url}#breadcrumb` } }),
     ...(product && { mainEntity: { "@id": `${url}#product` } }),
   };
+}
+
+/** The same document in other languages, from the page's language links. */
+export function languageVersions(page: Page): Record<string, string> | undefined {
+  const tabs = page.blocks.find((b) => b.type === "LinkTabs");
+  if (tabs?.type !== "LinkTabs") return undefined;
+  const codes: Record<string, string> = { English: LANG.en, Hindi: LANG.hi, Kannada: LANG.kn, Tamil: LANG.ta, Telugu: LANG.te, Malayalam: LANG.ml };
+  const versions = tabs.items.filter((i) => codes[i.label]).map((i) => [codes[i.label], i.href]);
+  if (versions.length < 2) return undefined;
+  const english = tabs.items.find((i) => i.label === "English");
+  return Object.fromEntries([...versions, ...(english ? [["x-default", english.href]] : [])]);
 }
 
 /** The full JSON-LD graph for one page. */

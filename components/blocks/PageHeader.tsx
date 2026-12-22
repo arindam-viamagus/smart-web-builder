@@ -1,19 +1,20 @@
 import Link from "next/link";
 import type { PageHeaderBlock } from "@/lib/blocks/schemas";
-import { Picture } from "@/components/ui/Picture";
+import { GableFrame } from "@/components/art/GableFrame";
+import { Skyline } from "@/components/art/Skyline";
 import { Container } from "./Container";
 
-function Breadcrumb({ current, inverse = false }: { current: string; inverse?: boolean }) {
+function Breadcrumb({ current }: { current: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="mt-4 text-sm">
-      <ol className={`flex flex-wrap items-center gap-2 ${inverse ? "text-fg-inverse-muted" : "text-fg-muted"}`}>
+    <nav aria-label="Breadcrumb" className="text-sm">
+      <ol className="flex flex-wrap items-center gap-2 text-fg-inverse-muted">
         <li>
-          <Link href="/" className={`font-medium underline underline-offset-4 hover:no-underline ${inverse ? "text-fg-inverse" : "text-link"}`}>
+          <Link href="/" className="font-medium text-fg-inverse underline underline-offset-4 hover:no-underline">
             Home
           </Link>
         </li>
         <li aria-hidden>/</li>
-        <li aria-current="page" className={inverse ? "text-fg-inverse-muted" : "text-fg"}>
+        <li aria-current="page">
           {current}
         </li>
       </ol>
@@ -21,32 +22,22 @@ function Breadcrumb({ current, inverse = false }: { current: string; inverse?: b
   );
 }
 
-// Every inner page opens with this. With an image it is a photo banner; without,
-// a calm tinted band.
+// Every inner page opens with this: a deep navy band with the neighbourhood
+// drawing. With an image, the photo sits beside the heading in a house shape.
 export function PageHeader({ heading, crumb, image }: Omit<PageHeaderBlock, "type">) {
-  if (image) {
-    // Page banner photos fade to white on their left side, like the home page slides.
-    // The photo fills the banner and the heading sits on that white area.
-    return (
-      <div className="relative overflow-hidden border-b border-line bg-surface">
-        <div className="relative aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
-          <Picture image={image} sizes="100vw" preload className="object-right" />
-          <span aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-surface via-surface/70 to-transparent lg:block lg:w-1/2" />
-        </div>
-        <Container className="relative">
-          <div className="max-w-xl py-8 lg:flex lg:min-h-[26rem] lg:flex-col lg:justify-center lg:py-14">
-            <h1 className="text-4xl font-extrabold tracking-tight text-balance text-fg-heading sm:text-5xl sm:leading-[1.1]">{heading}</h1>
-            <Breadcrumb current={crumb ?? heading} />
-          </div>
-        </Container>
-      </div>
-    );
-  }
   return (
-    <div className="bg-surface-inverse">
-      <Container className="py-14 sm:py-20">
-        <h1 className="max-w-4xl text-4xl font-extrabold tracking-tight text-balance text-fg-inverse sm:text-5xl sm:leading-[1.1]">{heading}</h1>
-        <Breadcrumb current={crumb ?? heading} inverse />
+    <div className="relative overflow-hidden bg-surface-inverse-deep text-fg-inverse">
+      <Skyline now className="pointer-events-none absolute inset-x-0 bottom-0 aspect-[1200/222] min-h-36 w-full text-fg-inverse/15" />
+      <Container className={`relative ${image ? "grid items-center gap-12 pt-10 pb-14 lg:grid-cols-[1.2fr_1fr] lg:gap-20 lg:pt-12 lg:pb-20" : "pt-12 pb-24 sm:pt-16 sm:pb-44"}`}>
+        <div>
+          <Breadcrumb current={crumb ?? heading} />
+          <h1 className={`mt-5 max-w-4xl text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl sm:leading-[1.08] ${image ? "xl:text-6xl xl:leading-[1.05]" : ""}`}>{heading}</h1>
+        </div>
+        {image && (
+          <div className="mx-auto w-full max-w-md lg:max-w-none">
+            <GableFrame image={image} shape="landscape" sizes="(min-width: 1024px) 512px, (min-width: 480px) 448px, 90vw" preload now />
+          </div>
+        )}
       </Container>
     </div>
   );

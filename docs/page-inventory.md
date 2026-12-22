@@ -9,16 +9,16 @@ Addresses are the same as on the old site (without the trailing slash), so exist
 
 | # | Address | Title | Blocks |
 |---|---|---|---|
-| 1 | `/` | Sahayya Finserve | HeroCarousel → MediaText → MediaText → ProductCards → MediaText |
+| 1 | `/` | Sahayya Finserve | Hero → ProductCards → BuildJourney → MediaText → EmiCalculator → MediaText → BranchMap → Faq → Cta |
 
 ## Products
 
 | # | Address | Title | Blocks |
 |---|---|---|---|
-| 2 | `/loan-against-property` | Loan Against Property | PageHeader → RichText → FeatureList → Checklists → Cta |
-| 3 | `/plot-construction` | Plot Purchase + Construction Loan | PageHeader → RichText → FeatureList → Checklists → Cta |
-| 4 | `/construction` | Self - Construction Loan | PageHeader → RichText → FeatureList → Checklists → Cta |
-| 5 | `/home-loan` | Home Loan | PageHeader → RichText → FeatureList → Checklists → Cta |
+| 2 | `/loan-against-property` | Loan Against Property | PageHeader → RichText → FeatureList → Checklists → ProductCards → Cta |
+| 3 | `/plot-construction` | Plot Purchase + Construction Loan | PageHeader → RichText → FeatureList → Checklists → ProductCards → Cta |
+| 4 | `/construction` | Self - Construction Loan | PageHeader → RichText → FeatureList → Checklists → ProductCards → Cta |
+| 5 | `/home-loan` | Home Loan | PageHeader → RichText → FeatureList → Checklists → ProductCards → Cta |
 
 ## Customers
 

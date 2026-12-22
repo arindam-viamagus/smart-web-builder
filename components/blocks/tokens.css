@@ -28,8 +28,21 @@
   --gray-600: #4b5361;
   --gray-900: #1d2430;
 
-  /* Light tints of the brand navy, for soft backgrounds. */
-  --navy-25: #f6f8fb;
+  /* Partners to the navy: a deep teal, a marigold highlight and a warm sand.
+     teal-700 on white is 7.6:1 and on sand 7:1; navy-900 on marigold is 9:1. */
+  --teal-50: #e6f3f0;
+  --teal-300: #86d3c6;
+  --teal-600: #0f766e;
+  --teal-700: #0c5c56;
+  --teal-800: #0a4844;
+  --marigold-100: #fdeecf;
+  --marigold-400: #f3b24b;
+  --marigold-500: #dd9428;
+  --sand-50: #faf7f1;
+  --sand-100: #f2ece1;
+  --sand-200: #e4dbcb;
+  --clay-400: #cf7f5b;
+  --clay-500: #b5643f;
   --gold-500: #b7791f;
   --red-600: #b42318;
 }
@@ -37,7 +50,10 @@
 @theme {
   /* ---------- Colour: surfaces ---------- */
   --color-surface: var(--gray-0);           /* default page background, cards */
-  --color-surface-subtle: var(--navy-25);  /* alternate section band, faint navy tint */
+  --color-surface-subtle: var(--sand-50);  /* alternate section band, warm sand */
+  --color-surface-sand: var(--sand-100);
+  --color-surface-accent: var(--teal-800);  /* closing call-to-action panel */
+  --color-surface-accent-soft: var(--teal-50);
   --color-surface-brand-soft: var(--navy-50); /* tinted panels, highlights */
   --color-surface-inverse: var(--navy-500); /* brand bands, footer bar */
   --color-surface-inverse-strong: var(--navy-700);
@@ -47,13 +63,14 @@
   --color-fg: var(--gray-900);              /* body copy */
   --color-fg-muted: var(--gray-600);        /* secondary copy */
   --color-fg-subtle: var(--gray-500);       /* captions, notes */
-  --color-fg-heading: var(--navy-500);      /* headings */
+  --color-fg-heading: var(--navy-600);      /* headings */
   --color-fg-inverse: var(--gray-0);        /* text on brand surfaces */
   --color-fg-inverse-muted: var(--navy-100);  /* 9:1 on navy */
 
   /* ---------- Colour: lines ---------- */
   --color-line: var(--gray-200);
   --color-line-strong: var(--navy-200);
+  --color-line-sand: var(--sand-200);
 
   /* ---------- Colour: interactive ---------- */
   --color-action: var(--navy-500);          /* primary buttons, links */
@@ -62,11 +79,30 @@
   --color-action-soft: var(--navy-50);      /* secondary button hover */
   --color-link: var(--navy-500);            /* text links */
   --color-link-hover: var(--navy-700);
-  --color-accent: var(--navy-500);          /* bullets, small markers */
+  --color-accent: var(--teal-700);          /* bullets, small markers */
+  --color-accent-inverse: var(--teal-300);  /* the same on navy */
+  --color-highlight: var(--marigold-400);   /* main button on dark bands, map pins */
+  --color-highlight-hover: var(--marigold-100);
+  --color-highlight-fg: var(--navy-900);
   --color-focus: var(--gold-500);           /* keyboard focus ring */
   --color-danger: var(--red-600);           /* form errors */
 
+  /* ---------- Colour: illustrations ---------- */
+  --color-art-line: var(--navy-600);
+  --color-art-wall: var(--gray-0);
+  --color-art-shade: var(--sand-200);
+  --color-art-sun: var(--marigold-400);
+  --color-art-brick: var(--clay-400);
+  --color-art-brick-dark: var(--clay-500);
+  --color-art-leaf: var(--teal-600);
+  --color-art-leaf-light: var(--teal-300);
+  --color-art-roof: var(--navy-500);
+  --color-art-glass: var(--navy-100);
+
   /* ---------- Type ---------- */
+  /* Bricolage Grotesque for headings, with the same Indian-script fallbacks. */
+  --font-display: var(--font-bricolage), var(--font-jakarta), var(--font-noto-deva), var(--font-noto-knda),
+    var(--font-noto-taml), var(--font-noto-telu), var(--font-noto-mlym), ui-sans-serif, system-ui, sans-serif;
   /* Plus Jakarta Sans for Latin. The Noto families cover the Hindi, Kannada, Tamil,
      Telugu and Malayalam pages; browsers only download them when those scripts appear. */
   --font-sans: var(--font-jakarta), var(--font-noto-deva), var(--font-noto-knda), var(--font-noto-taml),
@@ -75,13 +111,13 @@
   /* ---------- Layout ---------- */
   --container-page: 76rem;                  /* max-w-page */
   --container-reading: 52rem;               /* max-w-reading: long text line length */
-  --spacing-section: 5rem;                  /* py-section: vertical rhythm between blocks */
+  --spacing-section: clamp(4rem, 8vw, 7rem);                  /* py-section: vertical rhythm between blocks */
   --spacing-section-sm: 3rem;
   --spacing-header: 4.5rem;                 /* h-header */
 
   /* ---------- Shape ---------- */
   --radius-card: 1.25rem;
-  --radius-control: 0.5rem;
+  --radius-control: 0.75rem;
   --radius-frame: 1.75rem;                  /* large photo frames */
   --shadow-card: 0 1px 2px rgb(28 41 64 / 0.05), 0 8px 24px rgb(28 41 64 / 0.06);
   --shadow-raised: 0 12px 32px rgb(17 26 43 / 0.14);
@@ -111,17 +147,95 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 }
 
 /* Printed pages show every section, even ones not yet scrolled into view. */
 @media print {
-  [data-block] > * {
+  [data-reveal],
+  [data-reveal] .stagger > * {
     opacity: 1 !important;
-    transform: none !important;
+    translate: none !important;
   }
+  .draw .ln {
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* ---------- Scroll motion ----------
+   components/motion/Reveal.tsx marks a section "hidden" while it is still below the
+   screen and "shown" once it scrolls in. Everything below hangs off that one mark.
+   Only opacity, translate and line drawing are animated, so nothing shifts the
+   layout. Without JavaScript nothing is ever marked, so everything is visible. */
+[data-reveal] {
+  transition: opacity 600ms cubic-bezier(0.2, 0, 0, 1), translate 600ms cubic-bezier(0.2, 0, 0, 1);
+}
+[data-reveal="hidden"] {
+  opacity: 0;
+  translate: 0 24px;
+}
+/* Items in a row arrive one after another. */
+.stagger > * {
+  --d: 0ms;
+  transition: opacity 600ms cubic-bezier(0.2, 0, 0, 1) var(--d), translate 700ms cubic-bezier(0.2, 0, 0, 1) var(--d),
+    transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+.stagger > :nth-child(2) { --d: 90ms; }
+.stagger > :nth-child(3) { --d: 180ms; }
+.stagger > :nth-child(4) { --d: 270ms; }
+.stagger > :nth-child(5) { --d: 360ms; }
+.stagger > :nth-child(n + 6) { --d: 450ms; }
+[data-reveal="hidden"] .stagger > * {
+  opacity: 0;
+  translate: 0 28px;
+}
+/* Line drawings: every .ln has pathLength={1}, and draws itself when its section arrives. */
+.draw .ln {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1800ms cubic-bezier(0.4, 0, 0.2, 1) var(--ln-delay, 150ms);
+}
+[data-reveal="hidden"] .draw .ln {
+  stroke-dashoffset: 1;
+}
+/* At the top of a page there is no scroll to wait for, so it draws on arrival. */
+.draw-now .ln {
+  animation: draw-line 2200ms cubic-bezier(0.4, 0, 0.2, 1) var(--ln-delay, 100ms) backwards;
+}
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+/* A soft ring around each branch on the map. Three times, then it rests. */
+.pin-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: pin-ring 2200ms ease-out 3;
+}
+@keyframes pin-ring {
+  from {
+    opacity: 0.8;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+/* Stages of the house in the BuildJourney section. */
+.stage {
+  transition: opacity 500ms cubic-bezier(0.2, 0, 0, 1), translate 700ms cubic-bezier(0.2, 0, 0, 1);
+}
+.stage[data-on="false"] {
+  opacity: 0;
+  translate: 0 14px;
 }
 
 /* A card that lifts very slightly on hover (transform only, so nothing around it moves). */
@@ -135,6 +249,11 @@ body {
 
 /* Every clickable control shows the hand cursor on hover; disabled ones keep the arrow. */
 @layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   summary,
@@ -246,33 +365,31 @@ body {
     color: var(--color-fg-heading);
     font-weight: 600;
   }
-  /* In a picture-and-text section, a bulleted list becomes numbered tiles (01, 02, ...). */
+  /* In a picture-and-text section, a bulleted list becomes ruled rows with a small house marker. */
   .prose-content.media-text > ul {
     list-style: none;
     padding-left: 0;
-    counter-reset: tile;
     display: grid;
-    gap: 0.75rem;
+    gap: 0;
+    border-top: 1px solid var(--color-line);
   }
   .prose-content.media-text > ul > li {
-    counter-increment: tile;
     position: relative;
     margin: 0;
-    padding: 1rem 1.25rem 1rem 4.25rem;
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-card);
-    outline: 1px solid var(--color-line);
+    padding: 1.125rem 0 1.125rem 2.75rem;
+    border-bottom: 1px solid var(--color-line);
     line-height: 1.55;
   }
+  /* The marker is the roof shape from the logo. */
   .prose-content.media-text > ul > li::before {
-    content: counter(tile, decimal-leading-zero);
+    content: "";
     position: absolute;
-    left: 1.25rem;
-    top: 1rem;
-    font-weight: 800;
-    font-size: 1.125rem;
-    color: var(--color-action);
+    left: 0;
+    top: 1.3rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    background: var(--color-accent);
+    clip-path: polygon(50% 0, 100% 42%, 100% 100%, 62% 100%, 62% 64%, 38% 64%, 38% 100%, 0 100%, 0 42%);
   }
   /* Long text on a dark brand band: light text and links. */
   .prose-content.prose-inverse,

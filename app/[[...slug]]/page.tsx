@@ -7,7 +7,7 @@ import { PageSkeleton } from "@/components/site/PageSkeleton";
 import { getPage } from "@/lib/content/current";
 import { getPublishedSlugs, segmentsToSlug, slugToSegments } from "@/lib/content/load";
 import { ORG } from "@/lib/seo/config";
-import { pageImage, pageJsonLd, pageLanguage, pagePath } from "@/lib/seo/jsonld";
+import { languageVersions, pageImage, pageJsonLd, pageLanguage, pagePath } from "@/lib/seo/jsonld";
 
 // Every page of the site comes from content/pages/<slug>.json.
 export async function generateStaticParams() {
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/[[...slug]]">): P
   return {
     title: key === "home" ? { absolute: page.title } : page.title,
     description: page.description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, languages: languageVersions(page) },
     openGraph: {
       type: "website",
       url: path,

@@ -1,11 +1,19 @@
 import Image from "next/image";
+import { Skyline } from "@/components/art/Skyline";
+import { Reveal } from "@/components/motion/Reveal";
 import type { Site } from "@/lib/blocks/schemas";
 import { SmartLink } from "@/components/ui/SmartLink";
 
 export function SiteFooter({ site }: { site: Site }) {
   const { footer } = site;
   return (
-    <footer className="bg-surface-inverse-deep text-fg-inverse">
+    <footer className="overflow-hidden bg-surface-inverse-deep text-fg-inverse">
+      <Reveal>
+        <div className="mx-auto w-full max-w-page px-5 pt-16 sm:px-8 sm:pt-20">
+          <p className="max-w-3xl font-display text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl sm:leading-[1.1]">{site.tagline}</p>
+          <Skyline className="mt-10 block aspect-[1200/222] min-h-28 w-full text-accent-inverse/50" />
+        </div>
+      </Reveal>
       <div className="mx-auto grid w-full max-w-page gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Image src={site.logo.src} alt={site.name} width={220} height={48} className="h-10 w-auto brightness-0 invert" />
@@ -35,7 +43,7 @@ export function SiteFooter({ site }: { site: Site }) {
         </div>
         {footer.columns.map((col) => (
           <div key={col.heading}>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-fg-inverse">{col.heading}</h2>
+            <h2 className="text-lg font-semibold text-fg-inverse">{col.heading}</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {col.links.map((l) => (
                 <li key={l.href}>
