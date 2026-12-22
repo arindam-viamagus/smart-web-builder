@@ -3,6 +3,8 @@
 // Every fact here is copied from content/site.json and content/pages/contact.json.
 // Never add rates, fees or registration numbers that the site owner has not given.
 
+import { DEFAULT_SHARE_IMAGE } from "@/lib/media";
+
 /** The public address of the live site. All canonical links and the sitemap use it. */
 export const SITE_URL = "https://www.sahayyafinserve.com";
 
@@ -16,7 +18,7 @@ export const ORG = {
     "Sahayya Finserve Private Limited is a non-banking finance company (NBFC) in India that offers loans against property, home loans, plot purchase + construction loans and self-construction loans, with a primary focus on self-employed customers. It works through a branch-led model with personalised, face-to-face service.",
   email: "contact@sahayyafinserve.com",
   logo: "/images/sahayya-finserve-logo.webp",
-  image: "/images/share-card.jpg",
+  image: DEFAULT_SHARE_IMAGE,
   cin: "U65999KA2020PTC132242",
   gst: "29ABDCS3583MIZO",
   address: {
@@ -75,6 +77,7 @@ export const SITEMAP_PRIORITY: Record<string, number> = {
   calculator: 0.7,
   "about-us": 0.7,
   "customer-grievance": 0.7,
+  blog: 0.6,
 };
 
 /** AI search and assistant crawlers that are explicitly welcome to read the site. */

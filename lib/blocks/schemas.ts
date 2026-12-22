@@ -14,14 +14,24 @@ const href = z
 // Markdown: paragraphs, **bold**, [links](/path), lists, ## headings and | tables |.
 // Raw HTML is not allowed, so pages can't carry one-off markup.
 const markdown = (max: number) =>
-  text(max).refine((s) => !/<\/?[a-z][\w-]*(\s[^>]*)?>/i.test(s), {
-    message: "Use Markdown, not HTML tags",
-  });
+  text(max)
+    .refine((s) => !/<\/?[a-z][\w-]*(\s[^>]*)?>/i.test(s), { message: "Use Markdown, not HTML tags" })
+    // Pictures go in a block's image field, so they are resized and served as WebP.
+    .refine((s) => !/!\[[^\]]*\]\(/.test(s), { message: "Put pictures in the block's image field, not in the text" });
 
-// Images live in public/images and are referenced as /images/<file>.
+// Images live in public/images and are referenced as /images/<file>. Always WebP:
+// `npm run media:add` converts any other format.
 export const image = z.object({
-  src: z.string().regex(/^\/images\/[A-Za-z0-9._\-/]+$/, { message: "Images must be /images/<file>" }),
+  src: z.string().regex(/^\/images\/[A-Za-z0-9._\-/]+\.webp$/, { message: "Images must be /images/<file>.webp (use npm run media:add)" }),
   alt: z.string().trim().max(200), // empty only for purely decorative images
+});
+
+// Videos live in public/videos. Always WebM, with a WebP poster.
+export const video = z.object({
+  src: z.string().regex(/^\/videos\/[A-Za-z0-9._\-/]+\.webm$/, { message: "Videos must be /videos/<file>.webm (use npm run media:add)" }),
+  poster: image.shape.src,
+  label: text(160), // says what the video shows, for people who can't see it
+  captions: z.string().regex(/^\/videos\/[A-Za-z0-9._\-/]+\.vtt$/).optional(), // needed when someone speaks
 });
 
 export const link = z.object({ label: text(140), href });
@@ -292,6 +302,39 @@ export const linkTabsSchema = z.object({
   items: z.array(link).min(2).max(10),
 });
 
+// One blog post, whole. The page's `published` and `updated` dates are shown with it.
+export const blogPostSchema = z.object({
+  type: z.literal("BlogPost"),
+  heading: text(110),
+  intro: text(320), // answers the reader's question in a sentence or two
+  author: text(80).optional(), // a real person; defaults to the company
+  cover: image.optional(),
+  keyPoints: z.array(text(200)).min(2).max(6),
+  sections: z
+    .array(
+      z
+        .object({
+          heading: text(90),
+          markdown: markdown(12000).refine((s) => !/^##?\s/m.test(s), { message: "Inside a section use ### for smaller headings" }),
+          // One picture or video, shown after the text.
+          image: image.optional(),
+          imageFit: z.enum(["cover", "contain"]).default("cover"), // "contain" for charts and diagrams
+          video: video.optional(),
+          caption: text(200).optional(),
+        })
+        .refine((s) => !(s.image && s.video), { message: "A section has a picture or a video, not both" }),
+    )
+    .min(2)
+    .max(20),
+  sources: z.array(link).max(20).default([]),
+});
+
+// The cards on /blog. Posts are found automatically, newest first.
+export const blogListSchema = z.object({
+  type: z.literal("BlogList"),
+  intro: text(280).optional(),
+});
+
 export const blockSchema = z.discriminatedUnion("type", [
   heroSchema,
   heroCarouselSchema,
@@ -318,6 +361,8 @@ export const blockSchema = z.discriminatedUnion("type", [
   buildJourneySchema,
   branchMapSchema,
   linkTabsSchema,
+  blogPostSchema,
+  blogListSchema,
 ]);
 
 export const pageSchema = z.object({
@@ -326,7 +371,7 @@ export const pageSchema = z.object({
   // What people type into a search engine to find this page, most important first.
   // Not shown to visitors. Required by scripts/check-blocks.mts; see the `seo` skill.
   keywords: z.array(text(60)).min(1).max(8).optional(),
-  // Articles only: the dates shown to search engines (YYYY-MM-DD).
+  // Blog posts only: the dates shown on the post and to search engines (YYYY-MM-DD).
   published: z.iso.date().optional(),
   updated: z.iso.date().optional(),
   blocks: z.array(blockSchema).min(1).max(40),
@@ -363,6 +408,7 @@ export type Page = z.infer<typeof pageSchema>;
 export type Site = z.infer<typeof siteSchema>;
 export type NavItem = z.infer<typeof navItem>;
 export type ImageRef = z.infer<typeof image>;
+export type VideoRef = z.infer<typeof video>;
 export type LinkRef = z.infer<typeof link>;
 export type HeroBlock = z.infer<typeof heroSchema>;
 export type HeroCarouselBlock = z.infer<typeof heroCarouselSchema>;
@@ -389,5 +435,7 @@ export type ProcessStepsBlock = z.infer<typeof processStepsSchema>;
 export type BuildJourneyBlock = z.infer<typeof buildJourneySchema>;
 export type BranchMapBlock = z.infer<typeof branchMapSchema>;
 export type LinkTabsBlock = z.infer<typeof linkTabsSchema>;
+export type BlogPostBlock = z.infer<typeof blogPostSchema>;
+export type BlogListBlock = z.infer<typeof blogListSchema>;
 
 export const BLOCK_TYPES = blockSchema.options.map((o) => o.shape.type.value);

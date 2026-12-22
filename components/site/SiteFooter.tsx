@@ -7,7 +7,7 @@ import { SmartLink } from "@/components/ui/SmartLink";
 export function SiteFooter({ site }: { site: Site }) {
   const { footer } = site;
   return (
-    <footer className="overflow-hidden bg-surface-inverse-deep text-fg-inverse">
+    <footer data-component="SiteFooter" className="overflow-hidden bg-surface-inverse-deep text-fg-inverse">
       <Reveal>
         <div className="mx-auto w-full max-w-page px-5 pt-16 sm:px-8 sm:pt-20">
           <p className="max-w-3xl font-display text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl sm:leading-[1.1]">{site.tagline}</p>

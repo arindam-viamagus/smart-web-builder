@@ -1,0 +1,17 @@
+name: Release request
+
+# `npm run publish:site` and `npm run rollback` commit release-request.json to draft.
+# That commit starts the release. (Claude cloud sessions can push branches but not tags.)
+# Separate from release.yml so the paths filter doesn't apply to its other triggers.
+
+on:
+  push:
+    branches: [draft]
+    paths: [release-request.json]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: ./.github/workflows/release.yml

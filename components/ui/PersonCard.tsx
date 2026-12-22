@@ -24,14 +24,15 @@ export function PersonCard({ name, role, photo, bio }: { name: string; role: str
   );
   const cardClass = "group flex h-full flex-col w-full overflow-hidden rounded-card bg-surface ring-1 ring-line-sand";
 
-  if (!bio) return <div className={cardClass}>{card}</div>;
+  if (!bio) return <div data-component="PersonCard" className={cardClass}>{card}</div>;
 
   return (
     <>
-      <button type="button" onClick={() => ref.current?.showModal()} className={`${cardClass} card-lift`} aria-haspopup="dialog">
+      <button data-component="PersonCard" type="button" onClick={() => ref.current?.showModal()} className={`${cardClass} card-lift`} aria-haspopup="dialog">
         {card}
       </button>
       <dialog
+        data-component="PersonCard"
         ref={ref}
         aria-label={name}
         onClick={(e) => e.target === ref.current && ref.current?.close()}

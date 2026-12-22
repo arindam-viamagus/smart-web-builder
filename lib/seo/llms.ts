@@ -4,6 +4,7 @@ import "server-only";
 import { getPage, getSite } from "@/lib/content/current";
 import { getPublishedSlugs } from "@/lib/content/load";
 import type { Page } from "@/lib/blocks/schemas";
+import { BLOG, isBlogPost } from "@/lib/blog";
 import { absoluteUrl, LOAN_PRODUCTS, ORG } from "./config";
 import { pagePath } from "./jsonld";
 import { pageToMarkdown } from "./text";
@@ -18,6 +19,7 @@ const SECTIONS: { heading: string; match: (slug: string) => boolean }[] = [
   { heading: "Loan products", match: (s) => s in LOAN_PRODUCTS },
   { heading: "Calculators", match: (s) => /calculator/.test(s) },
   { heading: "Customers", match: (s) => /grievance|awareness|mitc-english|fair-practice-code-english|policies/.test(s) },
+  { heading: "Blog", match: (s) => s === BLOG || isBlogPost(s) },
   { heading: "Company", match: (s) => /about-us|our-team|board-of-directors|investors|investor-relations|contact/.test(s) },
 ];
 

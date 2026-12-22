@@ -4,6 +4,8 @@
 // It only restates what the page already shows: no rates, fees or promises.
 import type { Block, Page } from "@/lib/blocks/schemas";
 import { absoluteUrl, LOAN_PRODUCTS, ORG, SITE_URL, UNTRANSLATED_PAGES } from "./config";
+import { BLOG, isBlogPost, postBlock, readingMinutes, wordCount } from "@/lib/blog";
+import { pagePhoto, pageShareImage } from "@/lib/media";
 import { pageCrumb, pageHeading, plainText } from "./text";
 
 type Node = Record<string, unknown>;
@@ -15,18 +17,6 @@ const LANG: Record<string, string> = { en: "en-IN", hi: "hi-IN", kn: "kn-IN", ta
 
 export function pagePath(slug: string) {
   return slug === "home" ? "/" : `/${slug}`;
-}
-
-/** The first photo on a page, used for sharing previews and structured data. */
-export function pageImage(page: Page): string | undefined {
-  for (const b of page.blocks) {
-    // The home page opener is a tall photo; sharing previews use the wide default image.
-    if (b.type === "Hero" && b.image) return undefined;
-    if (b.type === "PageHeader" && b.image) return b.image.src;
-    if (b.type === "HeroCarousel") return b.slides[0].image.src;
-    if (b.type === "MediaText") return b.image.src;
-  }
-  return undefined;
 }
 
 export function pageLanguage(page: Page): string {
@@ -85,13 +75,15 @@ function website(): Node {
 
 function breadcrumbs(page: Page, url: string, slug: string): Node | null {
   if (slug === "home") return null;
+  const trail = [
+    { name: "Home", item: absoluteUrl("/") },
+    ...(isBlogPost(slug) ? [{ name: "Blog", item: absoluteUrl(pagePath(BLOG)) }] : []),
+    { name: pageCrumb(page), item: url },
+  ];
   return {
     "@type": "BreadcrumbList",
     "@id": `${url}#breadcrumb`,
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-      { "@type": "ListItem", position: 2, name: pageCrumb(page), item: url },
-    ],
+    itemListElement: trail.map((t, i) => ({ "@type": "ListItem", position: i + 1, ...t })),
   };
 }
 
@@ -135,7 +127,7 @@ function loanProduct(page: Page, url: string, slug: string): Node | null {
     provider: { "@id": ORG_ID },
     brand: { "@id": ORG_ID },
     areaServed: ORG.areaServed.map((name) => ({ "@type": "State", name })),
-    image: pageImage(page) ? absoluteUrl(pageImage(page)!) : undefined,
+    image: pagePhoto(page) ? absoluteUrl(pagePhoto(page)!.src) : undefined,
     ...loanTerms(features.join(" ")),
     ...(eligibility && { audience: { "@type": "Audience", audienceType: "Self-employed and salaried individuals in India", description: eligibility.items.join("; ") } }),
     ...(slug === "loan-against-property" && { requiredCollateral: "Property with a clear and marketable title" }),
@@ -220,19 +212,35 @@ function branches(page: Page, url: string): Node[] {
 }
 
 function article(page: Page, url: string, slug: string): Node | null {
-  if (!slug.startsWith("articles/")) return null;
-  const image = pageImage(page) ?? ORG.image;
+  const post = isBlogPost(slug) && postBlock(page);
+  if (!post) return null;
+  const cover = pagePhoto(page)?.src;
+  const videos = post.sections.flatMap((s) => (s.video ? [s.video] : []));
   return {
-    "@type": "Article",
+    "@type": "BlogPosting",
     "@id": `${url}#article`,
-    headline: page.title,
+    headline: post.heading,
     description: page.description,
-    image: absoluteUrl(image),
+    image: [...(cover ? [cover] : []), pageShareImage(page)].map(absoluteUrl),
     inLanguage: pageLanguage(page),
     datePublished: page.published,
     dateModified: page.updated ?? page.published,
     keywords: page.keywords,
-    author: { "@id": ORG_ID },
+    articleSection: "Blog",
+    wordCount: wordCount(post),
+    timeRequired: `PT${readingMinutes(post)}M`,
+    author: post.author ? { "@type": "Person", name: post.author, worksFor: { "@id": ORG_ID } } : { "@id": ORG_ID },
+    citation: post.sources.length ? post.sources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: absoluteUrl(s.href) })) : undefined,
+    video: videos.length
+      ? videos.map((v) => ({
+          "@type": "VideoObject",
+          name: v.label,
+          description: v.label,
+          contentUrl: absoluteUrl(v.src),
+          thumbnailUrl: absoluteUrl(v.poster),
+          uploadDate: page.published,
+        }))
+      : undefined,
     publisher: { "@id": ORG_ID },
     mainEntityOfPage: { "@id": `${url}#webpage` },
   };
@@ -245,13 +253,14 @@ const WEB_PAGE_TYPE: Record<string, string> = {
   "board-of-directors": "AboutPage",
   investors: "AboutPage",
   calculator: "CollectionPage",
+  blog: "CollectionPage",
   policies: "CollectionPage",
   "investor-relations": "CollectionPage",
 };
 
 function webPage(page: Page, url: string, slug: string): Node {
   const type = WEB_PAGE_TYPE[slug] ?? "WebPage";
-  const image = pageImage(page);
+  const image = pagePhoto(page)?.src;
   const product = LOAN_PRODUCTS[slug];
   return {
     "@type": type,
@@ -268,6 +277,7 @@ function webPage(page: Page, url: string, slug: string): Node {
     ...(image && { primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(image) } }),
     ...(slug !== "home" && { breadcrumb: { "@id": `${url}#breadcrumb` } }),
     ...(product && { mainEntity: { "@id": `${url}#product` } }),
+    ...(isBlogPost(slug) && { mainEntity: { "@id": `${url}#article` } }),
   };
 }
 

@@ -37,7 +37,7 @@ export function RangeField({
   const clamp = (n: number) => Math.min(max, Math.max(min, n));
   const fmt = (n: number) => n.toLocaleString("en-IN");
   return (
-    <div>
+    <div data-component="RangeField">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <label htmlFor={id} className={fieldLabel}>
           {label}
@@ -95,6 +95,7 @@ export function RangeField({
 export function TenureUnit({ unit, onChange }: { unit: "months" | "years"; onChange: (u: "months" | "years") => void }) {
   return (
     <select
+      data-component="TenureUnit"
       aria-label="Tenure unit"
       value={unit}
       onChange={(e) => onChange(e.target.value as "months" | "years")}
@@ -121,7 +122,7 @@ export function CalculatorShell({
   chart?: { principal: number; interest: number };
 }) {
   return (
-    <div className="mx-auto max-w-6xl">
+    <div data-component="CalculatorShell" className="mx-auto max-w-6xl">
       <h2 className="text-center text-3xl font-semibold tracking-tight text-fg-heading sm:text-[2.75rem] sm:leading-[1.1]">{heading}</h2>
       <div className="mt-12 grid overflow-hidden rounded-frame bg-surface ring-1 ring-line-sand lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-9 p-6 sm:p-10">{inputs}</div>
@@ -161,7 +162,7 @@ function SplitRing({ principal, interest }: { principal: number; interest: numbe
 
 export function Result({ label, value, large = false }: { label: string; value: string; large?: boolean }) {
   return (
-    <div className="border-b border-white/15 py-4 first:pt-0 last:border-0 last:pb-0">
+    <div data-component="Result" className="border-b border-white/15 py-4 first:pt-0 last:border-0 last:pb-0">
       <p className="text-sm text-fg-inverse-muted">{label}</p>
       <p className={`mt-1 font-semibold tabular-nums ${large ? "font-display text-4xl text-highlight" : "text-xl"}`}>{value}</p>
     </div>

@@ -9,8 +9,11 @@ description: Publish the draft to the live website as a new numbered version, li
 1. Show what will go live: `git fetch origin && git diff --stat origin/main...draft`
    and summarise it in plain words (pages, sections and design changes). Don't show the diff.
 2. Ask the person to confirm, and agree a short note ("New FAQ, rate updated").
-3. Run `npm run publish:site -- "<note>"`. It checks the content, pushes the draft
-   and creates the next version tag (v1, v2, …). CI then merges it into the live site.
+3. Run `npm run publish:site -- "<note>"`. It checks the content
+   and commits a publish request to `draft`. GitHub then merges `draft` into `main`, runs
+   the checks and the build, updates `main` with the next version tag (v1, v2, …), and
+   Vercel puts `main` on the live site. This works in cloud sessions too: never push a
+   version tag yourself, they are refused there.
 4. Tell them the version number and "Updation is in progress. The live site is being
    updated." Then follow "After every publish or rollback" in CLAUDE.md: run
    `npm run wait:live -- v<N>`, and when it is done tell them it is live and open or

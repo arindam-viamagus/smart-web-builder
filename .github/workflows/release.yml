@@ -1,11 +1,15 @@
 name: Release
 
-# Publish:  a vN tag (pushed by `npm run publish:site`) is checked, then merged into main.
-# Rollback: a rollback/vN/<time> tag restores the whole site on main to vN (code and content).
-# Sync:     every push to main is merged back into draft, so the draft stays current.
-# Vercel deploys main to production; the commit/tag history is the version list.
+# Publish:  the draft commit is merged into main, checked, then pushed with its version tag.
+# Rollback: the whole site on main (code and content) goes back to a published version.
+# Sync:     main is merged back into draft, so the draft stays current.
+# Vercel deploys main to production; the version tags are the version list.
+#
+# Started by release-request.yml (a request committed to draft), or by pushing a
+# vN or rollback/vN/<time> tag by hand.
 
 on:
+  workflow_call:
   push:
     tags: ["v*", "rollback/**"]
     branches: [main]
@@ -28,38 +32,91 @@ jobs:
         with:
           node-version: 24
           cache: npm
+
       - name: Identify
+        id: request
         run: |
           git config user.name "site-release[bot]"
           git config user.email "site-release[bot]@users.noreply.github.com"
+          TAG=""
+          NOTE=""
+          case "$GITHUB_REF" in
+            refs/tags/*)
+              TAG="$GITHUB_REF_NAME"
+              NOTE=$(git tag -l "$TAG" --format='%(contents:subject)')
+              ;;
+            refs/heads/draft)
+              # Same as on main: already carried out (e.g. the draft was discarded).
+              if git diff --quiet origin/main "$GITHUB_SHA" -- release-request.json; then
+                echo "No new request."
+              else
+                TAG=$(jq -r .tag release-request.json)
+                NOTE=$(jq -r '.note | gsub("[\r\n]+"; " ")' release-request.json)
+                if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+                  echo "::error::$TAG was already used."
+                  exit 1
+                fi
+              fi
+              ;;
+          esac
+          if [[ -z "$TAG" ]]; then ACTION=none
+          elif [[ "$TAG" =~ ^v[0-9]+$ ]]; then ACTION=publish
+          elif [[ "$TAG" =~ ^rollback/v[0-9]+/[0-9]+$ ]]; then ACTION=rollback
+          else
+            echo "::error::Not a version or rollback: $TAG"
+            exit 1
+          fi
+          {
+            echo "action=$ACTION"
+            echo "tag=$TAG"
+            echo "note=$NOTE"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Publish a version
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: steps.request.outputs.action == 'publish'
         env:
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ steps.request.outputs.tag }}
+          NOTE: ${{ steps.request.outputs.note }}
         run: |
           git checkout main
-          git merge --no-ff "$TAG" -m "Publish $TAG: $(git tag -l "$TAG" --format='%(contents:subject)')"
+          git merge --no-ff "$GITHUB_SHA" -m "Publish $TAG: $NOTE"
           npm ci
           npm run check
           npm run build
-          git push origin main
+          # Tagged only now, so a version that fails its checks is never listed.
+          git rev-parse -q --verify "refs/tags/$TAG" >/dev/null || git tag -a "$TAG" -m "$NOTE" "$GITHUB_SHA"
+          git push --atomic origin main "refs/tags/$TAG"
 
       - name: Roll back to a version
-        if: startsWith(github.ref, 'refs/tags/rollback/')
+        if: steps.request.outputs.action == 'rollback'
         env:
-          REF: ${{ github.ref_name }}
+          TAG: ${{ steps.request.outputs.tag }}
         run: |
-          TARGET=$(echo "$REF" | cut -d/ -f2)
+          TARGET=$(echo "$TAG" | cut -d/ -f2)
+          if ! git rev-parse -q --verify "refs/tags/$TARGET" >/dev/null; then
+            echo "::error::$TARGET doesn't exist."
+            exit 1
+          fi
           git checkout main
+          LIVE=$(git rev-parse HEAD)
           # Make main's files exactly match the published version (adds, changes and deletions).
           git read-tree -u --reset "$TARGET"
+          # Keep today's publishing tools: older ones can't publish from a cloud session.
+          TOOLS=(.github scripts/release.mts scripts/wait-for-deploy.mts .claude/skills/publish .claude/skills/rollback)
+          git rm -rqf --ignore-unmatch -- "${TOOLS[@]}"
+          git checkout "$LIVE" -- "${TOOLS[@]}"
+          # Record the request on main too, so main and draft agree about it.
+          if [[ "$GITHUB_REF" == refs/heads/draft ]]; then
+            git checkout "$GITHUB_SHA" -- release-request.json
+          fi
           git commit -m "Roll back live site to $TARGET" || echo "Already at $TARGET"
-          git push origin main
+          git rev-parse -q --verify "refs/tags/$TAG" >/dev/null || git tag "$TAG" "$TARGET^{}"
+          git push --atomic origin main "refs/tags/$TAG"
 
       # Pushes made with GITHUB_TOKEN don't trigger other workflows,
       # so this runs at the end of every release job, not only on main pushes.
       - name: Keep draft in step with main
+        if: steps.request.outputs.action != 'none' || github.ref == 'refs/heads/main'
         run: |
           git fetch origin
           git checkout -B draft origin/draft 2>/dev/null || git checkout -B draft origin/main

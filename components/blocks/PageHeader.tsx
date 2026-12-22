@@ -1,26 +1,8 @@
-import Link from "next/link";
 import type { PageHeaderBlock } from "@/lib/blocks/schemas";
 import { GableFrame } from "@/components/art/GableFrame";
 import { Skyline } from "@/components/art/Skyline";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Container } from "./Container";
-
-function Breadcrumb({ current }: { current: string }) {
-  return (
-    <nav aria-label="Breadcrumb" className="text-sm">
-      <ol className="flex flex-wrap items-center gap-2 text-fg-inverse-muted">
-        <li>
-          <Link href="/" className="font-medium text-fg-inverse underline underline-offset-4 hover:no-underline">
-            Home
-          </Link>
-        </li>
-        <li aria-hidden>/</li>
-        <li aria-current="page">
-          {current}
-        </li>
-      </ol>
-    </nav>
-  );
-}
 
 // Every inner page opens with this: a deep navy band with the neighbourhood
 // drawing. With an image, the photo sits beside the heading in a house shape.

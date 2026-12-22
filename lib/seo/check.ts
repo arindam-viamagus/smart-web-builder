@@ -1,9 +1,10 @@
 // Search checks for every page, run by scripts/check-blocks.mts (after each content
 // edit, before each commit and in CI). The rules are explained in the `seo` skill.
 import type { Page, Site } from "../blocks/schemas.ts";
+import { BLOG, isBlogPost } from "../blog.ts";
 
 const BRAND = "Sahayya Finserve";
-const HEADERS = ["PageHeader", "Hero", "HeroCarousel"];
+const HEADERS = ["PageHeader", "Hero", "HeroCarousel", "BlogPost"];
 const SMALL_WORDS = new Set(["a", "an", "and", "the", "for", "in", "of", "or", "to", "with", "your"]);
 
 /** Lowercase words without small words or a plural "s", so "Home Loans" matches "home loan". */
@@ -65,7 +66,7 @@ export function checkSeo(pages: Map<string, Page>, site: Site | null, publicFile
     if (page.description.length < 70 || page.description.length > 160) add(`description is ${page.description.length} characters; aim for 70 to 160`);
 
     const headers = page.blocks.filter((b) => HEADERS.includes(b.type));
-    if (headers.length !== 1 || headers[0] !== page.blocks[0]) add("needs exactly one PageHeader or Hero, as the first section (it is the page's main heading)");
+    if (headers.length !== 1 || headers[0] !== page.blocks[0]) add("needs exactly one PageHeader, Hero or BlogPost, as the first section (it is the page's main heading)");
 
     if (!main) {
       add("needs `keywords`: the phrases people search for, most important first");
@@ -77,8 +78,24 @@ export function checkSeo(pages: Map<string, Page>, site: Site | null, publicFile
       if (!page.keywords!.some((k) => covers(`${heading} ${BRAND}`, k))) add("the main heading should contain one of the page's keywords");
     }
 
-    if (slug.startsWith("articles/") && !page.published) add("articles need a `published` date (YYYY-MM-DD)");
+    // Every blog post has the same layout; see the `add-blog-post` skill.
+    const types = page.blocks.map((b) => b.type);
+    if (isBlogPost(slug)) {
+      if (!page.published) add("blog posts need a `published` date (YYYY-MM-DD)");
+      if (types[0] !== "BlogPost") add("a blog post starts with the BlogPost block");
+      if (types.at(-2) !== "ProductCards" || types.at(-1) !== "Cta") add("a blog post ends with ProductCards (related pages), then a Cta");
+    } else if (types.includes("BlogPost")) add("the BlogPost block is only for pages in content/pages/blog/");
+    if (types.includes("BlogList") !== (slug === BLOG)) add("the BlogList block belongs on content/pages/blog.json, and only there");
   }
+
+  // The Blog page and its menu link exist exactly when there are posts to list.
+  const posts = [...pages.keys()].filter(isBlogPost);
+  const inMenu = site ? links(site.nav).includes(`/${BLOG}`) : true;
+  if (posts.length > 0) {
+    if (!pages.has(BLOG)) errors.push("There are blog posts but no Blog page; add content/pages/blog.json (see the `add-blog-post` skill)");
+    else posts.forEach((slug) => linked.add(slug));
+    if (!inMenu) errors.push("There are blog posts but no /blog link in the menu; add it to nav in content/site.json");
+  } else if (pages.has(BLOG)) errors.push("The Blog page has no posts to list; remove content/pages/blog.json and its menu link");
 
   for (const slug of pages.keys()) {
     if (!linked.has(slug)) errors.push(`content/pages/${slug}.json: nothing links to this page; add a link from a related page or the menu`);

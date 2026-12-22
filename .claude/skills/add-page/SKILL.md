@@ -14,6 +14,7 @@ description: Create a new page on the website from catalogue blocks and add it t
    add it first with the `change-design` skill). A typical product page:
    PageHeader → RichText → RateTable (only with figures the person supplied) →
    EmiCalculator → Faq → Cta. Look at Storybook or `lib/blocks/examples.ts` for shapes.
+   Convert pictures with `npm run media:add`, then run `npm run media:share`.
 4. Ask whether it belongs in the main navigation or the footer; if so, edit `content/site.json`.
    Either way, link to it from at least one related page, and add it to `docs/page-inventory.md`.
 5. Follow the brand voice in CLAUDE.md. No invented rates, promises or claims.

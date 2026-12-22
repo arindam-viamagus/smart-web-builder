@@ -1,15 +1,21 @@
 // Release commands Claude runs for the site owner. Plain git only, so they work
 // in a Claude Code cloud session as well as on a developer machine.
 //
-//   publish "<plain-English note>"  tag the draft as the next version; CI merges it to main (live)
+// Publish and rollback commit release-request.json to the draft; CI
+// (.github/workflows/release-request.yml) does the rest and creates the version tag.
+// Cloud sessions can push branches but not tags, so don't push tags from here.
+//
+//   publish "<plain-English note>"  CI merges the draft into main (live) as the next version
 //   versions                        list published versions with their notes
 //   rollback <vN>                   ask CI to restore the live site to version vN
 //   discard-draft                   throw away unpublished draft edits
 import { execFileSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
 
 const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const run = (cmd: string, args: string[]) => execFileSync(cmd, args, { stdio: "inherit" });
-const DRAFT = process.env.DRAFT_BRANCH || "draft";
+const DRAFT = "draft"; // release-request.yml listens on this branch
+const REQUEST = "release-request.json";
 
 function fail(msg: string): never {
   console.error(`✗ ${msg}`);
@@ -24,6 +30,22 @@ function versionTags(): string[] {
 function requireCleanDraft() {
   if (git("rev-parse", "--abbrev-ref", "HEAD") !== DRAFT) fail(`Switch to the ${DRAFT} branch first.`);
   if (git("status", "--porcelain")) fail("There are uncommitted edits. Commit them to the draft first.");
+  git("fetch", "--quiet", "origin", DRAFT);
+  if (git("rev-list", "--count", "HEAD..FETCH_HEAD") !== "0") fail("The draft has newer edits on GitHub. Run git pull --no-rebase --no-edit origin draft first.");
+}
+
+// `at` makes a repeated request (after failed checks) a new change, so CI runs again.
+function request(tag: string, note: string, message: string) {
+  writeFileSync(REQUEST, JSON.stringify({ tag, note, at: new Date().toISOString() }, null, 2) + "\n");
+  git("add", REQUEST);
+  git("commit", "-m", message);
+  try {
+    run("git", ["push", "origin", DRAFT]);
+  } catch {
+    // Take the request back, or a later push of ordinary edits would carry it out.
+    git("reset", "--keep", "HEAD~1");
+    fail("GitHub refused the request, so nothing was sent and the live site is unchanged.");
+  }
 }
 
 const [cmd, ...rest] = process.argv.slice(2);
@@ -34,11 +56,9 @@ switch (cmd) {
     if (!note) fail('Give a short note, e.g. publish "New FAQ, rate table updated"');
     requireCleanDraft();
     run("npm", ["run", "-s", "check"]);
-    run("git", ["push", "origin", DRAFT]);
     const latest = versionTags()[0];
     const next = `v${latest ? Number(latest.slice(1)) + 1 : 1}`;
-    git("tag", "-a", next, "-m", note);
-    run("git", ["push", "origin", next]);
+    request(next, note, `Ask to publish ${next}: ${note}`);
     console.log(`✓ ${next} sent for publishing: "${note}". The live site updates once checks pass (about 1–2 minutes).`);
     break;
   }
@@ -56,9 +76,9 @@ switch (cmd) {
     const target = rest[0];
     if (!target || !/^v\d+$/.test(target)) fail("Say which version, e.g. rollback v2. Run versions to see them.");
     if (!versionTags().includes(target)) fail(`${target} doesn't exist. Run versions to see them.`);
+    requireCleanDraft();
     const tag = `rollback/${target}/${Date.now()}`;
-    git("tag", tag, target);
-    run("git", ["push", "origin", tag]);
+    request(tag, `Roll back to ${target}`, `Ask to roll the live site back to ${target}`);
     console.log(`✓ Asked to roll the live site back to ${target} (tag ${tag}). It updates once checks pass (about 1–2 minutes).`);
     break;
   }
