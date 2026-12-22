@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Block, Page } from "@/lib/blocks/schemas";
 import { getPosts } from "@/lib/content/blog";
+import { getBranches } from "@/lib/content/branches";
 import { Reveal } from "@/components/motion/Reveal";
 import { AprCalculator } from "./AprCalculator";
 import { BlogList } from "./BlogList";
@@ -85,7 +86,7 @@ function renderBlock(block: Block, path: string, page: Page) {
     case "BuildJourney":
       return <BuildJourney {...block} />;
     case "BranchMap":
-      return <BranchMap {...block} />;
+      return <MapWithBranches {...block} />;
     case "LinkTabs":
       return <LinkTabs {...block} currentPath={path} />;
     case "BlogPost":
@@ -93,6 +94,10 @@ function renderBlock(block: Block, path: string, page: Page) {
     case "BlogList":
       return <AllPosts intro={block.intro} />;
   }
+}
+
+async function MapWithBranches(block: Extract<Block, { type: "BranchMap" }>) {
+  return <BranchMap {...block} branches={await getBranches()} />;
 }
 
 async function AllPosts({ intro }: { intro?: string }) {

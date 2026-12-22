@@ -16,4 +16,4 @@ customers or staff, so never caption them as such.
 
 The JPGs in `share/` are sharing copies of the page photos above, made by `npm run media:share`.
 `share-card.jpg` (the picture shown when the site is shared) uses the tailor photo.
-`branch-map.webp` is the existing branch map in the new colours.
+The branch map on the home page (`lib/maps/india.ts`) is by [India Map Hub](https://github.com/RajShukla1/india-geojson), based on data by the DataMeet India community and Natural Earth, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), simplified. Keep the credit under the map: the licence requires it.

@@ -214,6 +214,7 @@ export const branchLocatorSchema = z.object({
       z.object({
         state: text(40),
         name: text(60),
+        mapLabel: text(60).optional(), // its place on the BranchMap, when that isn't its name
         address: text(300),
         lat: z.number().min(-90).max(90),
         lng: z.number().min(-180).max(180),
@@ -283,15 +284,13 @@ export const buildJourneySchema = z.object({
   steps: z.array(z.object({ title: text(60), text: text(240) })).min(3).max(4),
 });
 
-// The branch network: a map and the branch places by state.
+// The branch network: an interactive map of India and the branch places by state. Pins and
+// addresses come from the Contact page's BranchLocator, matched by state and place name.
 export const branchMapSchema = z.object({
   type: z.literal("BranchMap"),
   heading: text(120),
   body: text(280).optional(),
   action: link.optional(),
-  image,
-  // Where the rings go, as percentages of the map's width and height.
-  pins: z.array(z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).max(40).default([]),
   states: z.array(z.object({ name: text(40), places: z.array(text(60)).min(1).max(20) })).min(1).max(12),
 });
 

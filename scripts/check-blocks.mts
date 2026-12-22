@@ -9,6 +9,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { BLOCK_TYPES, blockSchema, pageSchema, siteSchema, type Page, type Site } from "../lib/blocks/schemas.ts";
+import { branchMapProblems, listedBranches } from "../lib/blocks/branches.ts";
 import { examples } from "../lib/blocks/examples.ts";
 import { isWrongFormat, pageShareImage } from "../lib/media.ts";
 import { checkSeo } from "../lib/seo/check.ts";
@@ -63,6 +64,14 @@ for (const file of pages) {
 // Links can only be judged once every page has loaded.
 if (validPages.size === pages.length) {
   errors.push(...checkSeo(validPages, site, (p) => existsSync(path.join(root, "public", p))));
+}
+
+// The branch map takes its pins and addresses from the Contact page.
+const contact = validPages.get("contact");
+for (const [slug, page] of validPages) {
+  for (const b of page.blocks) {
+    if (b.type === "BranchMap") errors.push(...branchMapProblems(b, contact ? listedBranches(contact) : []).map((p) => `content/pages/${slug}.json: ${p}`));
+  }
 }
 
 const publicDir = path.join(root, "public");

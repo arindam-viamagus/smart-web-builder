@@ -212,6 +212,15 @@ body {
     stroke-dashoffset: 1;
   }
 }
+/* The branch map's address card fades in where it is. */
+.map-card {
+  animation: map-card 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes map-card {
+  from {
+    opacity: 0;
+  }
+}
 /* A soft ring around each branch on the map. Three times, then it rests. */
 .pin-ring {
   transform-box: fill-box;

@@ -64,6 +64,7 @@
         {
           "state": "Karnataka",
           "name": "Head Office",
+          "mapLabel": "Bangalore",
           "address": "Sahayya Finserve Private Limited, #65, Shrinijaya Arcade, 1st Floor, Opp Punjab National Bank, T Dasarahalli, Bangalore - 560057",
           "lat": 13.04394,
           "lng": 77.51142

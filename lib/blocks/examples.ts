@@ -193,9 +193,7 @@ export const examples: Examples = {
       heading: "Sample branch heading",
       body: "Sample supporting sentence.",
       action: { label: "Find a branch", href: "/contact" },
-      image: { src: "/images/branch-map.webp", alt: "Sample map" },
-      pins: [{ x: 35, y: 83 }],
-      states: [{ name: "Karnataka", places: ["Sample place"] }, { name: "Telangana", places: ["Sample place", "Another place"] }],
+      states: [{ name: "Karnataka", places: ["Sample branch"] }, { name: "Telangana", places: ["Another branch"] }],
     },
   },
   RateTable: {

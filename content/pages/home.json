@@ -139,40 +139,6 @@
         "label": "Find a branch",
         "href": "/contact"
       },
-      "image": {
-        "src": "/images/branch-map.webp",
-        "alt": "Map of India showing Sahayya Finserve branches in Andhra Pradesh, Haryana, Karnataka and Telangana"
-      },
-      "pins": [
-        {
-          "x": 29.8,
-          "y": 24.1
-        },
-        {
-          "x": 30.9,
-          "y": 26.3
-        },
-        {
-          "x": 38.9,
-          "y": 66
-        },
-        {
-          "x": 36.9,
-          "y": 68.3
-        },
-        {
-          "x": 42.9,
-          "y": 73.1
-        },
-        {
-          "x": 42.8,
-          "y": 76.9
-        },
-        {
-          "x": 35.3,
-          "y": 80.6
-        }
-      ],
       "states": [
         {
           "name": "Karnataka",
