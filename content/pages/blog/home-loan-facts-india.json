@@ -14,6 +14,10 @@
       "type": "BlogPost",
       "heading": "Home loan facts in India: a guide for first-time borrowers",
       "intro": "Before you sign for a home loan, know what your EMI pays for, what the loan costs in total, and what the lender must tell you in writing. This guide explains each one, with the Reserve Bank of India (RBI) rules behind it.",
+      "cover": {
+        "src": "/images/blog/home-loan-facts-india-couple-paperwork.webp",
+        "alt": "A couple at home smiling as they go through paperwork with a calculator and a laptop"
+      },
       "keyPoints": [
         "An EMI pays both interest and principal. In the early years, more of it usually goes to interest.",
         "The APR includes the interest rate and the other charges, so it helps you compare loans.",

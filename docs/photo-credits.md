@@ -12,6 +12,7 @@ customers or staff, so never caption them as such.
 | `bricklayers.webp` | https://www.pexels.com/photo/30081237/ |
 | `modern-home.webp` | https://www.pexels.com/photo/32031452/ |
 | `couple-at-home.webp` | https://www.pexels.com/photo/4307939/ |
+| `blog/home-loan-facts-india-couple-paperwork.webp` | https://www.pexels.com/photo/4308013/ |
 
 The JPGs in `share/` are sharing copies of the page photos above, made by `npm run media:share`.
 `share-card.jpg` (the picture shown when the site is shared) uses the tailor photo.
